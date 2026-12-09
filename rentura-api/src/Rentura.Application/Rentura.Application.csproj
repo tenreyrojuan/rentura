@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Rentura.Domain\Rentura.Domain.csproj" />
+    <ProjectReference Include="..\Rentura.Persistence\Rentura.Persistence.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Scrutor" />
+  </ItemGroup>
+</Project>
