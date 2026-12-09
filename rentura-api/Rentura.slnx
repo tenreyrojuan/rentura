@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Rentura.Api/Rentura.Api.csproj" />
+    <Project Path="src/Rentura.Application/Rentura.Application.csproj" />
+    <Project Path="src/Rentura.Domain/Rentura.Domain.csproj" />
+    <Project Path="src/Rentura.Infrastructure/Rentura.Infrastructure.csproj" />
+    <Project Path="src/Rentura.Persistence/Rentura.Persistence.csproj" />
+    <Project Path="src/Rentura.SharedKernel/Rentura.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Rentura.Api.IntegrationTests/Rentura.Api.IntegrationTests.csproj" />
+    <Project Path="tests/Rentura.Application.UnitTests/Rentura.Application.UnitTests.csproj" />
+    <Project Path="tests/Rentura.Architecture.Tests/Rentura.Architecture.Tests.csproj" />
+    <Project Path="tests/Rentura.Domain.UnitTests/Rentura.Domain.UnitTests.csproj" />
+  </Folder>
+</Solution>
