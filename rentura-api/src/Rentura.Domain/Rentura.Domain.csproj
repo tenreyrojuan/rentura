@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Rentura.SharedKernel\Rentura.SharedKernel.csproj" />
+  </ItemGroup>
+</Project>

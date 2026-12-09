@@ -1,0 +1,9 @@
+namespace Rentura.Domain.Leasing;
+
+public enum LeaseStatus
+{
+    Draft = 1,
+    Active = 2,
+    Expired = 3,
+    Terminated = 4,
+}
