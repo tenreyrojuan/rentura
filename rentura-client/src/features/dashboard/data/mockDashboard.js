@@ -1,0 +1,85 @@
+export const mockDashboard = {
+  stats: [
+    { label: 'Ingresos del mes', value: '$ 4.280.000', trend: '+12,8%', tone: 'green' },
+    { label: 'Ocupación', value: '92%', trend: '+4,2%', tone: 'green' },
+    { label: 'Pagos pendientes', value: '3', trend: 'Revisar', tone: 'amber' },
+    { label: 'Tickets abiertos', value: '7', trend: '2 urgentes', tone: 'rose' },
+  ],
+  portfolio: { totalUnits: 21, occupiedUnits: 15, availableUnits: 4, maintenanceUnits: 2 },
+  properties: [
+    {
+      id: '1',
+      name: 'Edificio Las Heras',
+      address: 'Av. Las Heras 1840, Palermo',
+      units: 12,
+      occupancy: 92,
+      revenue: '$ 2.180.000',
+      color: 'bg-[var(--brand-forest)]',
+    },
+    {
+      id: '2',
+      name: 'Complejo Norte',
+      address: 'Calle 12 456, Belgrano',
+      units: 8,
+      occupancy: 87,
+      revenue: '$ 1.420.000',
+      color: 'bg-[var(--brand-green)]',
+    },
+    {
+      id: '3',
+      name: 'Casa del Parque',
+      address: 'Av. Sarmiento 820, Palermo',
+      units: 1,
+      occupancy: 100,
+      revenue: '$ 680.000',
+      color: 'bg-[var(--brand-green-light)]',
+    },
+  ],
+  recentActivity: [
+    {
+      type: 'payment',
+      title: 'Pago recibido',
+      description: 'Unidad 3B · Edificio Las Heras',
+      date: 'Hace 18 min',
+      value: '$ 185.000',
+      tone: 'text-[var(--brand-forest)]',
+    },
+    {
+      type: 'ticket',
+      title: 'Nuevo ticket',
+      description: 'Pérdida de agua · Complejo Norte',
+      date: 'Hace 1 h',
+      value: 'Pendiente',
+      tone: 'text-[var(--accent-amber)]',
+    },
+    {
+      type: 'lease',
+      title: 'Contrato firmado',
+      description: 'María González · Unidad 2A',
+      date: 'Hace 3 h',
+      value: 'Completado',
+      tone: 'text-[var(--brand-forest)]',
+    },
+  ],
+  incomeHistory: [
+    { month: 'Jun', amount: 38 },
+    { month: 'Jul', amount: 52 },
+    { month: 'Ago', amount: 45 },
+    { month: 'Sep', amount: 68 },
+    { month: 'Oct', amount: 58 },
+    { month: 'Nov', amount: 83 },
+  ],
+}
+
+export const emptyDashboard = {
+  stats: [
+    { label: 'Ingresos del mes', value: '—', trend: 'Sin datos', tone: 'green' },
+    { label: 'Ocupación', value: '0%', trend: 'Cartera actual', tone: 'green' },
+    { label: 'Pagos pendientes', value: '—', trend: 'Sin datos', tone: 'amber' },
+    { label: 'Tickets abiertos', value: '0', trend: 'En seguimiento', tone: 'rose' },
+  ],
+  portfolio: { totalUnits: 0, occupiedUnits: 0, availableUnits: 0, maintenanceUnits: 0 },
+  properties: [],
+  recentActivity: [],
+  incomeHistory: [],
+}
