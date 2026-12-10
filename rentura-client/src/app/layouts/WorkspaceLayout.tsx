@@ -1,32 +1,43 @@
 import { ChevronLeft, ChevronRight, LogOut } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { type SyntheticEvent, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAppContext } from '../context/useAppContext'
 import { workspaceRoutes } from '../routes/routeConfig'
 
+interface NavPreview {
+  label: string
+  top: number
+}
+
 export function WorkspaceLayout() {
   const { user, logout } = useAppContext()
   const [collapsed, setCollapsed] = useState(true)
-  const [navPreview, setNavPreview] = useState(null)
-  const navPreviewTimer = useRef(null)
+  const [navPreview, setNavPreview] = useState<NavPreview | null>(null)
+  const navPreviewTimer = useRef<number | null>(null)
   const location = useLocation()
+
+  if (!user) {
+    return null
+  }
+
   const activeRoute = workspaceRoutes.find((route) =>
     location.pathname.startsWith(`/${route.path}`),
   )
   const visibleRoutes = workspaceRoutes.filter((route) => route.roles.includes(user.role))
   const homePath = user.role === 'TENANT' ? '/contratos' : '/resumen'
 
-  function showNavPreview(label, event) {
+  function showNavPreview(label: string, event: SyntheticEvent<HTMLElement>) {
     if (!collapsed) return
-    if (navPreviewTimer.current) window.clearTimeout(navPreviewTimer.current)
+    if (navPreviewTimer.current !== null) window.clearTimeout(navPreviewTimer.current)
     const bounds = event.currentTarget.getBoundingClientRect()
     setNavPreview({ label, top: bounds.top + bounds.height / 2 })
   }
 
   function hideNavPreview() {
-    if (navPreviewTimer.current) window.clearTimeout(navPreviewTimer.current)
+    if (navPreviewTimer.current !== null) window.clearTimeout(navPreviewTimer.current)
     navPreviewTimer.current = window.setTimeout(() => setNavPreview(null), 140)
   }
+
   return (
     <div className="min-h-screen bg-[var(--canvas)] text-[var(--brand-ink)]">
       <aside
@@ -128,12 +139,12 @@ export function WorkspaceLayout() {
               aria-hidden="true"
               className="grid size-8 shrink-0 place-items-center rounded-full border border-white/25 bg-white/5 text-sm font-semibold text-white"
             >
-              {user.name?.slice(0, 1).toUpperCase()}
+              {user.name.slice(0, 1).toUpperCase()}
             </span>
             <span className={collapsed ? 'sr-only' : 'min-w-0'}>
               <span className="block truncate text-sm font-semibold text-white">{user.name}</span>
-              <span className="block truncate  text-xs   text-[var(--text-on-brand-secondary)]">
-                {user.organizationName ?? 'Mi organización'}
+              <span className="block truncate text-xs text-[var(--text-on-brand-secondary)]">
+                {user.organizationName || 'Mi organización'}
               </span>
             </span>
           </div>
@@ -142,8 +153,10 @@ export function WorkspaceLayout() {
             className={`group relative flex min-h-11 items-center rounded-lg text-xs font-semibold text-[var(--text-on-brand-secondary)] transition-[background-color,color] duration-[var(--duration-base)] hover:bg-white/5 hover:text-white ${
               collapsed ? 'w-11 justify-center' : 'w-full gap-3 border-t border-white/10 px-3'
             }`}
-            onClick={logout}
             onBlur={() => setNavPreview(null)}
+            onClick={() => {
+              void logout()
+            }}
             onFocus={(event) => showNavPreview('Cerrar sesión', event)}
             onMouseEnter={(event) => showNavPreview('Cerrar sesión', event)}
             onMouseLeave={hideNavPreview}
@@ -188,9 +201,9 @@ export function WorkspaceLayout() {
             >
               R
             </Link>
-            <p className="flex min-w-0 items-center gap-2  text-xs   text-[var(--text-tertiary)]">
+            <p className="flex min-w-0 items-center gap-2 text-xs text-[var(--text-tertiary)]">
               <span className="hidden text-[var(--text-secondary)] sm:inline">
-                {user.organizationName ?? 'Rentura'}
+                {user.organizationName || 'Rentura'}
               </span>
               <span className="hidden sm:inline">/</span>
               <span className="truncate text-[var(--brand-forest)]">
@@ -200,8 +213,10 @@ export function WorkspaceLayout() {
           </div>
           <div className="flex shrink-0 items-center">
             <button
-              className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold   text-[var(--brand-forest)] lg:hidden"
-              onClick={logout}
+              className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-[var(--brand-forest)] lg:hidden"
+              onClick={() => {
+                void logout()
+              }}
               type="button"
             >
               <LogOut
@@ -221,7 +236,7 @@ export function WorkspaceLayout() {
           {visibleRoutes.map((route) => (
             <NavLink
               className={({ isActive }) =>
-                `flex min-h-11 items-center gap-2 whitespace-nowrap border-b-2 px-3 text-xs font-semibold   transition-colors duration-[var(--duration-fast)] ${
+                `flex min-h-11 items-center gap-2 whitespace-nowrap border-b-2 px-3 text-xs font-semibold transition-colors duration-[var(--duration-fast)] ${
                   isActive
                     ? 'border-[var(--brand-forest)] text-[var(--brand-forest)]'
                     : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--brand-forest)]'
@@ -247,7 +262,7 @@ export function WorkspaceLayout() {
   )
 }
 
-function Brand({ homePath, collapsed }) {
+function Brand({ homePath, collapsed }: { homePath: string; collapsed: boolean }) {
   return (
     <Link
       aria-label="Rentura, inicio"

@@ -1,11 +1,18 @@
+import type { ReactNode } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
+import type { UserRole } from '../../shared/infrastructure/auth/sessionStorage'
 import { useAppContext } from '../context/useAppContext'
 
-export function ProtectedRoute({ children, roles }) {
+export interface ProtectedRouteProps {
+  children?: ReactNode
+  roles?: readonly UserRole[]
+}
+
+export function ProtectedRoute({ children, roles }: ProtectedRouteProps) {
   const { isAuthenticated, user } = useAppContext()
   const location = useLocation()
 
-  if (!isAuthenticated) {
+  if (!isAuthenticated || !user) {
     return (
       <Navigate
         replace
@@ -24,5 +31,5 @@ export function ProtectedRoute({ children, roles }) {
     )
   }
 
-  return children ?? <Outlet />
+  return children ? <>{children}</> : <Outlet />
 }

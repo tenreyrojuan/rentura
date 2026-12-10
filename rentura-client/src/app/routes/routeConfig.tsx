@@ -1,4 +1,15 @@
-import { Navigate } from 'react-router-dom'
+import type { ReactElement } from 'react'
+import { Navigate, type RouteObject } from 'react-router-dom'
+import {
+  Building2,
+  ClipboardList,
+  LayoutDashboard,
+  type LucideIcon,
+  ReceiptText,
+  Users,
+  Wrench,
+} from 'lucide-react'
+import type { UserRole } from '../../shared/infrastructure/auth/sessionStorage'
 import { WorkspaceHome } from './WorkspaceHome'
 import { HomePage } from '../../features/home/pages/HomePage'
 import { LoginPage } from '../../features/auth/pages/LoginPage'
@@ -12,9 +23,16 @@ import { PaymentsPage } from '../../features/payments/pages/PaymentsPage'
 import { RootLayout } from '../layouts/RootLayout'
 import { WorkspaceLayout } from '../layouts/WorkspaceLayout'
 import { ProtectedRoute } from './ProtectedRoute'
-import { Building2, ClipboardList, LayoutDashboard, ReceiptText, Users, Wrench } from 'lucide-react'
 
-export const workspaceRoutes = [
+export interface WorkspaceRouteItem {
+  path: string
+  label: string
+  icon: LucideIcon
+  roles: readonly UserRole[]
+  element: ReactElement
+}
+
+export const workspaceRoutes: readonly WorkspaceRouteItem[] = [
   {
     path: 'resumen',
     label: 'Resumen',
@@ -59,7 +77,7 @@ export const workspaceRoutes = [
   },
 ]
 
-export const routes = [
+export const routes: RouteObject[] = [
   {
     element: <RootLayout />,
     children: [
