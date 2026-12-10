@@ -239,13 +239,12 @@ Sin librerías externas (sin MediatR):
 
 ## 5. Persistencia (PostgreSQL + EF Core 10)
 
-- Proveedor: `Npgsql.EntityFrameworkCore.PostgreSQL` para .NET 10.
-- Convención snake_case si existe paquete compatible para EF Core 10 (`EFCore.NamingConventions`); de lo contrario, configuración explícita o nombres consistentes.
-- Enums persistidos como `string` (`HasConversion<string>()` o equivalente en `UpperSnakeCase` si aplica, o mapeo consistente; en JSON siempre `UPPER_SNAKE_CASE`).
+- Proveedor: `Npgsql.EntityFrameworkCore.PostgreSQL` para .NET 10 con `EFCore.NamingConventions` (`snake_case`).
+- Enums persistidos como `string` en `UPPER_SNAKE_CASE` (`UpperSnakeCaseEnumConverter<TEnum>`).
 - Montos monetarios con `decimal(12, 2)`.
 - Fechas en `DateTimeOffset` UTC.
-- Replicar índices y restricciones `UNIQUE` del esquema Prisma original.
-- Base de datos de desarrollo: **`rentura_api`** (para no colisionar con tablas Prisma previas en `rentura`).
+- Claves primarias `IStronglyTypedId<>` con `.ValueGeneratedNever()`.
+- Base de datos de desarrollo: **`rentura_api`**.
 - Cadena de conexión de desarrollo:
   `Host=localhost;Port=5433;Database=rentura_api;Username=postgres;Password=postgres`
 - Base de datos de tests de integración: **`rentura_api_tests`** en el puerto `5433`.
@@ -274,7 +273,7 @@ public interface IEndpoint
   - `.ProducesProblem(...)`
   - `.RequireAuthorization(policy)` (o `.AllowAnonymous()` cuando corresponda)
   - `.RequireRateLimiting("auth")` en `login`, `refresh` y `tenant-invitations/accept`.
-- Códigos HTTP: `POST` que crea un recurso → `201 Created`; resto → `200 OK` manteniendo exactamente el mismo contrato JSON que el backend legacy.
+- Códigos HTTP: `POST` que crea un recurso → `201 Created`; resto → `200 OK`.
 
 ### Errores HTTP (`ResultExtensions.ToProblem()`)
 
@@ -298,17 +297,18 @@ Middlewares propios:
 2. `ExceptionHandlingMiddleware`: captura excepciones no controladas, loguea con Serilog y responde `500` con `ProblemDetails` incluyendo `message` genérico en español.
 
 Orden exacto del pipeline en `Program.cs`:
-1. `CorrelationIdMiddleware`
-2. `ExceptionHandlingMiddleware`
-3. `UseSerilogRequestLogging()`
-4. `UseRequestLocalization(...)` (`es-AR` por defecto)
-5. `UseCors(...)` (`Cors:AllowedOrigins`, por defecto `http://localhost:5173`, `AllowCredentials`)
-6. `UseAuthentication()`
-7. `UseAuthorization()`
-8. `UseRateLimiter()`
-9. Swagger / SwaggerUI (solo en `Development`)
-10. `/health`
-11. `MapEndpoints()` (`/api/...`)
+1. `UseForwardedHeaders()`
+2. `CorrelationIdMiddleware`
+3. `ExceptionHandlingMiddleware`
+4. `UseSerilogRequestLogging()`
+5. `UseRequestLocalization(...)` (`es-AR` por defecto)
+6. `UseCors(...)` (`Cors:AllowedOrigins`, por defecto `http://localhost:5173`, `AllowCredentials`)
+7. `UseAuthentication()`
+8. `UseAuthorization()`
+9. `UseRateLimiter()`
+10. Swagger / SwaggerUI (solo en `Development`)
+11. `/health`
+12. `MapEndpoints()` (`/api/...`)
 
 ### Autenticación JWT y Autorización
 
@@ -340,14 +340,14 @@ Orden exacto del pipeline en `Program.cs`:
 - Puerto de desarrollo en `launchSettings.json`: `http://localhost:3000`.
 - Hashing de contraseñas: `PasswordHasher<User>` de `Microsoft.Extensions.Identity.Core` (sin BCrypt).
 - Envío de emails (Patrón Strategy):
-  - Si `Smtp:Host` está configurado → `SmtpEmailSender` (`System.Net.Mail`).
-  - Si no hay `Smtp:Host` en `Development` → `DevelopmentLogEmailSender` (loguea asunto/destinatario sin exponer secretos) y la creación/reenvío de invitación devuelve un enlace manual (`manualLink` / equivalente del contrato legacy).
-  - Si no hay `Smtp:Host` en `Production` → falla la validación al arrancar (`ValidateOnStart()`).
-- Seed demo (`Development` y `Seed:Enabled = true`): crea organización demo, usuario propietario (`propietario@rentura.local` / `Rentura-Owner-2026!`) y usuario inquilino (`inquilino@rentura.local` / `Rentura-Tenant-2026!`), propiedad, unidades, contrato, pago y ticket. En `Development`, `Database:ApplyMigrationsOnStartup = true` aplica migraciones automáticamente.
+  - Si `Smtp:Host` está configurado → `SmtpEmailSender` (`System.Net.Mail`, `IsSimulated = false`).
+  - Si no hay `Smtp:Host` en `Development` → `DevelopmentLogEmailSender` (`IsSimulated = true`, loguea asunto/destinatario sin exponer secretos) y la creación/reenvío de invitación devuelve `emailSent: false` junto con `inviteUrl`.
+  - Si no hay `Smtp:Host` fuera de `Development` → falla la validación al arrancar (`ValidateOnStart()`).
+- Seed demo (`DemoDataSeeder` + `DatabaseStartupHostedService`): idempotente; crea organización demo, propietario, inquilino, propiedad, unidades, contrato, pago y ticket. Se ejecuta cuando `Seed:Enabled = true` en `Development` (o con `Seed:AllowInNonDevelopment = true` opt-in). `Database:ApplyMigrationsOnStartup = true` aplica migraciones automáticamente al iniciar (`false` por defecto en `appsettings.json`).
 
 ---
 
-## 7. Organización de archivos por feature y compilación concurrente
+## 7. Organización de archivos por feature
 
 Ejemplo de ubicación de archivos por feature:
 - `src/Rentura.Application/Features/Properties/CreateProperty/CreatePropertyCommand.cs`
@@ -355,12 +355,3 @@ Ejemplo de ubicación de archivos por feature:
 - `src/Rentura.Application/Features/Properties/Common/PropertyResponse.cs`
 - `src/Rentura.Api/Endpoints/Properties/CreatePropertyEndpoint.cs`
 - `src/Rentura.Api/Endpoints/Properties/Requests/CreatePropertyRequest.cs`
-
-### Compilación concurrente entre agentes
-
-Para evitar colisiones en `obj/` y `bin/` cuando múltiples agentes compilan en paralelo, cada agente debe pasar su propio `--artifacts-path`:
-
-```bash
-dotnet build rentura-api/Rentura.slnx --artifacts-path /tmp/rentura-build/<nombre-agente>
-dotnet test rentura-api/Rentura.slnx --artifacts-path /tmp/rentura-build/<nombre-agente>
-```

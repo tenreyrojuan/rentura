@@ -1,6 +1,6 @@
-# Contrato Completo de la API de Rentura
+# Contrato de la API de Rentura
 
-> Documento de referencia derivado del backend legacy en NestJS + Prisma (`legacy-nest`), contrastado con los consumidores reales en `rentura-client` y la documentación del workspace (`docs/`). Diseñado para preservar compatibilidad exacta de contrato HTTP/JSON durante la migración a .NET 10.
+> Especificación del contrato HTTP/JSON implementado por `rentura-api` (.NET 10) y consumido por `rentura-client` (React + TypeScript).
 
 ---
 
@@ -8,34 +8,35 @@
 
 ### 1.1 Prefijo, CORS y puerto base
 
-- **Prefijo global:** todas las rutas de negocio cuelgan de `/api` (`app.setGlobalPrefix('api')`).
+- **Prefijo global:** todas las rutas de negocio cuelgan de `/api`.
 - **Puerto por defecto en desarrollo:** `3000` (`http://localhost:3000/api`).
-- **CORS:** orígenes permitidos configurados por `CLIENT_URL` (lista separada por comas; por defecto `http://localhost:5173`) con `credentials: true`.
+- **CORS:** orígenes permitidos configurados en `Cors:AllowedOrigins` (por defecto `http://localhost:5173`) con `credentials: true`.
 
 ### 1.2 Formato de errores HTTP
 
-- **Legacy NestJS:** devuelve JSON estándar de `HttpException`:
+- Todas las respuestas de error devuelven `ProblemDetails` (RFC 7807/9457) extendido con `message` (string legible en español consumido por `getApiErrorMessage` en `rentura-client`) y `code` (código de error de dominio):
   ```json
   {
+    "title": "Solicitud inválida",
+    "status": 400,
+    "detail": "Mensaje legible en español para el usuario",
     "message": "Mensaje legible en español para el usuario",
-    "error": "Bad Request",
-    "statusCode": 400
+    "code": "Domain.ErrorCode"
   }
   ```
-- **Migración .NET (`ResultExtensions.ToProblem()`):** devuelve `ProblemDetails` (RFC 7807/9457) extendido obligatoriamente con `message` (string en español) y `code` (string de código de error de dominio), ya que `rentura-client` consume exclusivamente `error.response?.data?.message`.
 - **Mapeo de códigos HTTP:**
   - `400 Bad Request` — validaciones de entrada o formato inválido.
   - `401 Unauthorized` — token ausente, inválido, vencido o credenciales incorrectas.
   - `403 Forbidden` — rol insuficiente o intento de actuar sobre recurso fuera del alcance del rol.
   - `404 Not Found` — entidad inexistente o perteneciente a otra organización (aislamiento multi-tenant).
-  - `409 Conflict` — violación de regla de estado, transición inválida o unicidad (`P2002`).
-  - `503 Service Unavailable` — fallo de configuración SMTP en producción (`SmtpInvitationMailer`).
+  - `409 Conflict` — violación de regla de estado, transición inválida o restricción de unicidad.
+  - `429 Too Many Requests` — límite de rate limiting excedido.
 
 ### 1.3 Tipos de datos, fechas, decimales y enums
 
-- **IDs:** strings (`cuid` en legacy; `Guid` serializado como string en .NET). En JSON siempre viajan como `string`.
-- **Fechas:** strings ISO 8601 en UTC con milisegundos (`Date.prototype.toISOString()`, ej. `"2026-11-22T00:00:00.000Z"`).
-- **Montos decimales:** almacenados en PostgreSQL como `DECIMAL(12, 2)`, serializados en JSON como `number` (en legacy mediante `.toNumber()`, ej. `320000` o `1500.5`).
+- **IDs:** `Guid` serializado como `string` (UUID v7).
+- **Fechas:** strings ISO 8601 en UTC (`DateTimeOffset`, ej. `"2026-11-22T00:00:00.000Z"`).
+- **Montos decimales:** almacenados en PostgreSQL como `DECIMAL(12, 2)`, serializados en JSON como `number` (ej. `320000` o `1500.5`).
 - **Enums:** siempre serializados en `UPPER_SNAKE_CASE`:
   - `UserRole`: `OWNER` | `TENANT`
   - `MembershipStatus`: `ACTIVE` | `INVITED` | `SUSPENDED`
@@ -58,23 +59,21 @@
 - **Esquema:** `Authorization: Bearer <accessToken>`.
 - **Access Token JWT:**
   - Vigencia: **15 minutos**.
-  - Claims del legacy:
+  - Claims:
     - `sub`: `string` (`userId`)
+    - `organization_id`: `string` (`organizationId`)
     - `role`: `UserRole` (`"OWNER"` | `"TENANT"`)
-    - `organizationId`: `string`
-  - *(Nota de migración .NET: `docs/backend-dotnet-conventions.md` define el claim como `organization_id` en snake_case; el frontend nunca decodifica el JWT sino que lee `user.organizationId` del JSON de `POST /api/auth/login`, por lo que ese cambio interno de claim no rompe `rentura-client`, siempre que `HttpCurrentUser` lea el mismo nombre que emite el generador JWT).*
 - **Refresh Token:**
-  - En legacy: JWT firmado con `JWT_REFRESH_SECRET` (`{ sub, role, organizationId, type: "refresh" }`), vigencia **30 días**, cuyo hash **SHA-256** (hex) se persiste en `RefreshToken.tokenHash`.
-  - En .NET: token opaco aleatorio de 64 bytes en Base64Url, vigencia **30 días**, almacenado como hash SHA-256.
-- **Extracción de contexto:** `userId`, `organizationId` y `role` provienen **exclusivamente** del token JWT validado. Nunca se aceptan headers o parámetros externos para suplantar la organización.
-- **Errores transversales de guards (`JwtAuthGuard` / `RolesGuard`):**
+  - Token opaco aleatorio de 64 bytes en Base64Url, vigencia **30 días**, almacenado en PostgreSQL exclusivamente como hash **SHA-256** (`refresh_tokens.token_hash`).
+- **Extracción de contexto:** `userId`, `organizationId` y `role` provienen **exclusivamente** del token JWT validado (`HttpCurrentUser`). Nunca se aceptan headers o parámetros externos para suplantar la organización.
+- **Errores transversales de autenticación/autorización:**
   - Sin header `Bearer`: `401` `"Inicia sesión para continuar."`
-  - Token expirado, malformado o inválido: `401` `"La sesión venció. Inicia sesión nuevamente."` (el código también contempla `"Token de acceso inválido."` si faltan `sub`/`organizationId` o `type === 'refresh'`, aunque el `try/catch` del guard legacy unifica la respuesta en `"La sesión venció. Inicia sesión nuevamente."`).
+  - Token expirado, malformado o inválido: `401` `"La sesión venció. Inicia sesión nuevamente."`
   - Rol no autorizado para el endpoint: `403` `"No tienes permisos para acceder a este recurso."`
 
-### 1.5 Códigos de estado HTTP en `POST` de acciones
+### 1.5 Códigos de estado HTTP en `POST`
 
-En NestJS todo método `@Post()` sin `@HttpCode(...)` responde **`201 Created`** por defecto (incluyendo acciones como `resend`, `accept` y `mark-paid`). En `rentura-client` (Axios) cualquier código `2xx` es tratado como éxito. Donde corresponda, se indica el código exacto del legacy (`201`) y la convención .NET (`201` al crear recurso / `200` para acciones).
+Los `POST` que crean recursos responden **`201 Created`** y los `POST` de acciones (`login`, `refresh`, `logout`, `resend`, `accept`, `mark-paid`) responden **`200 OK`**.
 
 ---
 
@@ -120,7 +119,7 @@ En NestJS todo método `@Post()` sin `@HttpCode(...)` responde **`201 Created`**
 - **Errores:**
   - `400` `"Falta el token de renovación."`
   - `401` `"La sesión venció. Inicia sesión nuevamente."` (firma inválida/expirada, token no encontrado, ya revocado, vencido o `userId` distinto)
-  - `401` `"Token de renovación inválido."` (en legacy si `payload.type !== 'refresh'`)
+  - `401` `"Token de renovación inválido."`
   - `401` `"La cuenta ya no tiene una organización activa."`
   - `401` `"La sesión ya fue renovada o cerrada."` (condición de carrera en la revocación)
 
@@ -311,11 +310,9 @@ Todos los endpoints de Properties y Units requieren autenticación y rol **`OWNE
 
 #### `GET /api/leases`
 - **Autorización:** Autenticado (`OWNER` o `TENANT`).
-- **Comportamiento en `legacy-nest` (ambigüedad importante):**
-  - El controlador no tiene `@Roles(UserRole.OWNER)` y delega en `ListLeaseAgreementsUseCase`.
-  - **En `legacy-nest`, `ListLeaseAgreementsUseCase` tiene un retorno anticipado:** `if (actor.role === 'TENANT') return []`.
-  - Sin embargo, `PrismaLeaseRepository.listForActor`, el test unitario `list-lease-agreements.use-case.spec.ts` y `rentura-client/src/features/contracts/pages/ContractsPage.jsx` están preparados para que el `TENANT` reciba sus propios contratos (`where: { organizationId, tenantId: userId }`).
-  - *Recomendación para implementación:* mantener compatibilidad con `LeaseAgreementView[]`; definir explícitamente si `TENANT` debe recibir sus contratos propios (como espera `ContractsPage.jsx` y el spec) o `[]` (como ejecutaba el stub en runtime del legacy).
+- **Comportamiento por rol:**
+  - `OWNER`: lista todos los contratos de `organizationId`.
+  - `TENANT`: lista únicamente sus propios contratos dentro de `organizationId` (`tenantId === currentUser.userId`).
 - **Ordenamiento:** `endsAt ASC`.
 - **Respuesta éxito (`200 OK`):** array de `LeaseAgreementView`:
   ```json
@@ -391,7 +388,7 @@ Todos los endpoints de Properties y Units requieren autenticación y rol **`OWNE
   - `adjustmentIndex`?: `AdjustmentIndex`
   - `adjustmentFrequencyMonths`?: `number | null` (`[1,2,3,4,6,12]` cuando `adjustmentIndex !== 'NONE'`)
   - `roundingRule`?: `RoundingRule`
-  - `status`?: `"DRAFT"` | `"ACTIVE"` | `"TERMINATED"` *(nota: el legacy rechaza `"EXPIRED"` aquí; además, si se envían campos de términos junto con `status`, el legacy llama a `validateTerms` que solo permite `DRAFT` o `ACTIVE`)*.
+  - `status`?: `"DRAFT"` | `"ACTIVE"` | `"TERMINATED"` *(nota: se rechaza `"EXPIRED"` en `PATCH`; si se envían campos de términos junto con `status`, solo se permite `DRAFT` o `ACTIVE`)*.
 - **Reglas y efectos:**
   - Un contrato ya `TERMINATED` no puede modificarse (`409`).
   - Al pasar de no-`ACTIVE` a `ACTIVE`: valida solapamiento de fechas y marca la unidad como `OCCUPIED`.
@@ -508,7 +505,7 @@ Todos los endpoints de Properties y Units requieren autenticación y rol **`OWNE
 - **Autorización:** `OWNER`.
 - **Body:** vacío.
 - **Comportamiento:** busca invitación en la org con `status === 'PENDING'` (incluso si ya venció por fecha). Revoca la invitación anterior (`REVOKED`, `revokedAt = now`), crea una nueva con nuevo token aleatorio (32 bytes base64url, guardado como SHA-256) y `expiresAt = now + 7 días`, e intenta enviar el correo.
-- **Respuesta éxito (`201 Created` en legacy / `200 OK` aceptado en .NET):** misma forma `{ invitation, emailSent, inviteUrl? }` que `POST /api/tenants/invitations`.
+- **Respuesta éxito (`200 OK`):** misma forma `{ invitation, emailSent, inviteUrl? }` que `POST /api/tenants/invitations`.
 - **Errores:**
   - `404` `"No encontramos una invitación pendiente."`
   - `503` (errores de configuración SMTP si falla mailer).
@@ -547,7 +544,7 @@ Todos los endpoints de Properties y Units requieren autenticación y rol **`OWNE
 - **Body (JSON):**
   - `token`: `string` (requerido, longitud `1..200`).
   - `password`?: `string` (requerido si `accountExists === false`; longitud `8..128`).
-- **Respuesta éxito (`201 Created` en legacy / `200 OK` en .NET):**
+- **Respuesta éxito (`200 OK`):**
   ```json
   { "email": "nuevo@correo.com" }
   ```
@@ -650,7 +647,7 @@ Todos los endpoints de Properties y Units requieren autenticación y rol **`OWNE
 - **Body (JSON):**
   - `reference`?: `string` (`trim()`, máx 120; si no se envía, mantiene la referencia existente).
 - **Comportamiento:** pasa el cargo `PENDING` a `PAID`, fija `paidAt = now`, guarda `reference` si se envió y emite evento `payment.charge.paid` (`PaymentMarkedPaidEvent`).
-- **Respuesta éxito (`201 Created` en legacy / `200 OK` en .NET):** objeto `PaymentView`.
+- **Respuesta éxito (`200 OK`):** objeto `PaymentView`.
 - **Errores:**
   - `400` `"La referencia no puede superar los 120 caracteres."`
   - `403` `"Solo el propietario puede gestionar cargos."`
@@ -676,7 +673,7 @@ Todos los endpoints de Properties y Units requieren autenticación y rol **`OWNE
   - `OWNER`: todos los tickets de `organizationId` y todas las unidades de propiedades de `organizationId`.
   - `TENANT`: solo tickets donde `reportedById === userId` dentro de `organizationId`, y en `requestableUnits` solo unidades donde tiene un `Lease` con `status === 'ACTIVE'` en `organizationId`.
 - **Ordenamiento:**
-  - `tickets`: `priority DESC, updatedAt DESC` *(nota: en PostgreSQL/Prisma el orden del enum `TicketPriority` es `LOW < NORMAL < HIGH < EMERGENCY`, por lo que `DESC` ubica primero `EMERGENCY`, luego `HIGH`, `NORMAL`, `LOW`)*.
+  - `tickets`: `priority DESC, updatedAt DESC` *(el orden de severidad ubica primero `EMERGENCY`, luego `HIGH`, `NORMAL`, `LOW`)*.
   - `quotes` dentro de cada ticket: `createdAt DESC`.
   - `requestableUnits`: `property.name ASC, unit.number ASC`.
 - **Respuesta éxito (`200 OK`):** objeto envolvente `{ tickets, requestableUnits }`:
@@ -829,7 +826,7 @@ Definida en `maintenance/domain/ticket-status.ts`:
 
 ### 3.4 Invitaciones de inquilinos (`tenants` y `tenant-invitations`)
 
-- **Generación y almacenamiento:** token aleatorio de 32 bytes (`base64url` en legacy; 64 bytes o equivalente seguro en .NET), almacenado exclusivamente como hash **SHA-256** (`tokenHash`). Expiración: **7 días**.
+- **Generación y almacenamiento:** token opaco aleatorio de 64 bytes en Base64Url, almacenado exclusivamente como hash **SHA-256** (`token_hash`). Expiración: **7 días**.
 - **Unicidad al invitar:** no permite invitar si el correo ya tiene membresía `TENANT` + `ACTIVE` en la organización, o si ya existe una invitación `PENDING` no expirada (`expiresAt > now`).
 - **Envío de correo y enlace manual:**
   - Con SMTP configurado: envía correo HTML/texto y retorna `{ invitation, emailSent: true }`.
@@ -860,21 +857,20 @@ Calculado exclusivamente para `organizationId` del token `OWNER`:
 - **`incomeHistory`:** exactamente 6 entradas mensuales consecutivas (`YYYY-MM`), desde hace 5 meses hasta el mes actual inclusive, sumando `amount` de pagos `PAID` con `paidAt >= primer día de (mes actual - 5)` agrupados por mes de `paidAt` (`0` en meses sin cobros).
 - **`recentActivity`:** arreglo vacío `[]`.
 
-### 3.6 Datos exactos del seed demo (`prisma/seed.js`)
+### 3.6 Datos del seed demo (`DemoDataSeeder`)
 
-Se ejecuta únicamente fuera de producción (`NODE_ENV !== 'production'` y `DEMO_SEED_ENABLED === 'true'`):
+Se ejecuta de forma idempotente cuando `Seed:Enabled` es `true` en `Development` (o con `Seed:AllowInNonDevelopment = true`):
 
-| Entidad | Valores exactos (`prisma/seed.js` + `.env.example`) |
+| Entidad | Valores por defecto (`appsettings.Development.json`) |
 | --- | --- |
 | **Organization** | `name`: `"Rentura Demo"`, `slug`: `"rentura-demo"`, `defaultLocale`: `"es-AR"` |
-| **User (Owner)** | `email`: `DEMO_OWNER_EMAIL` (`"propietario@rentura.local"`), `password`: `DEMO_OWNER_PASSWORD` (`"Rentura-Owner-2026!"`), `name`: `"Alex Propietario"` |
+| **User (Owner)** | `email`: `"propietario@rentura.local"`, `password`: `"Rentura-Owner-2026!"`, `name`: `"Alex Propietario"` |
 | **Membership (Owner)** | `role`: `OWNER`, `status`: `ACTIVE` |
-| **User (Tenant)** | `email`: `DEMO_TENANT_EMAIL` (`"inquilino@rentura.local"`), `password`: `DEMO_TENANT_PASSWORD` (`"Rentura-Tenant-2026!"`), `name`: `"Sam Inquilino"` |
+| **User (Tenant)** | `email`: `"inquilino@rentura.local"`, `password`: `"Rentura-Tenant-2026!"`, `name`: `"Sam Inquilino"` |
 | **Membership (Tenant)** | `role`: `TENANT`, `status`: `ACTIVE` |
 | **Property** | `name`: `"Edificio Demo"`, `address`: `"Av. Belgrano 1200"`, `city`: `"San Miguel de Tucumán"`, `status`: `ACTIVE` |
 | **Unit 1** | `number`: `"2A"`, `monthlyRent`: `320000`, `status`: `OCCUPIED` |
 | **Unit 2** | `number`: `"3B"`, `monthlyRent`: `350000`, `status`: `AVAILABLE` |
 | **Lease** | Unidad `"2A"`, Inquilino `"Sam Inquilino"`, `startsAt`: `now - 2 meses`, `endsAt`: `startsAt + 1 año`, `monthlyRent`: `320000`, `deposit`: `320000`, `currency`: `"ARS"`, `dueDay`: `10`, `adjustmentIndex`: `"NONE"`, `adjustmentFrequencyMonths`: `null`, `roundingRule`: `"NONE"`, `status`: `ACTIVE` |
+| **RentalPayment** | Cargo `RENT` pendiente del período actual (`320000 ARS`, vencimiento día 10) |
 | **MaintenanceTicket** | Unidad `"2A"`, `reportedBy`: `"Sam Inquilino"`, `title`: `"Revisar calefón de unidad 2A"`, `description`: `"El agua caliente demora en salir. Solicitud de demostración."`, `category`: `"GAS"`, `priority`: `"NORMAL"`, `status`: `"OPEN"` |
-
-*(Nota: `prisma/seed.js` no crea registros de `RentalPayment` ni `TenantInvitation`; si `DemoDataSeeder` en .NET agrega un pago demo según `docs/backend-dotnet-conventions.md`, debe hacerlo de forma idempotente sin alterar los datos base anteriores).*

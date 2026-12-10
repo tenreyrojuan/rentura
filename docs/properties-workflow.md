@@ -16,4 +16,4 @@ Endpoints:
 - `PATCH/DELETE /api/units/:unitId`
 
 Todas las operaciones requieren rol de propietario y limitan lecturas/escrituras
-al `organizationId` del access token.
+al claim `organization_id` del access token.

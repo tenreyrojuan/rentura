@@ -1,23 +1,20 @@
-# Alcance funcional derivado del informe AlquiTuc
+# Alcance funcional y roadmap
 
-Estas funciones forman parte del backlog de Rentura y se implementarán por
-bounded context, no como lógica dentro de `App.jsx`:
+## Implementado en la versión actual
 
-- Alta de cuenta, selección de plan y organizaciones.
-- Inmuebles, unidades, inquilinos y contratos.
-- Parámetros de actualización: índice, periodicidad, moneda y redondeo.
-- Comparador entre actualización contractual e IPC, mostrando siempre ambos
-  valores como referencia y sin reemplazar automáticamente el importe pactado.
-- Calendario y seguimiento de cobros, pagos pendientes y reportes.
-- Fichas manuales de vencimientos y constancias para EDET, SAT y Naturgy NOA.
-- Mantenimiento con tickets, presupuestos, proveedores y estados.
-- Comunicaciones internas, correo y preparación de mensajes para WhatsApp
-  enviados voluntariamente por el propietario.
-- PWA con recursos básicos disponibles offline; las operaciones sensibles y
-  formularios de pagos/contratos requieren conexión.
-- Auditoría por usuario y fecha, permisos por organización y respaldos.
-- Mercado Pago como adaptador futuro para suscripciones y cobros.
+- **Organizaciones, usuarios y sesiones:** multi-tenancy estricto por organización, roles `OWNER` y `TENANT`, autenticación JWT con refresh tokens rotativos e invitación de inquilinos por enlace personal con vencimiento a los 7 días.
+- **Inmuebles y unidades:** alta, edición, archivado lógico y control de ocupación derivada de contratos.
+- **Contratos de alquiler (Leasing):** fechas, depósito, día de vencimiento (1–28), índice de actualización (`ICL`, `IPC`, `Casa Propia`), periodicidad, moneda y regla de redondeo.
+- **Cobros y servicios:** cargos manuales por período (`RENT`, `DEPOSIT`, `UTILITY` con soporte para EDET, SAT y Naturgy NOA, `MAINTENANCE`), detección de vencidos, cancelación lógica y registro de pagos recibidos.
+- **Mantenimiento:** tickets reportables por propietarios e inquilinos, máquina de estados validada, carga de presupuestos de proveedores y aprobación/rechazo explícito.
+- **Dashboard operativo:** cartera de propiedades, distribución de unidades, cobros pendientes, tickets abiertos e historial de ingresos acreditados de los últimos 6 meses consumiendo `GET /api/dashboard/summary`.
 
-El dashboard actual usa un adaptador de datos de ejemplo mientras no exista una
-organización autenticada. Cuando se configure `rentura.organizationId` y el API
-esté disponible, `useDashboard` consume `GET /dashboard/summary`.
+## Backlog / iteraciones futuras
+
+- Alta pública de cuenta, selección de plan y cambio entre múltiples organizaciones.
+- Comparador entre actualización contractual e IPC, mostrando siempre ambos valores como referencia sin reemplazar automáticamente el importe pactado.
+- Adjuntos opcionales (fotos de diagnóstico) en mantenimiento con políticas de almacenamiento y retención.
+- Comunicaciones internas y preparación de mensajes para WhatsApp enviados voluntariamente por el propietario.
+- PWA con recursos básicos disponibles offline (manteniendo conexión obligatoria para operaciones sensibles).
+- Auditoría extendida por usuario/fecha y respaldos automatizados.
+- Integraciones externas detrás de adaptadores: Google OAuth y Mercado Pago para suscripciones y cobros.

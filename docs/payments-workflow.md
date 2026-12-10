@@ -20,4 +20,4 @@ API:
 - `POST /api/payments` (propietario)
 - `PATCH /api/payments/:paymentId` (propietario; solo pendientes)
 - `POST /api/payments/:paymentId/mark-paid` (propietario)
-- `DELETE /api/payments/:paymentId` (cancelación reversible, solo pendientes)
+- `DELETE /api/payments/:paymentId` (cancelación lógica auditable a `CANCELLED`, solo pendientes)

@@ -9,7 +9,15 @@ El backend está implementado en **.NET 10 / C#** siguiendo **Clean Architecture
 - `Rentura.Persistence`: `RenturaDbContext` (PostgreSQL con `Npgsql` y `EFCore.NamingConventions`), configuraciones Fluent API (`HasConversion`, `ComplexProperty`, `.ValueGeneratedNever()`), auditoría con `TimeProvider` y despacho de domain events.
 - `Rentura.Application`: casos de uso CQRS propios (`ICommand`, `IQuery`, handlers `internal sealed`), puertos (`IEmailSender`, `IClientUrlProvider`, `ICurrentUser`, `IAccessTokenIssuer`, `IRefreshTokenGenerator`, `IPasswordHasher`, `ITokenHasher`), decoradores GoF de logging registrados con `Scrutor`. Los handlers inyectan `RenturaDbContext` directamente, sin capa de repositorios.
 - `Rentura.Infrastructure`: adaptadores concretos (`JwtAccessTokenIssuer`, `OpaqueRefreshTokenGenerator`, `AspNetPasswordHasher`, `Sha256TokenHasher`, `SmtpEmailSender`, `DevelopmentLogEmailSender`, `ClientUrlProvider`), opciones tipadas con `ValidateOnStart` y `DemoDataSeeder`.
-- `Rentura.Api`: composition root, minimal endpoints (`IEndpoint`), middlewares (`CorrelationIdMiddleware`, `ExceptionHandlingMiddleware`), autenticación JWT Bearer, rate limiting, Swagger/OpenAPI, Serilog, CORS, localization (`es-AR`) y `/health`.
+- `Rentura.Api`: composition root, minimal endpoints (`IEndpoint`), middlewares (`CorrelationIdMiddleware`, `ExceptionHandlingMiddleware`), `ForwardedHeaders`, autenticación JWT Bearer, rate limiting, Swagger/OpenAPI, Serilog, CORS, localization (`es-AR`) y `/health`.
+
+## Stack y estructura del frontend (`rentura-client`)
+
+El frontend está implementado en **React 19 + TypeScript estricto (`strict: true`) + Vite 8 + Tailwind CSS v4** siguiendo **Screaming Architecture** y **Atomic Design**:
+
+- `src/app/`: contexto global de sesión y cultura (`AppContext`), rutas protegidas por rol (`ProtectedRoute`, `routeConfig`) y layouts (`RootLayout`, `WorkspaceLayout`).
+- `src/shared/`: primitivas UI accesibles (React 19 con `ref` como prop, sin `forwardRef`), cliente HTTP `apiClient` con interceptor de refresco automático de JWT ante `401`, extractor centralizado de errores (`getApiErrorMessage`), persistencia de sesión (`sessionStorage`) y utilidades de formato `es-AR`.
+- `src/features/<feature>/`: cada módulo separa lógica pura (`domain/` sin React), componentes de UI (`components/`), estado y efectos (`hooks/`), acceso HTTP (`infrastructure/`) y composición de pantalla (`pages/`).
 
 ## Bounded contexts
 

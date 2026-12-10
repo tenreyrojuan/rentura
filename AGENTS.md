@@ -22,7 +22,8 @@ aplicación debe resolver textos y formatos a partir de la cultura activa (`es-A
 
 ## Frontend
 
-- Estructura por feature: `src/app`, `src/shared`, `src/features/<feature>`.
+- Estructura por feature: `src/app`, `src/shared`, `src/features/<feature>` (separando `domain/`,
+  `components/`, `hooks/`, `infrastructure/` y `pages/`).
 - Respetar la identidad visual aprobada de Rentura: verde bosque `#123B2E`, bosque profundo
   `#10231B`, negro verdoso `#101713`, verde hoja `#527B44`, fondos cálidos `#F5F6F1` y superficies
   blancas. Extender tokens semánticos existentes; no crear paletas aisladas por pantalla ni usar

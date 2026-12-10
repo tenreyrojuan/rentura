@@ -1,19 +1,44 @@
-# React + Vite
+# Rentura Client (React 19 + TypeScript)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend web de **Rentura**, construido con **React 19**, **TypeScript estricto (`strict: true`)**, **Vite 8** y **Tailwind CSS v4**.
 
-Currently, two official plugins are available:
+## Estructura
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```text
+src/
+├── app/                   # Contexto global (AppContext), rutas protegidas y layouts
+├── shared/                # Primitivas UI (sin forwardRef), cliente Axios, sesión y formato es-AR
+└── features/              # Screaming Architecture por dominio funcional
+    ├── auth/
+    ├── contracts/
+    ├── dashboard/
+    ├── home/
+    ├── maintenance/
+    ├── payments/
+    ├── properties/
+    └── tenants/
+```
 
-## React Compiler
+Cada feature principal separa responsabilidades en:
+- `domain/`: lógica pura, reglas de estado, formateadores y normalización de payloads (TypeScript puro sin React).
+- `components/`: formularios, tarjetas y listas componibles.
+- `hooks/`: estado y efectos sobre servicios.
+- `infrastructure/`: llamadas HTTP contra `rentura-api` usando `apiClient`.
+- `pages/`: composición delgada de la pantalla.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Requisitos y configuración
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+- Node.js `20+` o `24` (Vite 8 requiere Node >= 20).
+- Copiar `.env.example` a `.env` y configurar `VITE_API_URL` (por defecto `http://localhost:3000/api`).
+- Para activar las tarjetas de autocompletado demo en `/login`, definir `VITE_SHOW_DEMO_CREDENTIALS="true"` y las variables `VITE_DEMO_*`.
 
-## Expanding the ESLint configuration
+## Comandos
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev                        # Servidor de desarrollo (http://localhost:5173)
+npm run typecheck                  # Verificación TypeScript (tsc --noEmit)
+npm run lint -- --max-warnings=0   # ESLint + typescript-eslint + React Hooks
+npm run build                      # Typecheck + build de producción (dist/)
+npm run format                     # Formateo con Prettier
+```
