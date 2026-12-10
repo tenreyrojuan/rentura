@@ -113,11 +113,10 @@ export function HomePage() {
         <nav
           aria-hidden={!mobileMenuOpen}
           aria-label="Navegación móvil"
-          className={`overflow-hidden bg-[var(--surface)] transition-[max-height,opacity] duration-[var(--duration-base)] ease-[var(--ease-out)] md:hidden ${
-            mobileMenuOpen
+          className={`overflow-hidden bg-[var(--surface)] transition-[max-height,opacity] duration-[var(--duration-base)] ease-[var(--ease-out)] md:hidden ${mobileMenuOpen
               ? 'max-h-80 border-t border-[var(--border)] px-5 py-4 opacity-100'
               : 'max-h-0 border-t border-transparent px-5 py-0 opacity-0'
-          }`}
+            }`}
           id="mobile-nav"
           inert={!mobileMenuOpen}
         >
@@ -193,14 +192,6 @@ export function HomePage() {
               </div>
 
               <dl className="mt-8 grid grid-cols-2 gap-5 border-t border-[var(--border)] pt-5">
-                <div>
-                  <dt className="text-xs font-medium text-[var(--text-tertiary)]">
-                    Moneda y cultura
-                  </dt>
-                  <dd className="mt-1 text-sm font-semibold text-[var(--brand-ink)]">
-                    Pesos (ARS) y formato es-AR
-                  </dd>
-                </div>
                 <div>
                   <dt className="text-xs font-medium text-[var(--text-tertiary)]">Acceso seguro</dt>
                   <dd className="mt-1 text-sm font-semibold text-[var(--brand-ink)]">
