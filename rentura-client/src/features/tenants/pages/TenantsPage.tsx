@@ -1,22 +1,38 @@
 import { useState } from 'react'
 import { Check, Copy, Edit2, Mail, Send, Trash2, UserPlus, Users, X } from 'lucide-react'
 import { useForm } from 'react-hook-form'
+import { EmptyState } from '../../../shared/components/EmptyState'
+import { Badge, type BadgeVariant } from '../../../shared/components/ui/Badge'
 import { Button } from '../../../shared/components/ui/Button'
 import { Card, CardBody, CardHeader } from '../../../shared/components/ui/Card'
 import { IconButton } from '../../../shared/components/ui/IconButton'
 import { Input } from '../../../shared/components/ui/Input'
 import { Notice } from '../../../shared/components/ui/Notice'
-import { FormSelect } from '../../../shared/components/ui/Select'
 import { SectionHeader } from '../../../shared/components/ui/SectionHeader'
+import { FormSelect } from '../../../shared/components/ui/Select'
 import { StatStrip } from '../../../shared/components/ui/StatStrip'
-import { Badge } from '../../../shared/components/ui/Badge'
-import { EmptyState } from '../../../shared/components/EmptyState'
 import { WorkspaceSkeleton } from '../../../shared/components/ui/WorkspaceSkeleton'
-import { useTenants } from '../hooks/useTenants'
+import {
+  type CancelInvitationResponse,
+  type InviteTenantInput,
+  type InviteTenantResponse,
+  type Tenant,
+  type TenantEditableStatus,
+  type TenantInvitation,
+  type TenantInvitationState,
+  type TenantStatus,
+  type UpdateTenantInput,
+  useTenants,
+} from '../hooks/useTenants'
 
 const locale = 'es-AR'
 
-function formatDate(value) {
+interface StatusMeta {
+  label: string
+  variant: BadgeVariant
+}
+
+function formatDate(value: string | null | undefined): string {
   if (!value) return '—'
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return '—'
@@ -27,7 +43,7 @@ function formatDate(value) {
   }).format(date)
 }
 
-function getTenantStatusMeta(status) {
+function getTenantStatusMeta(status: TenantStatus): StatusMeta {
   switch (status) {
     case 'ACTIVE':
       return { label: 'Activo', variant: 'green' }
@@ -40,7 +56,7 @@ function getTenantStatusMeta(status) {
   }
 }
 
-function getInvitationStatusMeta(status) {
+function getInvitationStatusMeta(status: TenantInvitationState): StatusMeta {
   switch (status) {
     case 'PENDING':
       return { label: 'Pendiente', variant: 'amber' }
@@ -72,7 +88,7 @@ export function TenantsPage() {
   const activeTenants = tenants.filter((tenant) => tenant.status === 'ACTIVE')
   const pendingInvitations = invitations.filter((invitation) => invitation.status === 'PENDING')
 
-  function handleAction(message) {
+  function handleAction(message: string) {
     setSuccess(message)
     window.setTimeout(() => setSuccess(''), 5000)
   }
@@ -170,8 +186,13 @@ export function TenantsPage() {
   )
 }
 
-function InvitationForm({ onCancel, onInvite }) {
-  const [manualLink, setManualLink] = useState(null)
+interface InvitationFormProps {
+  onCancel: () => void
+  onInvite: (input: InviteTenantInput) => Promise<InviteTenantResponse | null>
+}
+
+function InvitationForm({ onCancel, onInvite }: InvitationFormProps) {
+  const [manualLink, setManualLink] = useState<string | null>(null)
   const [deliveryFailed, setDeliveryFailed] = useState(false)
   const [copied, setCopied] = useState(false)
   const {
@@ -179,9 +200,9 @@ function InvitationForm({ onCancel, onInvite }) {
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm({ defaultValues: { name: '', email: '' } })
+  } = useForm<InviteTenantInput>({ defaultValues: { name: '', email: '' } })
 
-  async function submit(values) {
+  async function submit(values: InviteTenantInput) {
     setManualLink(null)
     setDeliveryFailed(false)
     const result = await onInvite(values)
@@ -322,7 +343,13 @@ function InvitationForm({ onCancel, onInvite }) {
   )
 }
 
-function TenantsList({ tenants, onUpdate, onInvite }) {
+interface TenantsListProps {
+  tenants: Tenant[]
+  onUpdate: (id: string, input: UpdateTenantInput) => Promise<Tenant | null>
+  onInvite: () => void
+}
+
+function TenantsList({ tenants, onUpdate, onInvite }: TenantsListProps) {
   return (
     <section aria-label="Inquilinos registrados">
       <Card>
@@ -375,20 +402,32 @@ function TenantsList({ tenants, onUpdate, onInvite }) {
   )
 }
 
-function TenantRow({ tenant, onUpdate }) {
+interface TenantEditFormValues {
+  name: string
+  status: TenantEditableStatus
+}
+
+interface TenantRowProps {
+  tenant: Tenant
+  onUpdate: (id: string, input: UpdateTenantInput) => Promise<Tenant | null>
+}
+
+function TenantRow({ tenant, onUpdate }: TenantRowProps) {
   const [isEditing, setIsEditing] = useState(false)
   const statusMeta = getTenantStatusMeta(tenant.status)
+  const editableStatus: TenantEditableStatus =
+    tenant.status === 'SUSPENDED' ? 'SUSPENDED' : 'ACTIVE'
   const {
     register,
     handleSubmit,
     control,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm({
-    defaultValues: { name: tenant.name, status: tenant.status },
+  } = useForm<TenantEditFormValues>({
+    defaultValues: { name: tenant.name, status: editableStatus },
   })
 
-  async function submit(values) {
+  async function submit(values: TenantEditFormValues) {
     const result = await onUpdate(tenant.id, values)
     if (result) setIsEditing(false)
   }
@@ -428,7 +467,7 @@ function TenantRow({ tenant, onUpdate }) {
         <Button
           className="h-10"
           onClick={() => {
-            reset({ name: tenant.name, status: tenant.status })
+            reset({ name: tenant.name, status: editableStatus })
             setIsEditing(false)
           }}
           type="button"
@@ -477,7 +516,14 @@ function TenantRow({ tenant, onUpdate }) {
   )
 }
 
-function InvitationsList({ invitations, onCancel, onResend, onInvite }) {
+interface InvitationsListProps {
+  invitations: TenantInvitation[]
+  onCancel: (id: string) => Promise<CancelInvitationResponse | null>
+  onResend: (id: string) => Promise<InviteTenantResponse | null>
+  onInvite: () => void
+}
+
+function InvitationsList({ invitations, onCancel, onResend, onInvite }: InvitationsListProps) {
   return (
     <section aria-label="Invitaciones enviadas">
       <Card>
@@ -532,7 +578,13 @@ function InvitationsList({ invitations, onCancel, onResend, onInvite }) {
   )
 }
 
-function InvitationRow({ invitation, onCancel, onResend }) {
+interface InvitationRowProps {
+  invitation: TenantInvitation
+  onCancel: (id: string) => Promise<CancelInvitationResponse | null>
+  onResend: (id: string) => Promise<InviteTenantResponse | null>
+}
+
+function InvitationRow({ invitation, onCancel, onResend }: InvitationRowProps) {
   const [confirmCancel, setConfirmCancel] = useState(false)
   const statusMeta = getInvitationStatusMeta(invitation.status)
   const canManage = invitation.status === 'PENDING'

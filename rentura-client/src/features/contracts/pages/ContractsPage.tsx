@@ -1,26 +1,33 @@
 import { useMemo, useState } from 'react'
 import { FileText } from 'lucide-react'
-import { Badge } from '../../../shared/components/ui/Badge'
-import { Card, CardBody } from '../../../shared/components/ui/Card'
-import { Select } from '../../../shared/components/ui/Select'
-import { SectionHeader } from '../../../shared/components/ui/SectionHeader'
-import { StatStrip } from '../../../shared/components/ui/StatStrip'
-import { EmptyState } from '../../../shared/components/EmptyState'
-import { WorkspaceSkeleton } from '../../../shared/components/ui/WorkspaceSkeleton'
-import { SearchField } from '../../../shared/components/ui/SearchField'
 import { useAppContext } from '../../../app/context/useAppContext'
+import { EmptyState } from '../../../shared/components/EmptyState'
+import { Badge, type BadgeVariant } from '../../../shared/components/ui/Badge'
+import { Card, CardBody } from '../../../shared/components/ui/Card'
+import { SearchField } from '../../../shared/components/ui/SearchField'
+import { SectionHeader } from '../../../shared/components/ui/SectionHeader'
+import { Select } from '../../../shared/components/ui/Select'
+import { StatStrip } from '../../../shared/components/ui/StatStrip'
+import { WorkspaceSkeleton } from '../../../shared/components/ui/WorkspaceSkeleton'
 import { formatCurrency } from '../../../shared/i18n/locale'
-import { useLeaseAgreements } from '../hooks/useLeaseAgreements'
+import {
+  type LeaseAgreement,
+  type LeaseStatus,
+  useLeaseAgreements,
+} from '../hooks/useLeaseAgreements'
 
-const statusLabels = {
+type LeaseStatusFilter = 'ALL' | LeaseStatus
+
+const statusLabels: Record<LeaseStatus, string> = {
   DRAFT: 'Borrador',
   ACTIVE: 'Vigente',
   EXPIRED: 'Vencido',
   TERMINATED: 'Finalizado',
 }
+
 const pageLoadedAt = Date.now()
 
-const statusBadge = {
+const statusBadge: Record<LeaseStatus, BadgeVariant> = {
   ACTIVE: 'green',
   DRAFT: 'amber',
   EXPIRED: 'slate',
@@ -30,9 +37,9 @@ const statusBadge = {
 export function ContractsPage() {
   const { user, locale } = useAppContext()
   const { leases, loading, error } = useLeaseAgreements()
-  const [statusFilter, setStatusFilter] = useState('ALL')
+  const [statusFilter, setStatusFilter] = useState<LeaseStatusFilter>('ALL')
   const [search, setSearch] = useState('')
-  const isOwner = user.role === 'OWNER'
+  const isOwner = user?.role === 'OWNER'
 
   const filteredLeases = useMemo(() => {
     const query = search.trim().toLocaleLowerCase(locale)
@@ -53,7 +60,7 @@ export function ContractsPage() {
   const activeCount = leases.filter((lease) => lease.status === 'ACTIVE').length
   const endingSoonCount = leases.filter((lease) => {
     if (lease.status !== 'ACTIVE') return false
-    const daysRemaining = (new Date(lease.endsAt) - pageLoadedAt) / 86_400_000
+    const daysRemaining = (new Date(lease.endsAt).getTime() - pageLoadedAt) / 86_400_000
     return daysRemaining >= 0 && daysRemaining <= 60
   }).length
 
@@ -94,7 +101,7 @@ export function ContractsPage() {
               value={search}
             />
             <div className="sm:w-56">
-              <Select
+              <Select<LeaseStatusFilter>
                 id="contract-status"
                 label="Estado del contrato"
                 onChange={setStatusFilter}
@@ -150,7 +157,13 @@ export function ContractsPage() {
   )
 }
 
-function LeaseCard({ lease, isOwner, locale }) {
+interface LeaseCardProps {
+  lease: LeaseAgreement
+  isOwner: boolean
+  locale: string
+}
+
+function LeaseCard({ lease, isOwner, locale }: LeaseCardProps) {
   return (
     <article className="border border-[var(--border)] bg-[var(--surface)] p-5 transition-colors duration-[var(--duration-base)] ease-[var(--ease-out)] hover:bg-[var(--elevated)]">
       <header className="flex items-start justify-between gap-3">
@@ -204,7 +217,12 @@ function LeaseCard({ lease, isOwner, locale }) {
   )
 }
 
-function Detail({ label, value }) {
+interface DetailProps {
+  label: string
+  value: string
+}
+
+function Detail({ label, value }: DetailProps) {
   return (
     <div>
       <dt className="text-xs font-medium text-[var(--text-tertiary)]">{label}</dt>

@@ -1,9 +1,45 @@
 import { useCallback, useEffect, useState } from 'react'
-import { tenantService } from '../infrastructure/tenantService'
+import { getApiErrorMessage } from '../../../shared/infrastructure/http/getApiErrorMessage'
+import {
+  type CancelInvitationResponse,
+  type InviteTenantInput,
+  type InviteTenantResponse,
+  type Tenant,
+  type TenantEditableStatus,
+  type TenantInvitation,
+  type TenantInvitationState,
+  type TenantStatus,
+  type UpdateTenantInput,
+  tenantService,
+} from '../infrastructure/tenantService'
 
-export function useTenants() {
-  const [tenants, setTenants] = useState([])
-  const [invitations, setInvitations] = useState([])
+export type {
+  CancelInvitationResponse,
+  InviteTenantInput,
+  InviteTenantResponse,
+  Tenant,
+  TenantEditableStatus,
+  TenantInvitation,
+  TenantInvitationState,
+  TenantStatus,
+  UpdateTenantInput,
+}
+
+export interface UseTenantsResult {
+  tenants: Tenant[]
+  invitations: TenantInvitation[]
+  loading: boolean
+  error: string
+  reload: () => Promise<void>
+  inviteTenant: (input: InviteTenantInput) => Promise<InviteTenantResponse | null>
+  resendInvitation: (id: string) => Promise<InviteTenantResponse | null>
+  cancelInvitation: (id: string) => Promise<CancelInvitationResponse | null>
+  updateTenant: (id: string, input: UpdateTenantInput) => Promise<Tenant | null>
+}
+
+export function useTenants(): UseTenantsResult {
+  const [tenants, setTenants] = useState<Tenant[]>([])
+  const [invitations, setInvitations] = useState<TenantInvitation[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
@@ -16,10 +52,12 @@ export function useTenants() {
       ])
       setTenants(tenantList)
       setInvitations(invitationList)
-    } catch (requestError) {
+    } catch (requestError: unknown) {
       setError(
-        requestError.response?.data?.message ??
+        getApiErrorMessage(
+          requestError,
           'No pudimos cargar la información de inquilinos. Intenta nuevamente.',
+        ),
       )
     } finally {
       setLoading(false)
@@ -28,7 +66,7 @@ export function useTenants() {
 
   useEffect(() => {
     let active = true
-    async function bootstrap() {
+    async function bootstrap(): Promise<void> {
       try {
         const [tenantList, invitationList] = await Promise.all([
           tenantService.getAll(),
@@ -38,34 +76,35 @@ export function useTenants() {
           setTenants(tenantList)
           setInvitations(invitationList)
         }
-      } catch (requestError) {
+      } catch (requestError: unknown) {
         if (active) {
           setError(
-            requestError.response?.data?.message ??
+            getApiErrorMessage(
+              requestError,
               'No pudimos cargar la información de inquilinos. Intenta nuevamente.',
+            ),
           )
         }
       } finally {
         if (active) setLoading(false)
       }
     }
-    bootstrap()
+    void bootstrap()
     return () => {
       active = false
     }
   }, [])
 
   const perform = useCallback(
-    async (action) => {
+    async <TResult>(action: () => Promise<TResult>): Promise<TResult | null> => {
       setError('')
       try {
         const result = await action()
         await load()
         return result
-      } catch (actionError) {
+      } catch (actionError: unknown) {
         setError(
-          actionError.response?.data?.message ??
-            'No se pudo completar la acción. Intenta nuevamente.',
+          getApiErrorMessage(actionError, 'No se pudo completar la acción. Intenta nuevamente.'),
         )
         return null
       }
