@@ -27,7 +27,7 @@ const practicalChanges = [
     area: 'Control por organización',
     problem: 'Depender de una sola planilla donde cualquiera borra una fila o ve datos ajenos.',
     solution:
-      'Cada organización aísla sus inmuebles, contratos y pagos. Las sesiones usan tokens rotativos y las invitaciones vencen automáticamente a los 7 días.',
+      'Cada organización mantiene aislados sus inmuebles, contratos y pagos. Cada persona entra con su propia cuenta y las invitaciones vencen automáticamente a los 7 días.',
   },
 ]
 

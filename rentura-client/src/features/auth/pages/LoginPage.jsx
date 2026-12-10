@@ -59,7 +59,7 @@ export function LoginPage() {
   }
 
   return (
-    <section className="grid min-h-svh bg-[var(--canvas)] lg:grid-cols-[minmax(20rem,0.82fr)_minmax(0,1.18fr)]">
+    <section className="grid min-h-svh bg-[var(--canvas)] lg:h-svh lg:grid-cols-[minmax(20rem,0.82fr)_minmax(0,1.18fr)] lg:overflow-hidden">
       <aside className="surface-dark relative hidden overflow-hidden border-r border-white/10 bg-[var(--brand-forest-deep)] px-8 py-8 text-white lg:flex lg:flex-col lg:justify-between xl:px-12">
         <Link
           aria-label="Rentura, inicio"
@@ -100,7 +100,7 @@ export function LoginPage() {
         </div>
       </aside>
 
-      <section className="flex items-center justify-center px-5 py-5 sm:px-10 sm:py-7 lg:justify-start lg:px-[clamp(3rem,7vw,7rem)] lg:py-10">
+      <section className="flex items-center justify-center px-5 py-5 sm:px-10 sm:py-7 lg:justify-start lg:overflow-y-auto lg:px-[clamp(3rem,7vw,7rem)] lg:py-6">
         <div className="w-full max-w-md">
           <Link
             aria-label="Rentura, inicio"
@@ -114,11 +114,11 @@ export function LoginPage() {
               rentura
             </span>
           </Link>
-          <header className="mb-6">
+          <header className="mb-5">
             <h1 className="font-display text-4xl font-medium leading-[1.05] tracking-[-0.025em] text-[var(--brand-ink)] sm:text-[2.75rem]">
               Iniciar sesión
             </h1>
-            <p className="mt-3 text-sm leading-6 text-[var(--text-secondary)]">
+            <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
               Elegí cómo participas en la organización e ingresa los datos de tu cuenta.
             </p>
           </header>
@@ -247,7 +247,7 @@ export function LoginPage() {
 
             {serverError && (
               <p
-                className="border border-[var(--accent-rose)]/35 bg-[var(--accent-rose-soft)] px-4 py-3 text-sm text-[var(--accent-rose)]"
+                className="rounded-lg border border-[var(--accent-rose)]/35 bg-[var(--accent-rose-soft)] px-3.5 py-2.5 text-xs leading-5 text-[var(--accent-rose)]"
                 ref={serverErrorRef}
                 role="alert"
                 tabIndex={-1}
@@ -276,10 +276,10 @@ export function LoginPage() {
             onSelect={handleDemoSelect}
           />
 
-          <p className="mt-5 text-center text-sm text-[var(--text-secondary)]">
+          <p className="mt-4 text-center text-xs leading-5 text-[var(--text-secondary)]">
             ¿Necesitas acceso? Solicita una invitación al administrador de tu organización.
           </p>
-          <p className="mt-4 text-center text-xs leading-5 text-[var(--text-tertiary)]">
+          <p className="mt-2 text-center text-xs leading-5 text-[var(--text-tertiary)]">
             Al continuar, aceptas nuestros términos de uso y política de privacidad.
           </p>
         </div>

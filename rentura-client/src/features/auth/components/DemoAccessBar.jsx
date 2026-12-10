@@ -30,7 +30,7 @@ export function DemoAccessBar({ disabled, onSelect }) {
   return (
     <section
       aria-label="Acceso rápido de demostración"
-      className="mt-6"
+      className="mt-4"
     >
       <div className="flex items-center gap-3">
         <span
