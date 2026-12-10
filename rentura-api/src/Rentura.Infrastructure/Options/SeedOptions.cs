@@ -6,6 +6,8 @@ public sealed class SeedOptions
 
     public bool Enabled { get; set; }
 
+    public bool AllowInNonDevelopment { get; set; }
+
     public string OrganizationName { get; set; } = "Rentura Demo";
 
     public string OwnerEmail { get; set; } = "propietario@rentura.local";

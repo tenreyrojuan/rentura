@@ -38,13 +38,9 @@ internal sealed class DatabaseStartupHostedService : IHostedService
 
     public async Task StartAsync(CancellationToken cancellationToken)
     {
-        if (!_environment.IsDevelopment())
-        {
-            return;
-        }
-
         var shouldMigrate = _databaseOptions.Value.ApplyMigrationsOnStartup;
-        var shouldSeed = _seedOptions.Value.Enabled;
+        var shouldSeed = _seedOptions.Value.Enabled &&
+                         (_environment.IsDevelopment() || _seedOptions.Value.AllowInNonDevelopment);
 
         if (!shouldMigrate && !shouldSeed)
         {
@@ -56,7 +52,7 @@ internal sealed class DatabaseStartupHostedService : IHostedService
 
         if (shouldMigrate && dbContext.Database.IsRelational())
         {
-            _logger.LogInformation("Aplicando migraciones de base de datos al iniciar en desarrollo.");
+            _logger.LogInformation("Aplicando migraciones de base de datos al iniciar ({Environment}).", _environment.EnvironmentName);
             await dbContext.Database.MigrateAsync(cancellationToken);
         }
 
