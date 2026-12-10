@@ -1,4 +1,11 @@
-function SkeletonBlock({ className = '', style }) {
+import type { CSSProperties } from 'react'
+
+interface SkeletonBlockProps {
+  className?: string
+  style?: CSSProperties
+}
+
+function SkeletonBlock({ className = '', style }: SkeletonBlockProps) {
   return (
     <span
       aria-hidden="true"
@@ -8,7 +15,15 @@ function SkeletonBlock({ className = '', style }) {
   )
 }
 
-export function WorkspaceSkeleton({ variant = 'records', label = 'Cargando contenido…' }) {
+export interface WorkspaceSkeletonProps {
+  variant?: 'records' | 'dashboard'
+  label?: string
+}
+
+export function WorkspaceSkeleton({
+  variant = 'records',
+  label = 'Cargando contenido…',
+}: WorkspaceSkeletonProps) {
   const isDashboard = variant === 'dashboard'
 
   return (

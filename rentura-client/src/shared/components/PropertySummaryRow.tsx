@@ -1,6 +1,21 @@
+import type { ReactNode } from 'react'
 import { Building2 } from 'lucide-react'
 
-// Shared by dashboard summaries and the property management list.
+export interface PropertySummaryMetric {
+  label: string
+  value: ReactNode
+  detail?: ReactNode
+}
+
+export interface PropertySummaryRowProps {
+  name: string
+  address: string
+  statusLabel?: string
+  statusTone?: 'active' | 'inactive'
+  metrics: readonly PropertySummaryMetric[]
+  actions?: ReactNode
+  className?: string
+}
 
 export function PropertySummaryRow({
   name,
@@ -10,7 +25,7 @@ export function PropertySummaryRow({
   metrics,
   actions,
   className = '',
-}) {
+}: PropertySummaryRowProps) {
   return (
     <article
       className={`grid min-w-0 gap-x-8 gap-y-4 py-5 sm:grid-cols-[minmax(0,1fr)_minmax(17rem,0.9fr)] ${className}`}

@@ -1,12 +1,22 @@
+import type { ReactNode } from 'react'
+
+export interface SectionHeaderProps {
+  title?: ReactNode
+  description?: ReactNode
+  children?: ReactNode
+  className?: string
+  as?: 'h1' | 'h2' | 'h3' | 'h4'
+}
+
 export function SectionHeader({
   title,
   description,
   children,
   className = '',
   as: Heading = 'h2',
-}) {
+}: SectionHeaderProps) {
   return (
-    <header className={`${className}`}>
+    <header className={className}>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           {title && (

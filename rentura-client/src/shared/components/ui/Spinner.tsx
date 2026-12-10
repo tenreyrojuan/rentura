@@ -1,6 +1,12 @@
 import { LoaderCircle } from 'lucide-react'
 
-export function Spinner({ size = 16, className = '', label }) {
+export interface SpinnerProps {
+  size?: number
+  className?: string
+  label?: string
+}
+
+export function Spinner({ size = 16, className = '', label }: SpinnerProps) {
   return (
     <span
       className={`inline-flex items-center gap-2 ${className}`}

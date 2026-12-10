@@ -1,6 +1,23 @@
+import type { ChangeEventHandler } from 'react'
 import { Search } from 'lucide-react'
 
-export function SearchField({ id, label, onChange, placeholder, value, className = '' }) {
+export interface SearchFieldProps {
+  id: string
+  label: string
+  onChange: ChangeEventHandler<HTMLInputElement>
+  placeholder?: string
+  value: string
+  className?: string
+}
+
+export function SearchField({
+  id,
+  label,
+  onChange,
+  placeholder,
+  value,
+  className = '',
+}: SearchFieldProps) {
   return (
     <label
       className={`relative block min-w-0 ${className}`}

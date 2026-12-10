@@ -1,9 +1,11 @@
-import { forwardRef } from 'react'
+import type { ComponentPropsWithRef, ReactNode } from 'react'
 
-export const Textarea = forwardRef(function Textarea(
-  { className = '', error, id, label, ...props },
-  ref,
-) {
+export interface TextareaProps extends ComponentPropsWithRef<'textarea'> {
+  error?: string
+  label?: ReactNode
+}
+
+export function Textarea({ className = '', error, id, label, ref, ...props }: TextareaProps) {
   return (
     <label
       className="block text-xs font-semibold text-[var(--text-secondary)]"
@@ -11,7 +13,7 @@ export const Textarea = forwardRef(function Textarea(
     >
       {label}
       <textarea
-        aria-describedby={error ? `${id}-error` : undefined}
+        aria-describedby={error && id ? `${id}-error` : undefined}
         aria-invalid={Boolean(error)}
         className={`
           mt-2 block min-h-24 w-full resize-y rounded-lg border bg-[var(--surface)]
@@ -30,7 +32,7 @@ export const Textarea = forwardRef(function Textarea(
       {error && (
         <span
           className="mt-1.5 block font-sans text-xs font-normal text-[var(--accent-rose)]"
-          id={`${id}-error`}
+          id={id ? `${id}-error` : undefined}
           role="alert"
         >
           {error}
@@ -38,4 +40,4 @@ export const Textarea = forwardRef(function Textarea(
       )}
     </label>
   )
-})
+}

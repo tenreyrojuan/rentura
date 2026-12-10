@@ -1,9 +1,11 @@
-import { forwardRef } from 'react'
+import type { ComponentPropsWithRef, ReactNode } from 'react'
 
-export const Input = forwardRef(function Input(
-  { className = '', error, id, label, ...props },
-  ref,
-) {
+export interface InputProps extends ComponentPropsWithRef<'input'> {
+  error?: string
+  label?: ReactNode
+}
+
+export function Input({ className = '', error, id, label, ref, ...props }: InputProps) {
   return (
     <label
       className="block text-xs font-semibold text-[var(--text-secondary)]"
@@ -11,7 +13,7 @@ export const Input = forwardRef(function Input(
     >
       {label}
       <input
-        aria-describedby={error ? `${id}-error` : undefined}
+        aria-describedby={error && id ? `${id}-error` : undefined}
         aria-invalid={Boolean(error)}
         className={`
           mt-2 block w-full rounded-lg border bg-[var(--surface)] px-3.5 py-2.5
@@ -30,7 +32,7 @@ export const Input = forwardRef(function Input(
       {error && (
         <span
           className="mt-1.5 block font-sans text-xs font-normal text-[var(--accent-rose)]"
-          id={`${id}-error`}
+          id={id ? `${id}-error` : undefined}
           role="alert"
         >
           {error}
@@ -38,4 +40,4 @@ export const Input = forwardRef(function Input(
       )}
     </label>
   )
-})
+}

@@ -1,9 +1,10 @@
-import { forwardRef } from 'react'
+import type { ComponentPropsWithRef } from 'react'
 
-export const IconButton = forwardRef(function IconButton(
-  { className = '', children, label, ...props },
-  ref,
-) {
+export interface IconButtonProps extends ComponentPropsWithRef<'button'> {
+  label: string
+}
+
+export function IconButton({ className = '', children, label, ref, ...props }: IconButtonProps) {
   return (
     <button
       aria-label={label}
@@ -23,4 +24,4 @@ export const IconButton = forwardRef(function IconButton(
       {children}
     </button>
   )
-})
+}

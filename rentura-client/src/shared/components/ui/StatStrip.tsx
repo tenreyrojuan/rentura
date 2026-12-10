@@ -1,4 +1,18 @@
-export function StatStrip({ items, label = 'Resumen', className = '' }) {
+import type { ReactNode } from 'react'
+
+export interface StatStripItem {
+  label: string
+  value: ReactNode
+  hint?: ReactNode
+}
+
+export interface StatStripProps {
+  items: readonly StatStripItem[]
+  label?: string
+  className?: string
+}
+
+export function StatStrip({ items, label = 'Resumen', className = '' }: StatStripProps) {
   return (
     <section
       aria-label={label}
@@ -10,10 +24,10 @@ export function StatStrip({ items, label = 'Resumen', className = '' }) {
           key={item.label}
         >
           <p className="text-xs text-[var(--text-tertiary)]">{item.label}</p>
-          <strong className="mt-3 block  text-[2rem] leading-none  text-[var(--brand-ink)]">
+          <strong className="mt-3 block text-[2rem] leading-none text-[var(--brand-ink)]">
             {item.value}
           </strong>
-          {item.hint && <p className="mt-2  text-xs   text-[var(--text-tertiary)]">{item.hint}</p>}
+          {item.hint && <p className="mt-2 text-xs text-[var(--text-tertiary)]">{item.hint}</p>}
         </article>
       ))}
     </section>

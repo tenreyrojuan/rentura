@@ -1,56 +1,97 @@
 import {
   Children,
-  useCallback,
-  forwardRef,
+  type ComponentPropsWithoutRef,
+  type FocusEvent,
+  type KeyboardEvent,
+  type ReactElement,
+  type ReactNode,
+  type Ref,
   isValidElement,
+  useCallback,
   useEffect,
   useId,
   useMemo,
   useRef,
   useState,
 } from 'react'
-import { Controller } from 'react-hook-form'
+import {
+  type Control,
+  Controller,
+  type FieldPath,
+  type FieldPathValue,
+  type FieldValues,
+  type RegisterOptions,
+} from 'react-hook-form'
 import { Check, ChevronDown } from 'lucide-react'
 
-export const Select = forwardRef(function Select(
-  {
-    className = '',
-    children,
-    defaultValue = '',
-    disabled = false,
-    error,
-    id,
-    label,
-    name,
-    onBlur,
-    onChange,
-    placeholder,
-    required = false,
-    value,
-    ...buttonProps
-  },
+interface ParsedOption {
+  value: string
+  label: ReactNode
+  disabled: boolean
+}
+
+type OptionElementProps = ComponentPropsWithoutRef<'option'>
+
+function isOptionElement(child: ReactNode): child is ReactElement<OptionElementProps> {
+  return isValidElement(child) && child.type === 'option'
+}
+
+type NativeButtonProps = Omit<
+  ComponentPropsWithoutRef<'button'>,
+  'children' | 'defaultValue' | 'onBlur' | 'onChange' | 'value'
+>
+
+export interface SelectProps<TValue extends string = string> extends NativeButtonProps {
+  children?: ReactNode
+  defaultValue?: TValue
+  error?: string
+  label?: ReactNode
+  onBlur?: () => void
+  onChange?: (value: TValue) => void
+  placeholder?: string
+  required?: boolean
+  value?: TValue
+  ref?: Ref<HTMLButtonElement>
+}
+
+export function Select<TValue extends string = string>({
+  className = '',
+  children,
+  defaultValue,
+  disabled = false,
+  error,
+  id,
+  label,
+  name,
+  onBlur,
+  onChange,
+  placeholder,
+  required = false,
+  value,
   ref,
-) {
+  ...buttonProps
+}: SelectProps<TValue>) {
   const generatedId = useId()
   const controlId = id ?? generatedId
   const labelId = `${controlId}-label`
   const valueId = `${controlId}-value`
   const listboxId = `${controlId}-options`
-  const rootRef = useRef(null)
-  const buttonRef = useRef(null)
-  const optionRefs = useRef([])
+  const rootRef = useRef<HTMLDivElement | null>(null)
+  const buttonRef = useRef<HTMLButtonElement | null>(null)
+  const optionRefs = useRef<Array<HTMLLIElement | null>>([])
   const typeaheadRef = useRef('')
-  const typeaheadTimerRef = useRef(null)
+  const typeaheadTimerRef = useRef<number | null>(null)
   const isControlled = value !== undefined
   const [uncontrolledValue, setUncontrolledValue] = useState(String(defaultValue ?? ''))
   const [open, setOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(-1)
-  const [placement, setPlacement] = useState('bottom')
+  const [placement, setPlacement] = useState<'bottom' | 'top'>('bottom')
   const [menuMaxHeight, setMenuMaxHeight] = useState(256)
-  const options = useMemo(
+
+  const options = useMemo<ParsedOption[]>(
     () =>
       Children.toArray(children)
-        .filter((child) => isValidElement(child) && child.type === 'option')
+        .filter(isOptionElement)
         .map((child) => ({
           value: String(child.props.value ?? child.props.children ?? ''),
           label: child.props.children,
@@ -58,11 +99,24 @@ export const Select = forwardRef(function Select(
         })),
     [children],
   )
+
   const currentValue = isControlled ? String(value ?? '') : String(uncontrolledValue ?? '')
   const selectedIndex = options.findIndex((option) => option.value === currentValue)
   const selectedOption = selectedIndex >= 0 ? options[selectedIndex] : null
   const displayValue = selectedOption?.label ?? placeholder ?? 'Seleccionar'
   const enabledIndices = options.flatMap((option, index) => (option.disabled ? [] : [index]))
+
+  const setButtonNode = useCallback(
+    (node: HTMLButtonElement | null) => {
+      buttonRef.current = node
+      if (typeof ref === 'function') {
+        ref(node)
+      } else if (ref && 'current' in ref) {
+        ref.current = node
+      }
+    },
+    [ref],
+  )
 
   const positionMenu = useCallback(() => {
     const bounds = buttonRef.current?.getBoundingClientRect()
@@ -82,8 +136,11 @@ export const Select = forwardRef(function Select(
   useEffect(() => {
     if (!open) return undefined
 
-    function closeOnOutsidePointer(event) {
-      if (!rootRef.current?.contains(event.target)) setOpen(false)
+    function closeOnOutsidePointer(event: PointerEvent) {
+      const target = event.target
+      if (target instanceof Node && !rootRef.current?.contains(target)) {
+        setOpen(false)
+      }
     }
 
     document.addEventListener('pointerdown', closeOnOutsidePointer)
@@ -104,7 +161,9 @@ export const Select = forwardRef(function Select(
 
   useEffect(
     () => () => {
-      if (typeaheadTimerRef.current) window.clearTimeout(typeaheadTimerRef.current)
+      if (typeaheadTimerRef.current !== null) {
+        window.clearTimeout(typeaheadTimerRef.current)
+      }
     },
     [],
   )
@@ -123,7 +182,7 @@ export const Select = forwardRef(function Select(
     setOpen(true)
   }
 
-  function moveActive(direction) {
+  function moveActive(direction: 1 | -1) {
     if (!enabledIndices.length) return
     const currentPosition = enabledIndices.indexOf(activeIndex)
     const nextPosition =
@@ -135,18 +194,18 @@ export const Select = forwardRef(function Select(
     setActiveIndex(enabledIndices[nextPosition])
   }
 
-  function commitOption(index) {
+  function commitOption(index: number) {
     const option = options[index]
     if (!option || option.disabled) return
 
     if (!isControlled) setUncontrolledValue(option.value)
-    onChange?.(option.value)
+    onChange?.(option.value as TValue)
     onBlur?.()
     setOpen(false)
     buttonRef.current?.focus()
   }
 
-  function handleKeyDown(event) {
+  function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
     if (disabled) return
 
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -189,7 +248,7 @@ export const Select = forwardRef(function Select(
     if (event.key.length === 1 && !event.altKey && !event.ctrlKey && !event.metaKey) {
       const query = `${typeaheadRef.current}${event.key}`.toLocaleLowerCase()
       typeaheadRef.current = query
-      if (typeaheadTimerRef.current) window.clearTimeout(typeaheadTimerRef.current)
+      if (typeaheadTimerRef.current !== null) window.clearTimeout(typeaheadTimerRef.current)
       typeaheadTimerRef.current = window.setTimeout(() => {
         typeaheadRef.current = ''
       }, 650)
@@ -205,8 +264,9 @@ export const Select = forwardRef(function Select(
     }
   }
 
-  function handleBlur(event) {
-    if (rootRef.current?.contains(event.relatedTarget)) return
+  function handleBlur(event: FocusEvent<HTMLButtonElement>) {
+    const related = event.relatedTarget
+    if (related instanceof Node && rootRef.current?.contains(related)) return
     setOpen(false)
     onBlur?.()
   }
@@ -250,13 +310,9 @@ export const Select = forwardRef(function Select(
         onBlur={handleBlur}
         onClick={() => (open ? setOpen(false) : openAt())}
         onKeyDown={handleKeyDown}
-        ref={(node) => {
-          buttonRef.current = node
-          if (typeof ref === 'function') ref(node)
-          else if (ref) ref.current = node
-        }}
-        type="button"
+        ref={setButtonNode}
         role="combobox"
+        type="button"
         value={currentValue}
       >
         <span
@@ -350,9 +406,22 @@ export const Select = forwardRef(function Select(
       )}
     </div>
   )
-})
+}
 
-export function FormSelect({ control, defaultValue = '', name, rules, ...props }) {
+export interface FormSelectProps<
+  TFieldValues extends FieldValues = FieldValues,
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
+> extends Omit<SelectProps<string>, 'defaultValue' | 'name' | 'onBlur' | 'onChange' | 'ref' | 'value'> {
+  control: Control<TFieldValues>
+  defaultValue?: FieldPathValue<TFieldValues, TName>
+  name: TName
+  rules?: RegisterOptions<TFieldValues, TName>
+}
+
+export function FormSelect<
+  TFieldValues extends FieldValues = FieldValues,
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
+>({ control, defaultValue, name, rules, ...props }: FormSelectProps<TFieldValues, TName>) {
   return (
     <Controller
       control={control}
@@ -361,9 +430,14 @@ export function FormSelect({ control, defaultValue = '', name, rules, ...props }
       render={({ field, fieldState }) => (
         <Select
           {...props}
-          {...field}
+          disabled={props.disabled ?? field.disabled}
           error={fieldState.error?.message ?? props.error}
-          required={Boolean(rules?.required)}
+          name={field.name}
+          onBlur={field.onBlur}
+          onChange={field.onChange}
+          ref={field.ref}
+          required={Boolean(rules?.required) || props.required}
+          value={field.value === undefined || field.value === null ? '' : String(field.value)}
         />
       )}
       rules={rules}
