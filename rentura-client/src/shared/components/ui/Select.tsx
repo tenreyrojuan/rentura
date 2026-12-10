@@ -411,7 +411,10 @@ export function Select<TValue extends string = string>({
 export interface FormSelectProps<
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
-> extends Omit<SelectProps<string>, 'defaultValue' | 'name' | 'onBlur' | 'onChange' | 'ref' | 'value'> {
+> extends Omit<
+  SelectProps<string>,
+  'defaultValue' | 'name' | 'onBlur' | 'onChange' | 'ref' | 'value'
+> {
   control: Control<TFieldValues>
   defaultValue?: FieldPathValue<TFieldValues, TName>
   name: TName

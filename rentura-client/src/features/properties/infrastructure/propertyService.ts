@@ -34,10 +34,7 @@ export const propertyService = {
     return data
   },
   async createUnit(propertyId: string, input: CreateUnitInput): Promise<UnitListItem> {
-    const { data } = await apiClient.post<UnitListItem>(
-      `/properties/${propertyId}/units`,
-      input,
-    )
+    const { data } = await apiClient.post<UnitListItem>(`/properties/${propertyId}/units`, input)
     return data
   },
   async updateUnit(unitId: string, input: UpdateUnitInput): Promise<UnitListItem> {

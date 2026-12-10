@@ -63,10 +63,7 @@ export function useTenantInvitation(token: string | null): UseTenantInvitationRe
         return await tenantInvitationService.accept({ token, ...input })
       } catch (requestError) {
         setError(
-          getApiErrorMessage(
-            requestError,
-            'No pudimos aceptar la invitación. Intenta nuevamente.',
-          ),
+          getApiErrorMessage(requestError, 'No pudimos aceptar la invitación. Intenta nuevamente.'),
         )
         return null
       }

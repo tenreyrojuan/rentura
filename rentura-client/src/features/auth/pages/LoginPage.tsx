@@ -5,10 +5,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { Button } from '../../../shared/components/ui/Button'
 import { IconButton } from '../../../shared/components/ui/IconButton'
 import { useAppContext } from '../../../app/context/useAppContext'
-import type {
-  LoginCredentials,
-  UserRole,
-} from '../../../shared/infrastructure/auth/sessionStorage'
+import type { LoginCredentials, UserRole } from '../../../shared/infrastructure/auth/sessionStorage'
 import { getApiErrorMessage } from '../../../shared/infrastructure/http/getApiErrorMessage'
 import { type DemoAccount, DemoAccessBar } from '../components/DemoAccessBar'
 import propertyIllustration from '../../../assets/property-hero.svg'
@@ -89,7 +86,7 @@ export function LoginPage() {
         </Link>
 
         <div className="relative z-10 max-w-lg">
-          <h2 className="font-display text-4xl font-medium leading-[1.05] tracking-[-0.025em] xl:text-5xl">
+          <h2 className="font-display text-4xl font-medium leading-[1.05] tracking-tight xl:text-5xl">
             De contrato a reparación, un solo historial.
           </h2>
           <p className="mt-6 max-w-md text-sm leading-7 text-(--text-on-brand-secondary)">
@@ -129,7 +126,7 @@ export function LoginPage() {
             </span>
           </Link>
           <header className="mb-5">
-            <h1 className="font-display text-4xl font-medium leading-[1.05] tracking-[-0.025em] text-(--brand-ink) sm:text-[2.75rem]">
+            <h1 className="font-display text-4xl font-medium leading-[1.05] tracking-tight text-(--brand-ink) sm:text-[2.75rem]">
               Iniciar sesión
             </h1>
             <p className="mt-2 text-sm leading-6 text-(--text-secondary)">

@@ -30,7 +30,7 @@ export function WorkspaceSkeleton({
     <section
       aria-busy="true"
       aria-label={label}
-      className="mx-auto max-w-[1440px] space-y-8 px-5 py-8 sm:px-8 sm:py-10 lg:px-12"
+      className="mx-auto max-w-360 space-y-8 px-5 py-8 sm:px-8 sm:py-10 lg:px-12"
     >
       <span
         className="sr-only"

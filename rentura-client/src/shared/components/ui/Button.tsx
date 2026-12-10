@@ -1,13 +1,11 @@
 import type { ComponentPropsWithRef } from 'react'
 
 const variants = {
-  primary:
-    'bg-(--brand-forest) text-white hover:bg-(--brand-forest-deep) active:brightness-90',
+  primary: 'bg-(--brand-forest) text-white hover:bg-(--brand-forest-deep) active:brightness-90',
   secondary:
     'bg-transparent text-(--brand-ink) border border-(--brand-ink)/25 hover:border-(--brand-ink) hover:bg-(--brand-ink)/3',
   accent: 'bg-(--brand-green) text-white hover:bg-(--brand-forest) active:brightness-90',
-  ghost:
-    'bg-transparent text-(--brand-green) hover:bg-(--state-hover) active:bg-(--state-active)',
+  ghost: 'bg-transparent text-(--brand-green) hover:bg-(--state-hover) active:bg-(--state-active)',
   danger: 'bg-(--accent-rose) text-white hover:brightness-95 active:brightness-90',
 } as const
 

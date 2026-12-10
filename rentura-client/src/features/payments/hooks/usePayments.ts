@@ -13,7 +13,9 @@ export function usePayments() {
     try {
       setPayments(await paymentService.list())
     } catch (requestError) {
-      setError(getApiErrorMessage(requestError, 'No pudimos cargar los cargos. Intenta nuevamente.'))
+      setError(
+        getApiErrorMessage(requestError, 'No pudimos cargar los cargos. Intenta nuevamente.'),
+      )
     } finally {
       setLoading(false)
     }
@@ -49,7 +51,9 @@ export function usePayments() {
         await load()
         return result
       } catch (actionError) {
-        setError(getApiErrorMessage(actionError, 'No se pudo guardar el cambio. Intenta nuevamente.'))
+        setError(
+          getApiErrorMessage(actionError, 'No se pudo guardar el cambio. Intenta nuevamente.'),
+        )
         return null
       }
     },

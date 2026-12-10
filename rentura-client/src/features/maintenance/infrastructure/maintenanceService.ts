@@ -35,9 +35,12 @@ export const maintenanceService = {
     ticketId: string,
     status: UpdateTicketStatusValue,
   ): Promise<MaintenanceTicketView> {
-    const { data } = await apiClient.patch<MaintenanceTicketView>(`${endpoint}/${ticketId}/status`, {
-      status,
-    })
+    const { data } = await apiClient.patch<MaintenanceTicketView>(
+      `${endpoint}/${ticketId}/status`,
+      {
+        status,
+      },
+    )
     return data
   },
 }

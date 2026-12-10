@@ -41,7 +41,7 @@ export function AcceptInvitationPage() {
       <aside className="surface-dark relative hidden overflow-hidden border-r border-white/10 bg-(--brand-forest-deep) px-10 py-10 text-white lg:flex lg:flex-col lg:justify-between xl:px-16">
         <Brand />
         <div className="relative z-10 max-w-lg">
-          <h2 className="font-display text-4xl font-medium leading-[1.05] tracking-[-0.025em] xl:text-5xl">
+          <h2 className="font-display text-4xl font-medium leading-[1.05] tracking-tight xl:text-5xl">
             Acceso personal para inquilinos.
           </h2>
           <p className="mt-6 max-w-md text-sm leading-7 text-(--text-on-brand-secondary)">
@@ -81,7 +81,7 @@ export function AcceptInvitationPage() {
           </div>
 
           <header className="mb-8">
-            <h1 className="font-display text-4xl font-medium leading-[1.05] tracking-[-0.025em] text-(--brand-ink) sm:text-[2.75rem]">
+            <h1 className="font-display text-4xl font-medium leading-[1.05] tracking-tight text-(--brand-ink) sm:text-[2.75rem]">
               Aceptar invitación
             </h1>
             <p className="mt-3 text-sm leading-6 text-(--text-secondary)">

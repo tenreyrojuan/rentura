@@ -91,7 +91,7 @@ export function TicketsPage() {
   }
 
   return (
-    <section className="mx-auto max-w-[1440px] space-y-6 px-5 py-8 sm:space-y-8 sm:px-8 lg:px-12">
+    <section className="mx-auto max-w-360 space-y-6 px-5 py-8 sm:space-y-8 sm:px-8 lg:px-12">
       <SectionHeader
         as="h1"
         description="Reporta problemas, sigue su estado y revisa los presupuestos asociados."
@@ -147,8 +147,8 @@ export function TicketsPage() {
 
       {!isOwner && (
         <aside className="border-l-2 border-(--border-strong) bg-(--muted) p-4 text-sm text-(--text-secondary)">
-          <strong className="text-(--brand-forest)">¿Para qué sirven las fotos?</strong> Ayudan
-          a explicar el problema antes de una visita y documentar el estado inicial o la reparación.
+          <strong className="text-(--brand-forest)">¿Para qué sirven las fotos?</strong> Ayudan a
+          explicar el problema antes de una visita y documentar el estado inicial o la reparación.
           Por ahora son opcionales y no se solicitan; podemos agregarlas si te aportan valor.
         </aside>
       )}
@@ -493,9 +493,7 @@ function QuoteCard({ quote, isOwner, locale, onDecision }: QuoteCardProps) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="font-semibold text-(--brand-ink)">{quote.vendor}</p>
-          {quote.notes && (
-            <p className="mt-1 text-sm text-(--text-secondary)">{quote.notes}</p>
-          )}
+          {quote.notes && <p className="mt-1 text-sm text-(--text-secondary)">{quote.notes}</p>}
           <p className="mt-2 text-xs text-(--text-tertiary)">
             Estado: {quote.status.toLowerCase()}
           </p>

@@ -45,9 +45,9 @@ export function RolePerspective() {
       className="border-t border-(--border) bg-(--surface)"
       id="roles"
     >
-      <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-20 sm:px-8 lg:grid-cols-12 lg:px-12 lg:py-28">
+      <div className="mx-auto grid max-w-360 gap-12 px-5 py-20 sm:px-8 lg:grid-cols-12 lg:px-12 lg:py-28">
         <div className="lg:col-span-5">
-          <h2 className="font-display max-w-md text-3xl font-medium leading-[1.08] tracking-[-0.025em] text-(--brand-ink) sm:text-[2.6rem]">
+          <h2 className="font-display max-w-md text-3xl font-medium leading-[1.08] tracking-tight text-(--brand-ink) sm:text-[2.6rem]">
             Un mismo historial, permisos separados desde el primer día.
           </h2>
           <p className="mt-5 max-w-md text-[15px] leading-7 text-(--text-secondary)">

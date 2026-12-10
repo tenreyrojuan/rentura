@@ -20,7 +20,7 @@ export function SectionHeader({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           {title && (
-            <Heading className="font-display text-3xl font-medium leading-[1.08] tracking-[-0.025em] text-(--brand-ink) sm:text-4xl">
+            <Heading className="font-display text-3xl font-medium leading-[1.08] tracking-tight text-(--brand-ink) sm:text-4xl">
               {title}
             </Heading>
           )}

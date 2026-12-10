@@ -29,7 +29,10 @@ import type {
 
 function shouldOpenCreateFromState(state: unknown): boolean {
   return (
-    typeof state === 'object' && state !== null && 'openCreate' in state && state.openCreate === true
+    typeof state === 'object' &&
+    state !== null &&
+    'openCreate' in state &&
+    state.openCreate === true
   )
 }
 
@@ -92,7 +95,7 @@ export function PropertiesPage() {
   }
 
   return (
-    <section className="mx-auto max-w-[1440px] space-y-6 px-5 py-8 sm:space-y-8 sm:px-8 lg:px-12">
+    <section className="mx-auto max-w-360 space-y-6 px-5 py-8 sm:space-y-8 sm:px-8 lg:px-12">
       <SectionHeader
         as="h1"
         description="Administra inmuebles y sus unidades desde tu organización."
@@ -593,9 +596,7 @@ function UnitRow({ unit, onSave, onArchive, onReactivate }: UnitRowProps) {
             })}
           />
           {unit.status === 'OCCUPIED' ? (
-            <p className="self-end pb-2 text-xs text-(--text-secondary)">
-              Ocupada por contrato
-            </p>
+            <p className="self-end pb-2 text-xs text-(--text-secondary)">Ocupada por contrato</p>
           ) : (
             <FormSelect
               control={control}
@@ -634,9 +635,7 @@ function UnitRow({ unit, onSave, onArchive, onReactivate }: UnitRowProps) {
             </span>
             <span className="mt-1 block text-xs text-(--text-secondary)">{statusLabel}</span>
           </span>
-          <strong className="text-sm text-(--brand-ink)">
-            {formatCurrency(unit.monthlyRent)}
-          </strong>
+          <strong className="text-sm text-(--brand-ink)">{formatCurrency(unit.monthlyRent)}</strong>
           {unit.status === 'INACTIVE' ? (
             <Button
               onClick={onReactivate}

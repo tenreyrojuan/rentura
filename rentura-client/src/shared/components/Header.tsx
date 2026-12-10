@@ -8,7 +8,7 @@ export interface HeaderProps {
 function Header({ title, subtitle }: HeaderProps) {
   return (
     <header className="flex flex-col gap-2 border-b border-t border-(--border) py-7">
-      <h1 className="font-display text-3xl font-medium tracking-[-0.025em] text-(--brand-ink) sm:text-4xl">
+      <h1 className="font-display text-3xl font-medium tracking-tight text-(--brand-ink) sm:text-4xl">
         {title}
       </h1>
       {subtitle && (

@@ -22,9 +22,7 @@ export function StatCard({ label, value, trend, tone }: StatCardProps) {
       <strong className="font-display tabular-nums mt-3 block text-[2.15rem] font-medium leading-none tracking-[-0.02em] text-(--brand-ink)">
         {value}
       </strong>
-      <p className={`mt-3 text-sm ${toneColors[tone] ?? 'text-(--text-secondary)'}`}>
-        {trend}
-      </p>
+      <p className={`mt-3 text-sm ${toneColors[tone] ?? 'text-(--text-secondary)'}`}>{trend}</p>
     </article>
   )
 }

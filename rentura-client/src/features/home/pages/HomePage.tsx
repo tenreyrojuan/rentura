@@ -43,7 +43,7 @@ export function HomePage() {
   return (
     <div className="min-h-screen bg-(--canvas) text-(--brand-ink)">
       <header className="sticky top-0 z-30 border-b border-(--border) bg-(--canvas)/95 backdrop-blur-xs">
-        <div className="mx-auto flex h-18 max-w-[1440px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto flex h-18 max-w-360 items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
           <Link
             aria-label="Rentura, inicio"
             className="flex items-center gap-3"
@@ -165,7 +165,7 @@ export function HomePage() {
       </header>
 
       <main>
-        <section className="mx-auto max-w-[1440px] px-5 py-5 sm:px-8 lg:px-12 lg:py-7">
+        <section className="mx-auto max-w-360 px-5 py-5 sm:px-8 lg:px-12 lg:py-7">
           <div className="grid w-full overflow-hidden rounded-2xl border border-(--border) bg-(--surface) lg:min-h-[min(42rem,calc(100svh-8.5rem))] lg:grid-cols-12">
             <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6 lg:border-r lg:border-(--border) lg:p-10 xl:p-12">
               <div>
@@ -212,7 +212,7 @@ export function HomePage() {
               <figure className="h-full min-h-64 overflow-hidden rounded-xl bg-(--muted) sm:min-h-72 lg:min-h-0">
                 <img
                   alt="Ilustración de una vivienda rodeada de vegetación"
-                  className="h-full max-h-[38rem] w-full object-cover object-center lg:max-h-none"
+                  className="h-full max-h-152 w-full object-cover object-center lg:max-h-none"
                   height="620"
                   src={propertyIllustration}
                   width="760"
@@ -223,12 +223,12 @@ export function HomePage() {
         </section>
 
         <section
-          className="mx-auto max-w-[1440px] scroll-mt-20 px-5 py-16 sm:px-8 lg:px-12 lg:py-24"
+          className="mx-auto max-w-360 scroll-mt-20 px-5 py-16 sm:px-8 lg:px-12 lg:py-24"
           id="practica"
         >
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <h2 className="font-display max-w-sm text-3xl font-medium leading-[1.08] tracking-[-0.025em] text-(--brand-ink) sm:text-[2.6rem]">
+              <h2 className="font-display max-w-sm text-3xl font-medium leading-[1.08] tracking-tight text-(--brand-ink) sm:text-[2.6rem]">
                 Pensado para el día a día de administrar propiedades.
               </h2>
               <p className="mt-4 max-w-sm text-[15px] leading-7 text-(--text-secondary)">
@@ -266,9 +266,9 @@ export function HomePage() {
           className="surface-dark bg-(--brand-forest-deep) text-white"
           id="acceso"
         >
-          <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-8 px-5 py-16 sm:px-8 lg:flex-row lg:items-end lg:px-12 lg:py-20">
+          <div className="mx-auto flex max-w-360 flex-col items-start justify-between gap-8 px-5 py-16 sm:px-8 lg:flex-row lg:items-end lg:px-12 lg:py-20">
             <div className="max-w-xl">
-              <h2 className="font-display text-3xl font-medium leading-[1.08] tracking-[-0.025em] text-white sm:text-4xl">
+              <h2 className="font-display text-3xl font-medium leading-[1.08] tracking-tight text-white sm:text-4xl">
                 ¿Ya tenés cuenta o recibiste una invitación?
               </h2>
               <p className="mt-4 text-sm leading-7 text-(--text-on-brand-secondary)">
@@ -292,14 +292,12 @@ export function HomePage() {
       </main>
 
       <footer className="border-t border-(--border) bg-(--canvas)">
-        <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-6 px-5 py-8 sm:flex-row sm:items-center sm:px-8 lg:px-12">
+        <div className="mx-auto flex max-w-360 flex-col justify-between gap-6 px-5 py-8 sm:flex-row sm:items-center sm:px-8 lg:px-12">
           <div className="flex items-center gap-3">
             <span className="font-display text-xl font-semibold text-(--brand-forest)">
               rentura
             </span>
-            <span className="text-xs text-(--text-tertiary)">
-              Administración de alquileres
-            </span>
+            <span className="text-xs text-(--text-tertiary)">Administración de alquileres</span>
           </div>
           <div className="flex flex-wrap items-center gap-6 text-xs text-(--text-secondary)">
             <a

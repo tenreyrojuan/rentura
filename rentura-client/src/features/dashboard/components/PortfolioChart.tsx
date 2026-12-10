@@ -66,9 +66,7 @@ export function PortfolioChart({ portfolio, className = '' }: PortfolioChartProp
                   <strong className="font-display tabular-nums text-lg font-medium leading-none text-(--brand-ink)">
                     {segment.count}
                   </strong>
-                  <span className="tabular-nums text-xs text-(--text-tertiary)">
-                    {percentage}%
-                  </span>
+                  <span className="tabular-nums text-xs text-(--text-tertiary)">{percentage}%</span>
                 </span>
               </li>
             )

@@ -25,7 +25,7 @@ export function DashboardPage() {
   }
 
   return (
-    <section className="mx-auto max-w-[1440px] px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+    <section className="mx-auto max-w-360 px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
       <Header
         title={`Buen día, ${firstName}`}
         subtitle={
@@ -131,9 +131,7 @@ function IncomeChart({ data, loading, locale, total }: IncomeChartProps) {
           <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-(--brand-ink) sm:text-3xl">
             Ingresos registrados
           </h2>
-          <p className="mt-1 text-sm text-(--text-secondary)">
-            Cobros de los últimos seis meses
-          </p>
+          <p className="mt-1 text-sm text-(--text-secondary)">Cobros de los últimos seis meses</p>
         </div>
         <div className="text-right">
           <p className="text-xs text-(--text-tertiary)">Este mes</p>

@@ -1,10 +1,5 @@
 export type TicketStatus =
-  | 'OPEN'
-  | 'IN_PROGRESS'
-  | 'WAITING_QUOTE'
-  | 'APPROVED'
-  | 'RESOLVED'
-  | 'CANCELLED'
+  'OPEN' | 'IN_PROGRESS' | 'WAITING_QUOTE' | 'APPROVED' | 'RESOLVED' | 'CANCELLED'
 
 export type MaintenanceCategory =
   | 'PLUMBING'

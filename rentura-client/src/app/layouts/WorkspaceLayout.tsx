@@ -42,7 +42,7 @@ export function WorkspaceLayout() {
     <div className="min-h-screen bg-(--canvas) text-(--brand-ink)">
       <aside
         className={`surface-dark fixed inset-y-0 left-0 z-20 hidden flex-col border-r border-white/10 bg-(--brand-forest-deep) py-5 transition-[width,padding] duration-(--duration-slow) ease-(--ease-out) lg:flex ${
-          collapsed ? 'w-16 px-2' : 'w-[272px] px-5'
+          collapsed ? 'w-16 px-2' : 'w-68 px-5'
         }`}
       >
         <div
@@ -183,7 +183,7 @@ export function WorkspaceLayout() {
 
       <div
         className={`min-w-0 transition-[padding] duration-(--duration-slow) ease-(--ease-out) ${
-          collapsed ? 'lg:pl-16' : 'lg:pl-[272px]'
+          collapsed ? 'lg:pl-16' : 'lg:pl-68'
         }`}
       >
         <a

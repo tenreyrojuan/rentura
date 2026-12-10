@@ -98,7 +98,7 @@ export function PaymentsPage() {
   }
 
   return (
-    <section className="mx-auto max-w-[1440px] space-y-6 px-5 py-8 sm:space-y-8 sm:px-8 lg:px-12">
+    <section className="mx-auto max-w-360 space-y-6 px-5 py-8 sm:space-y-8 sm:px-8 lg:px-12">
       <SectionHeader
         as="h1"
         description="Registro manual de cargos y pagos recibidos. Rentura no procesa dinero."

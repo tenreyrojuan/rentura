@@ -48,9 +48,7 @@ export function PropertySummaryRow({
                 <span
                   aria-hidden="true"
                   className={`size-2 rounded-full ${
-                    statusTone === 'active'
-                      ? 'bg-(--brand-green)'
-                      : 'bg-(--border-strong)'
+                    statusTone === 'active' ? 'bg-(--brand-green)' : 'bg-(--border-strong)'
                   }`}
                 />
                 {statusLabel}
@@ -72,9 +70,7 @@ export function PropertySummaryRow({
               {metric.value}
             </dd>
             {metric.detail && (
-              <dd className="mt-0.5 truncate text-xs text-(--text-secondary)">
-                {metric.detail}
-              </dd>
+              <dd className="mt-0.5 truncate text-xs text-(--text-secondary)">{metric.detail}</dd>
             )}
           </div>
         ))}
