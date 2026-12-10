@@ -1,9 +1,18 @@
 import { useCallback, useEffect, useState } from 'react'
+import { getApiErrorMessage } from '../../../shared/infrastructure/http/getApiErrorMessage'
 import { maintenanceService } from '../infrastructure/maintenanceService'
+import type {
+  AddQuoteInput,
+  CreateTicketInput,
+  MaintenanceTicketView,
+  MaintenanceUnitView,
+  QuoteDecision,
+  UpdateTicketStatusValue,
+} from '../types'
 
 export function useMaintenanceTickets() {
-  const [tickets, setTickets] = useState([])
-  const [requestableUnits, setRequestableUnits] = useState([])
+  const [tickets, setTickets] = useState<MaintenanceTicketView[]>([])
+  const [requestableUnits, setRequestableUnits] = useState<MaintenanceUnitView[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [actionError, setActionError] = useState('')
@@ -15,9 +24,7 @@ export function useMaintenanceTickets() {
       setTickets(result.tickets)
       setRequestableUnits(result.requestableUnits)
     } catch (loadError) {
-      setError(
-        loadError.response?.data?.message ?? 'No pudimos cargar los tickets. Intenta nuevamente.',
-      )
+      setError(getApiErrorMessage(loadError, 'No pudimos cargar los tickets. Intenta nuevamente.'))
     } finally {
       setLoading(false)
     }
@@ -36,8 +43,7 @@ export function useMaintenanceTickets() {
       } catch (loadError) {
         if (active) {
           setError(
-            loadError.response?.data?.message ??
-              'No pudimos cargar los tickets. Intenta nuevamente.',
+            getApiErrorMessage(loadError, 'No pudimos cargar los tickets. Intenta nuevamente.'),
           )
         }
       } finally {
@@ -52,7 +58,7 @@ export function useMaintenanceTickets() {
   }, [])
 
   const perform = useCallback(
-    async (action) => {
+    async (action: () => Promise<unknown>): Promise<boolean> => {
       setActionError('')
       try {
         await action()
@@ -60,8 +66,7 @@ export function useMaintenanceTickets() {
         return true
       } catch (actionFailure) {
         setActionError(
-          actionFailure.response?.data?.message ??
-            'No se pudo guardar el cambio. Intenta nuevamente.',
+          getApiErrorMessage(actionFailure, 'No se pudo guardar el cambio. Intenta nuevamente.'),
         )
         return false
       }
@@ -75,11 +80,13 @@ export function useMaintenanceTickets() {
     loading,
     error,
     actionError,
-    createTicket: (input) => perform(() => maintenanceService.createTicket(input)),
-    addQuote: (ticketId, input) => perform(() => maintenanceService.addQuote(ticketId, input)),
-    decideQuote: (quoteId, decision) =>
+    createTicket: (input: CreateTicketInput) =>
+      perform(() => maintenanceService.createTicket(input)),
+    addQuote: (ticketId: string, input: AddQuoteInput) =>
+      perform(() => maintenanceService.addQuote(ticketId, input)),
+    decideQuote: (quoteId: string, decision: QuoteDecision) =>
       perform(() => maintenanceService.decideQuote(quoteId, decision)),
-    updateStatus: (ticketId, status) =>
+    updateStatus: (ticketId: string, status: UpdateTicketStatusValue) =>
       perform(() => maintenanceService.updateStatus(ticketId, status)),
     reload: load,
   }

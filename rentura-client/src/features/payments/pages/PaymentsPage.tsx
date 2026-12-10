@@ -3,7 +3,7 @@ import { CircleDollarSign, ReceiptText } from 'lucide-react'
 import { useForm, useWatch } from 'react-hook-form'
 import { useAppContext } from '../../../app/context/useAppContext'
 import { EmptyState } from '../../../shared/components/EmptyState'
-import { Badge } from '../../../shared/components/ui/Badge'
+import { Badge, type BadgeVariant } from '../../../shared/components/ui/Badge'
 import { Button } from '../../../shared/components/ui/Button'
 import { Card, CardBody, CardHeader } from '../../../shared/components/ui/Card'
 import { Input } from '../../../shared/components/ui/Input'
@@ -13,10 +13,18 @@ import { StatStrip } from '../../../shared/components/ui/StatStrip'
 import { FormSelect, Select } from '../../../shared/components/ui/Select'
 import { WorkspaceSkeleton } from '../../../shared/components/ui/WorkspaceSkeleton'
 import { formatCurrency } from '../../../shared/i18n/locale'
-import { useLeaseAgreements } from '../../contracts/hooks/useLeaseAgreements'
+import { type LeaseAgreement, useLeaseAgreements } from '../../contracts/hooks/useLeaseAgreements'
 import { usePayments } from '../hooks/usePayments'
+import type {
+  CreatePaymentInput,
+  PaymentCategory,
+  PaymentFilter,
+  PaymentView,
+  UpdatePaymentInput,
+  UtilityProvider,
+} from '../types'
 
-const categoryLabels = {
+const categoryLabels: Record<PaymentCategory, string> = {
   RENT: 'Alquiler',
   DEPOSIT: 'Depósito',
   UTILITY: 'Servicio',
@@ -24,7 +32,7 @@ const categoryLabels = {
   OTHER: 'Otro cargo',
 }
 
-const providerLabels = {
+const providerLabels: Record<UtilityProvider, string> = {
   EDET: 'EDET',
   SAT: 'SAT',
   NATURGY_NOA: 'Naturgy NOA',
@@ -36,7 +44,12 @@ const currentPeriod = (() => {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
 })()
 
-function periodOptions(locale) {
+interface PeriodOption {
+  value: string
+  label: string
+}
+
+function periodOptions(locale: string): PeriodOption[] {
   const now = new Date()
   return Array.from({ length: 14 }, (_, index) => {
     const date = new Date(now.getFullYear(), now.getMonth() - 11 + index, 1)
@@ -46,7 +59,7 @@ function periodOptions(locale) {
   })
 }
 
-function getPaymentStatusMeta(payment) {
+function getPaymentStatusMeta(payment: PaymentView): { label: string; variant: BadgeVariant } {
   if (payment.status === 'PAID') return { label: 'Recibido', variant: 'green' }
   if (payment.status === 'CANCELLED') return { label: 'Cancelado', variant: 'slate' }
   if (payment.isOverdue) return { label: 'Vencido', variant: 'rose' }
@@ -55,7 +68,7 @@ function getPaymentStatusMeta(payment) {
 
 export function PaymentsPage() {
   const { user, locale } = useAppContext()
-  const isOwner = user.role === 'OWNER'
+  const isOwner = user?.role === 'OWNER'
   const { leases, loading: leasesLoading } = useLeaseAgreements()
   const {
     payments,
@@ -66,7 +79,7 @@ export function PaymentsPage() {
     markPaid,
     cancelPayment,
   } = usePayments()
-  const [filter, setFilter] = useState('ALL')
+  const [filter, setFilter] = useState<PaymentFilter>('ALL')
   const activeLeases = leases.filter((lease) => lease.status === 'ACTIVE')
 
   const filteredPayments = useMemo(() => {
@@ -125,7 +138,7 @@ export function PaymentsPage() {
             </p>
           </div>
           <div className="w-full sm:w-56">
-            <Select
+            <Select<PaymentFilter>
               id="payments-filter"
               label="Filtrar por estado"
               onChange={setFilter}
@@ -178,7 +191,23 @@ export function PaymentsPage() {
   )
 }
 
-function CreatePaymentForm({ activeLeases, locale, onCreate }) {
+interface CreatePaymentFormProps {
+  activeLeases: LeaseAgreement[]
+  locale: string
+  onCreate: (input: CreatePaymentInput) => Promise<PaymentView | null>
+}
+
+interface CreatePaymentFormValues {
+  leaseId: string
+  category: PaymentCategory
+  periodLabel: string
+  provider: string
+  dueAt?: string
+  amount?: string
+  description?: string
+}
+
+function CreatePaymentForm({ activeLeases, locale, onCreate }: CreatePaymentFormProps) {
   const [success, setSuccess] = useState('')
   const {
     register,
@@ -186,7 +215,7 @@ function CreatePaymentForm({ activeLeases, locale, onCreate }) {
     control,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm({
+  } = useForm<CreatePaymentFormValues>({
     defaultValues: {
       category: 'RENT',
       periodLabel: currentPeriod,
@@ -198,7 +227,7 @@ function CreatePaymentForm({ activeLeases, locale, onCreate }) {
   const selectedLeaseId = useWatch({ control, name: 'leaseId' })
 
   const selectedLease = activeLeases.find((lease) => lease.id === selectedLeaseId)
-  const submit = async (values) => {
+  const submit = async (values: CreatePaymentFormValues) => {
     setSuccess('')
     const result = await onCreate({
       ...values,
@@ -371,9 +400,25 @@ function CreatePaymentForm({ activeLeases, locale, onCreate }) {
   )
 }
 
-function PaymentCard({ payment, isOwner, locale, onMarkPaid, onCancel, onUpdate }) {
+interface PaymentCardProps {
+  payment: PaymentView
+  isOwner: boolean
+  locale: string
+  onMarkPaid: (id: string, reference?: string) => Promise<PaymentView | null>
+  onCancel: (id: string) => Promise<PaymentView | null>
+  onUpdate: (id: string, input: UpdatePaymentInput) => Promise<PaymentView | null>
+}
+
+function PaymentCard({
+  payment,
+  isOwner,
+  locale,
+  onMarkPaid,
+  onCancel,
+  onUpdate,
+}: PaymentCardProps) {
   const [editing, setEditing] = useState(false)
-  const [confirmAction, setConfirmAction] = useState(null)
+  const [confirmAction, setConfirmAction] = useState<'paid' | 'cancel' | null>(null)
   const [feedback, setFeedback] = useState('')
   const categoryName =
     payment.category === 'UTILITY'
@@ -559,12 +604,25 @@ function PaymentCard({ payment, isOwner, locale, onMarkPaid, onCancel, onUpdate 
   )
 }
 
-function PaymentEditForm({ payment, onSave, onCancel }) {
+interface PaymentEditFormProps {
+  payment: PaymentView
+  onSave: (input: UpdatePaymentInput) => Promise<void>
+  onCancel: () => void
+}
+
+interface PaymentEditFormValues {
+  amount: number | string
+  dueAt: string
+  description: string
+  reference: string
+}
+
+function PaymentEditForm({ payment, onSave, onCancel }: PaymentEditFormProps) {
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm({
+  } = useForm<PaymentEditFormValues>({
     defaultValues: {
       amount: payment.amount,
       dueAt: payment.dueAt.slice(0, 10),

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { BadgeCheck, CirclePlus, ClipboardList, Wrench } from 'lucide-react'
 import { useForm, useWatch } from 'react-hook-form'
-import { Badge } from '../../../shared/components/ui/Badge'
+import { Badge, type BadgeVariant } from '../../../shared/components/ui/Badge'
 import { Button } from '../../../shared/components/ui/Button'
 import { Card, CardBody, CardHeader } from '../../../shared/components/ui/Card'
 import { Input } from '../../../shared/components/ui/Input'
@@ -15,8 +15,20 @@ import { WorkspaceSkeleton } from '../../../shared/components/ui/WorkspaceSkelet
 import { useAppContext } from '../../../app/context/useAppContext'
 import { formatCurrency } from '../../../shared/i18n/locale'
 import { useMaintenanceTickets } from '../hooks/useMaintenanceTickets'
+import type {
+  AddQuoteInput,
+  CreateTicketInput,
+  MaintenanceCategory,
+  MaintenanceTicketView,
+  MaintenanceUnitView,
+  QuoteDecision,
+  TicketPriority,
+  TicketQuoteView,
+  TicketStatus,
+  UpdateTicketStatusValue,
+} from '../types'
 
-const statusLabels = {
+const statusLabels: Record<TicketStatus, string> = {
   OPEN: 'Nuevo',
   IN_PROGRESS: 'En progreso',
   WAITING_QUOTE: 'Presupuesto solicitado',
@@ -25,7 +37,7 @@ const statusLabels = {
   CANCELLED: 'Cancelado',
 }
 
-const categoryLabels = {
+const categoryLabels: Record<MaintenanceCategory, string> = {
   PLUMBING: 'Plomería',
   ELECTRICAL: 'Electricidad',
   GAS: 'Gas',
@@ -36,14 +48,14 @@ const categoryLabels = {
   OTHER: 'Otro',
 }
 
-const priorityLabels = {
+const priorityLabels: Record<TicketPriority, string> = {
   LOW: 'Baja',
   NORMAL: 'Normal',
   HIGH: 'Alta',
   EMERGENCY: 'Emergencia',
 }
 
-const statusBadge = {
+const statusBadge: Record<TicketStatus, BadgeVariant> = {
   OPEN: 'green',
   IN_PROGRESS: 'amber',
   WAITING_QUOTE: 'amber',
@@ -52,7 +64,7 @@ const statusBadge = {
   CANCELLED: 'rose',
 }
 
-const priorityBadge = {
+const priorityBadge: Record<TicketPriority, BadgeVariant> = {
   LOW: 'slate',
   NORMAL: 'slate',
   HIGH: 'amber',
@@ -61,7 +73,7 @@ const priorityBadge = {
 
 export function TicketsPage() {
   const { user, locale } = useAppContext()
-  const isOwner = user.role === 'OWNER'
+  const isOwner = user?.role === 'OWNER'
   const {
     tickets,
     requestableUnits,
@@ -144,7 +156,21 @@ export function TicketsPage() {
   )
 }
 
-function CreateTicketForm({ requestableUnits, loading, onCreate }) {
+interface CreateTicketFormProps {
+  requestableUnits: MaintenanceUnitView[]
+  loading: boolean
+  onCreate: (input: CreateTicketInput) => Promise<boolean>
+}
+
+interface CreateTicketFormValues {
+  unitId: string
+  title: string
+  category: MaintenanceCategory
+  priority: TicketPriority
+  description: string
+}
+
+function CreateTicketForm({ requestableUnits, loading, onCreate }: CreateTicketFormProps) {
   const [success, setSuccess] = useState('')
   const {
     register,
@@ -152,10 +178,12 @@ function CreateTicketForm({ requestableUnits, loading, onCreate }) {
     control,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm({ defaultValues: { category: 'OTHER', priority: 'NORMAL' } })
+  } = useForm<CreateTicketFormValues>({
+    defaultValues: { category: 'OTHER', priority: 'NORMAL' },
+  })
   const selectedPriority = useWatch({ control, name: 'priority' })
 
-  const submit = async (values) => {
+  const submit = async (values: CreateTicketFormValues) => {
     setSuccess('')
     const created = await onCreate(values)
     if (created) {
@@ -304,11 +332,27 @@ function CreateTicketForm({ requestableUnits, loading, onCreate }) {
   )
 }
 
-function TicketCard({ ticket, isOwner, locale, onAddQuote, onDecideQuote, onUpdateStatus }) {
+interface TicketCardProps {
+  ticket: MaintenanceTicketView
+  isOwner: boolean
+  locale: string
+  onAddQuote: (ticketId: string, input: AddQuoteInput) => Promise<boolean>
+  onDecideQuote: (quoteId: string, decision: QuoteDecision) => Promise<boolean>
+  onUpdateStatus: (ticketId: string, status: UpdateTicketStatusValue) => Promise<boolean>
+}
+
+function TicketCard({
+  ticket,
+  isOwner,
+  locale,
+  onAddQuote,
+  onDecideQuote,
+  onUpdateStatus,
+}: TicketCardProps) {
   const [showQuoteForm, setShowQuoteForm] = useState(false)
   const [notice, setNotice] = useState('')
 
-  async function run(action, successMessage) {
+  async function run(action: () => Promise<boolean>, successMessage: string) {
     const result = await action()
     if (result) {
       setNotice(successMessage)
@@ -382,7 +426,7 @@ function TicketCard({ ticket, isOwner, locale, onAddQuote, onDecideQuote, onUpda
 
       {isOwner && (
         <footer className="mt-5 flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-4">
-          {!['RESOLVED', 'CANCELLED'].includes(ticket.status) && (
+          {ticket.status !== 'RESOLVED' && ticket.status !== 'CANCELLED' && (
             <>
               <Button
                 onClick={() => setShowQuoteForm((current) => !current)}
@@ -402,7 +446,7 @@ function TicketCard({ ticket, isOwner, locale, onAddQuote, onDecideQuote, onUpda
                   Iniciar atención
                 </Button>
               )}
-              {['IN_PROGRESS', 'APPROVED'].includes(ticket.status) && (
+              {(ticket.status === 'IN_PROGRESS' || ticket.status === 'APPROVED') && (
                 <Button
                   onClick={() =>
                     run(
@@ -436,7 +480,14 @@ function TicketCard({ ticket, isOwner, locale, onAddQuote, onDecideQuote, onUpda
   )
 }
 
-function QuoteCard({ quote, isOwner, locale, onDecision }) {
+interface QuoteCardProps {
+  quote: TicketQuoteView
+  isOwner: boolean
+  locale: string
+  onDecision: (decision: QuoteDecision) => Promise<void>
+}
+
+function QuoteCard({ quote, isOwner, locale, onDecision }: QuoteCardProps) {
   return (
     <article className="border border-[var(--border)] bg-[var(--elevated)] p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -484,12 +535,23 @@ function QuoteCard({ quote, isOwner, locale, onDecision }) {
   )
 }
 
-function QuoteForm({ onSubmit, onCancel }) {
+interface QuoteFormValues {
+  vendor: string
+  amount: string
+  notes?: string
+}
+
+interface QuoteFormProps {
+  onSubmit: (values: QuoteFormValues) => Promise<void>
+  onCancel: () => void
+}
+
+function QuoteForm({ onSubmit, onCancel }: QuoteFormProps) {
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm()
+  } = useForm<QuoteFormValues>()
   return (
     <form
       className="mt-4 border border-[var(--border)] bg-[var(--canvas)] p-4"

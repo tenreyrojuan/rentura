@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
+import { getApiErrorMessage } from '../../../shared/infrastructure/http/getApiErrorMessage'
 import { paymentService } from '../infrastructure/paymentService'
+import type { CreatePaymentInput, PaymentView, UpdatePaymentInput } from '../types'
 
 export function usePayments() {
-  const [payments, setPayments] = useState([])
+  const [payments, setPayments] = useState<PaymentView[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
@@ -11,9 +13,7 @@ export function usePayments() {
     try {
       setPayments(await paymentService.list())
     } catch (requestError) {
-      setError(
-        requestError.response?.data?.message ?? 'No pudimos cargar los cargos. Intenta nuevamente.',
-      )
+      setError(getApiErrorMessage(requestError, 'No pudimos cargar los cargos. Intenta nuevamente.'))
     } finally {
       setLoading(false)
     }
@@ -28,8 +28,7 @@ export function usePayments() {
       } catch (requestError) {
         if (active) {
           setError(
-            requestError.response?.data?.message ??
-              'No pudimos cargar los cargos. Intenta nuevamente.',
+            getApiErrorMessage(requestError, 'No pudimos cargar los cargos. Intenta nuevamente.'),
           )
         }
       } finally {
@@ -43,17 +42,14 @@ export function usePayments() {
   }, [])
 
   const perform = useCallback(
-    async (action) => {
+    async <T>(action: () => Promise<T>): Promise<T | null> => {
       setError('')
       try {
         const result = await action()
         await load()
         return result
       } catch (actionError) {
-        setError(
-          actionError.response?.data?.message ??
-            'No se pudo guardar el cambio. Intenta nuevamente.',
-        )
+        setError(getApiErrorMessage(actionError, 'No se pudo guardar el cambio. Intenta nuevamente.'))
         return null
       }
     },
@@ -64,9 +60,11 @@ export function usePayments() {
     payments,
     loading,
     error,
-    createPayment: (input) => perform(() => paymentService.create(input)),
-    updatePayment: (id, input) => perform(() => paymentService.update(id, input)),
-    markPaid: (id, reference) => perform(() => paymentService.markPaid(id, reference)),
-    cancelPayment: (id) => perform(() => paymentService.cancel(id)),
+    createPayment: (input: CreatePaymentInput) => perform(() => paymentService.create(input)),
+    updatePayment: (id: string, input: UpdatePaymentInput) =>
+      perform(() => paymentService.update(id, input)),
+    markPaid: (id: string, reference?: string) =>
+      perform(() => paymentService.markPaid(id, reference)),
+    cancelPayment: (id: string) => perform(() => paymentService.cancel(id)),
   }
 }
