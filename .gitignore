@@ -8,6 +8,7 @@ secrets.json
 bin/
 obj/
 out/
+artifacts/
 TestResults/
 *.user
 *.suo
