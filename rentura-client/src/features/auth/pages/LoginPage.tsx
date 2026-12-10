@@ -1,12 +1,23 @@
 import { useEffect, useRef, useState } from 'react'
-import { Building2, Eye, EyeOff, KeyRound } from 'lucide-react'
-import { useForm, useWatch } from 'react-hook-form'
+import { Building2, Eye, EyeOff, KeyRound, type LucideIcon } from 'lucide-react'
+import { type UseFormRegister, useForm, useWatch } from 'react-hook-form'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { Button } from '../../../shared/components/ui/Button'
 import { IconButton } from '../../../shared/components/ui/IconButton'
 import { useAppContext } from '../../../app/context/useAppContext'
-import { DemoAccessBar } from '../components/DemoAccessBar'
+import type {
+  LoginCredentials,
+  UserRole,
+} from '../../../shared/infrastructure/auth/sessionStorage'
+import { getApiErrorMessage } from '../../../shared/infrastructure/http/getApiErrorMessage'
+import { type DemoAccount, DemoAccessBar } from '../components/DemoAccessBar'
 import propertyIllustration from '../../../assets/property-hero.svg'
+
+interface LocationState {
+  from?: {
+    pathname?: string
+  }
+}
 
 export function LoginPage() {
   const { login, isAuthenticated } = useAppContext()
@@ -14,14 +25,14 @@ export function LoginPage() {
   const location = useLocation()
   const [showPassword, setShowPassword] = useState(false)
   const [serverError, setServerError] = useState('')
-  const serverErrorRef = useRef(null)
+  const serverErrorRef = useRef<HTMLParagraphElement>(null)
   const {
     register,
     handleSubmit,
     control,
     setValue,
     formState: { errors, isSubmitting },
-  } = useForm({ defaultValues: { role: 'OWNER', email: '', password: '' } })
+  } = useForm<LoginCredentials>({ defaultValues: { role: 'OWNER', email: '', password: '' } })
   const selectedRole = useWatch({ control, name: 'role' })
 
   useEffect(() => {
@@ -38,20 +49,23 @@ export function LoginPage() {
       />
     )
 
-  async function onSubmit(values) {
+  async function onSubmit(values: LoginCredentials) {
     setServerError('')
     try {
+      const state = location.state as LocationState | null
       await login(values)
-      navigate(location.state?.from?.pathname ?? '/resumen', { replace: true })
+      navigate(state?.from?.pathname ?? '/resumen', { replace: true })
     } catch (error) {
       setServerError(
-        error.response?.data?.message ??
+        getApiErrorMessage(
+          error,
           'No pudimos iniciar sesión. Verifica tus datos e intenta nuevamente.',
+        ),
       )
     }
   }
 
-  function handleDemoSelect(account) {
+  function handleDemoSelect(account: DemoAccount) {
     setServerError('')
     setValue('role', account.role, { shouldValidate: true })
     setValue('email', account.email, { shouldValidate: true })
@@ -288,7 +302,16 @@ export function LoginPage() {
   )
 }
 
-function RoleOption({ id, title, selected, value, register, icon: Icon }) {
+interface RoleOptionProps {
+  id: string
+  title: string
+  selected: boolean
+  value: UserRole
+  register: UseFormRegister<LoginCredentials>
+  icon: LucideIcon
+}
+
+function RoleOption({ id, title, selected, value, register, icon: Icon }: RoleOptionProps) {
   return (
     <label
       className={`flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-semibold transition-[background-color,color] duration-[var(--duration-base)] focus-within:ring-2 focus-within:ring-[var(--brand-green-light)] ${

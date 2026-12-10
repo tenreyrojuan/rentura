@@ -1,6 +1,30 @@
-import { ArrowRight, Building2, KeyRound } from 'lucide-react'
+import { ArrowRight, Building2, KeyRound, type LucideIcon } from 'lucide-react'
+import type { UserRole } from '../../../shared/infrastructure/auth/sessionStorage'
 
-const DEMO_ACCOUNTS = [
+interface DemoAccountConfig {
+  role: UserRole
+  title: string
+  hint: string
+  icon: LucideIcon
+  email: string | undefined
+  password: string | undefined
+}
+
+export interface DemoAccount {
+  role: UserRole
+  title: string
+  hint: string
+  icon: LucideIcon
+  email: string
+  password: string
+}
+
+export interface DemoAccessBarProps {
+  disabled?: boolean
+  onSelect: (account: DemoAccount) => void
+}
+
+const DEMO_ACCOUNTS: readonly DemoAccountConfig[] = [
   {
     role: 'OWNER',
     title: 'Propietario',
@@ -19,9 +43,13 @@ const DEMO_ACCOUNTS = [
   },
 ]
 
-export function DemoAccessBar({ disabled, onSelect }) {
+function isConfiguredDemoAccount(account: DemoAccountConfig): account is DemoAccount {
+  return Boolean(account.email && account.password)
+}
+
+export function DemoAccessBar({ disabled, onSelect }: DemoAccessBarProps) {
   const showDemo = import.meta.env.VITE_SHOW_DEMO_CREDENTIALS === 'true'
-  const accounts = DEMO_ACCOUNTS.filter((account) => account.email && account.password)
+  const accounts = DEMO_ACCOUNTS.filter(isConfiguredDemoAccount)
 
   if (!showDemo || accounts.length === 0) {
     return null

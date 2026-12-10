@@ -2,7 +2,15 @@ import { useState } from 'react'
 import { ArrowRight, Check, KeyRound, UserCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
-const roleDetails = {
+type PerspectiveRole = 'owner' | 'tenant'
+
+interface RoleDetail {
+  title: string
+  summary: string
+  items: readonly string[]
+}
+
+const roleDetails: Record<PerspectiveRole, RoleDetail> = {
   owner: {
     title: 'Lo que controla el propietario',
     summary:
@@ -29,7 +37,7 @@ const roleDetails = {
 }
 
 export function RolePerspective() {
-  const [role, setRole] = useState('owner')
+  const [role, setRole] = useState<PerspectiveRole>('owner')
   const active = roleDetails[role]
 
   return (

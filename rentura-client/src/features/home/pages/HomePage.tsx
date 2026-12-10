@@ -4,7 +4,13 @@ import { Link } from 'react-router-dom'
 import { RolePerspective } from '../components/RolePerspective'
 import propertyIllustration from '../../../assets/property-hero.svg'
 
-const practicalChanges = [
+interface PracticalChange {
+  area: string
+  problem: string
+  solution: string
+}
+
+const practicalChanges: readonly PracticalChange[] = [
   {
     area: 'Contratos y ajustes',
     problem: 'Buscar en un PDF qué índice se pactó y cada cuántos meses corresponde actualizar.',
@@ -113,10 +119,11 @@ export function HomePage() {
         <nav
           aria-hidden={!mobileMenuOpen}
           aria-label="Navegación móvil"
-          className={`overflow-hidden bg-[var(--surface)] transition-[max-height,opacity] duration-[var(--duration-base)] ease-[var(--ease-out)] md:hidden ${mobileMenuOpen
+          className={`overflow-hidden bg-[var(--surface)] transition-[max-height,opacity] duration-[var(--duration-base)] ease-[var(--ease-out)] md:hidden ${
+            mobileMenuOpen
               ? 'max-h-80 border-t border-[var(--border)] px-5 py-4 opacity-100'
               : 'max-h-0 border-t border-transparent px-5 py-0 opacity-0'
-            }`}
+          }`}
           id="mobile-nav"
           inert={!mobileMenuOpen}
         >

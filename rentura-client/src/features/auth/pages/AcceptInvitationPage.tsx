@@ -7,6 +7,12 @@ import { Input } from '../../../shared/components/ui/Input'
 import { Notice } from '../../../shared/components/ui/Notice'
 import { Spinner } from '../../../shared/components/ui/Spinner'
 import { useTenantInvitation } from '../hooks/useTenantInvitation'
+import type { TenantInvitationVerification } from '../infrastructure/tenantInvitationService'
+
+interface AcceptInvitationFormValues {
+  password: string
+  confirmPassword: string
+}
 
 export function AcceptInvitationPage() {
   const [searchParams] = useSearchParams()
@@ -24,7 +30,7 @@ export function AcceptInvitationPage() {
     }
   }, [success, navigate])
 
-  async function onAccept(values) {
+  async function onAccept(values: AcceptInvitationFormValues) {
     clearError()
     const result = await accept(values)
     if (result) setSuccess('¡Listo! Ya puedes iniciar sesión.')
@@ -125,23 +131,31 @@ export function AcceptInvitationPage() {
   )
 }
 
-function AcceptForm({ verification, onSubmit, error }) {
+interface AcceptFormProps {
+  verification: TenantInvitationVerification | null
+  onSubmit: (values: AcceptInvitationFormValues) => Promise<void>
+  error: string
+}
+
+function AcceptForm({ verification, onSubmit, error }: AcceptFormProps) {
   const accountExists = verification?.accountExists
   const {
     register,
     handleSubmit,
     setError,
     formState: { errors, isSubmitting },
-  } = useForm({ defaultValues: { password: '', confirmPassword: '' } })
+  } = useForm<AcceptInvitationFormValues>({
+    defaultValues: { password: '', confirmPassword: '' },
+  })
 
-  function handleAccept(values) {
+  async function handleAccept(values: AcceptInvitationFormValues) {
     if (!accountExists && values.password !== values.confirmPassword) {
       setError('confirmPassword', {
         message: 'Las contraseñas no coinciden.',
       })
       return
     }
-    onSubmit(values)
+    await onSubmit(values)
   }
 
   return (
