@@ -6,7 +6,7 @@ export function Card({ className = '', children, ref, ...props }: CardProps) {
   return (
     <div
       className={`
-        rounded-xl border border-[var(--border)] bg-[var(--surface)]
+        rounded-xl border border-(--border) bg-(--surface)
         ${className}
       `}
       ref={ref}
@@ -23,7 +23,7 @@ export interface CardSectionProps {
 }
 
 export function CardHeader({ className = '', children }: CardSectionProps) {
-  return <div className={`border-b border-[var(--border)] px-5 py-4 ${className}`}>{children}</div>
+  return <div className={`border-b border-(--border) px-5 py-4 ${className}`}>{children}</div>
 }
 
 export function CardBody({ className = '', children }: CardSectionProps) {
@@ -31,5 +31,5 @@ export function CardBody({ className = '', children }: CardSectionProps) {
 }
 
 export function CardFooter({ className = '', children }: CardSectionProps) {
-  return <div className={`border-t border-[var(--border)] px-5 py-4 ${className}`}>{children}</div>
+  return <div className={`border-t border-(--border) px-5 py-4 ${className}`}>{children}</div>
 }

@@ -98,7 +98,7 @@ export function TicketsPage() {
         title="Mantenimiento"
       >
         {!isOwner && (
-          <span className="inline-flex items-center gap-2  text-xs   text-[var(--brand-green)]">
+          <span className="inline-flex items-center gap-2  text-xs   text-(--brand-green)">
             <ClipboardList
               aria-hidden="true"
               size={15}
@@ -146,8 +146,8 @@ export function TicketsPage() {
       )}
 
       {!isOwner && (
-        <aside className="border-l-2 border-[var(--border-strong)] bg-[var(--muted)] p-4 text-sm text-[var(--text-secondary)]">
-          <strong className="text-[var(--brand-forest)]">¿Para qué sirven las fotos?</strong> Ayudan
+        <aside className="border-l-2 border-(--border-strong) bg-(--muted) p-4 text-sm text-(--text-secondary)">
+          <strong className="text-(--brand-forest)">¿Para qué sirven las fotos?</strong> Ayudan
           a explicar el problema antes de una visita y documentar el estado inicial o la reparación.
           Por ahora son opcionales y no se solicitan; podemos agregarlas si te aportan valor.
         </aside>
@@ -196,7 +196,7 @@ function CreateTicketForm({ requestableUnits, loading, onCreate }: CreateTicketF
     <Card>
       <CardHeader>
         <div className="flex items-center gap-3">
-          <span className="grid size-10 place-items-center bg-[var(--muted)] text-[var(--brand-green)]">
+          <span className="grid size-10 place-items-center bg-(--muted) text-(--brand-green)">
             <CirclePlus
               aria-hidden="true"
               size={19}
@@ -204,8 +204,8 @@ function CreateTicketForm({ requestableUnits, loading, onCreate }: CreateTicketF
             />
           </span>
           <div>
-            <h3 className=" text-xl  text-[var(--brand-ink)]">Crear solicitud</h3>
-            <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
+            <h3 className=" text-xl  text-(--brand-ink)">Crear solicitud</h3>
+            <p className="mt-0.5 text-sm text-(--text-secondary)">
               Describe el problema para que el propietario pueda revisarlo.
             </p>
           </div>
@@ -285,14 +285,14 @@ function CreateTicketForm({ requestableUnits, loading, onCreate }: CreateTicketF
               </FormSelect>
               {selectedPriority === 'EMERGENCY' ? (
                 <p
-                  className="mt-1.5 text-xs font-medium text-[var(--accent-rose)]"
+                  className="mt-1.5 text-xs font-medium text-(--accent-rose)"
                   role="note"
                 >
                   Si hay peligro inmediato para personas, contacta a los servicios de emergencia;
                   Rentura no es un canal de emergencia.
                 </p>
               ) : (
-                <p className="mt-1.5 text-xs text-[var(--text-tertiary)]">
+                <p className="mt-1.5 text-xs text-(--text-tertiary)">
                   Reserva “Emergencia” para riesgos inmediatos para personas o propiedad.
                 </p>
               )}
@@ -322,7 +322,7 @@ function CreateTicketForm({ requestableUnits, loading, onCreate }: CreateTicketF
             </div>
           </form>
         ) : (
-          <p className="bg-[var(--muted)] p-4 text-sm text-[var(--text-secondary)]">
+          <p className="bg-(--muted) p-4 text-sm text-(--text-secondary)">
             No encontramos una unidad con contrato activo asociada a tu cuenta. Contacta al
             propietario para que vincule tu acceso.
           </p>
@@ -361,10 +361,10 @@ function TicketCard({
   }
 
   return (
-    <article className="border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
+    <article className="border border-(--border) bg-(--surface) p-5 sm:p-6">
       <header className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
         <div className="flex gap-3">
-          <span className="grid size-10 shrink-0 place-items-center bg-[var(--muted)] text-[var(--brand-green)]">
+          <span className="grid size-10 shrink-0 place-items-center bg-(--muted) text-(--brand-green)">
             <Wrench
               aria-hidden="true"
               size={18}
@@ -372,8 +372,8 @@ function TicketCard({
             />
           </span>
           <div>
-            <h3 className=" text-xl  text-[var(--brand-ink)]">{ticket.title}</h3>
-            <p className="mt-1 text-xs text-[var(--text-secondary)]">
+            <h3 className=" text-xl  text-(--brand-ink)">{ticket.title}</h3>
+            <p className="mt-1 text-xs text-(--text-secondary)">
               {ticket.unit.propertyName} · Unidad {ticket.unit.number} ·{' '}
               {new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(
                 new Date(ticket.createdAt),
@@ -397,7 +397,7 @@ function TicketCard({
         </div>
         <Badge variant={statusBadge[ticket.status]}>{statusLabels[ticket.status]}</Badge>
       </header>
-      <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed text-[var(--text-secondary)]">
+      <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed text-(--text-secondary)">
         {ticket.description}
       </p>
 
@@ -406,7 +406,7 @@ function TicketCard({
           aria-label="Presupuestos"
           className="mt-5 space-y-3"
         >
-          <h4 className="text-sm font-semibold text-[var(--brand-ink)]">Presupuestos</h4>
+          <h4 className="text-sm font-semibold text-(--brand-ink)">Presupuestos</h4>
           {ticket.quotes.map((quote) => (
             <QuoteCard
               isOwner={isOwner}
@@ -425,7 +425,7 @@ function TicketCard({
       )}
 
       {isOwner && (
-        <footer className="mt-5 flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-4">
+        <footer className="mt-5 flex flex-wrap items-center gap-2 border-t border-(--border) pt-4">
           {ticket.status !== 'RESOLVED' && ticket.status !== 'CANCELLED' && (
             <>
               <Button
@@ -489,23 +489,23 @@ interface QuoteCardProps {
 
 function QuoteCard({ quote, isOwner, locale, onDecision }: QuoteCardProps) {
   return (
-    <article className="border border-[var(--border)] bg-[var(--elevated)] p-4">
+    <article className="border border-(--border) bg-(--elevated) p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="font-semibold text-[var(--brand-ink)]">{quote.vendor}</p>
+          <p className="font-semibold text-(--brand-ink)">{quote.vendor}</p>
           {quote.notes && (
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">{quote.notes}</p>
+            <p className="mt-1 text-sm text-(--text-secondary)">{quote.notes}</p>
           )}
-          <p className="mt-2 text-xs text-[var(--text-tertiary)]">
+          <p className="mt-2 text-xs text-(--text-tertiary)">
             Estado: {quote.status.toLowerCase()}
           </p>
         </div>
-        <p className="text-lg font-semibold text-[var(--brand-forest)]">
+        <p className="text-lg font-semibold text-(--brand-forest)">
           {formatCurrency(quote.amount, locale)}
         </p>
       </div>
       {quote.status === 'APPROVED' && (
-        <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand-green)]">
+        <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-(--brand-green)">
           <BadgeCheck
             aria-hidden="true"
             size={15}
@@ -554,10 +554,10 @@ function QuoteForm({ onSubmit, onCancel }: QuoteFormProps) {
   } = useForm<QuoteFormValues>()
   return (
     <form
-      className="mt-4 border border-[var(--border)] bg-[var(--canvas)] p-4"
+      className="mt-4 border border-(--border) bg-(--canvas) p-4"
       onSubmit={handleSubmit(onSubmit)}
     >
-      <h4 className="mb-3 text-sm font-semibold text-[var(--brand-ink)]">Agregar presupuesto</h4>
+      <h4 className="mb-3 text-sm font-semibold text-(--brand-ink)">Agregar presupuesto</h4>
       <div className="grid gap-3 sm:grid-cols-2">
         <Input
           error={errors.vendor?.message}

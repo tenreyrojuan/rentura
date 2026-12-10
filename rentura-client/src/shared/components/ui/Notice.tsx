@@ -1,9 +1,9 @@
 import type { ComponentPropsWithRef } from 'react'
 
 const styles = {
-  error: 'border-[var(--accent-rose)]/35 bg-[var(--accent-rose-soft)] text-[var(--accent-rose)]',
-  info: 'border-[var(--border-strong)] bg-[var(--muted)] text-[var(--text-secondary)]',
-  success: 'border-[var(--brand-green)]/40 bg-[var(--muted)] text-[var(--brand-forest)]',
+  error: 'border-(--accent-rose)/35 bg-(--accent-rose-soft) text-(--accent-rose)',
+  info: 'border-(--border-strong) bg-(--muted) text-(--text-secondary)',
+  success: 'border-(--brand-green)/40 bg-(--muted) text-(--brand-forest)',
 } as const
 
 export type NoticeKind = keyof typeof styles

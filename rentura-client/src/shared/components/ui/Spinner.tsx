@@ -17,7 +17,7 @@ export function Spinner({ size = 16, className = '', label }: SpinnerProps) {
         className="animate-spin"
         size={size}
       />
-      {label && <span className="text-sm text-[var(--text-secondary)]">{label}</span>}
+      {label && <span className="text-sm text-(--text-secondary)">{label}</span>}
     </span>
   )
 }

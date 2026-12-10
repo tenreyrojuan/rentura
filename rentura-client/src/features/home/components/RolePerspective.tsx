@@ -42,30 +42,30 @@ export function RolePerspective() {
 
   return (
     <section
-      className="border-t border-[var(--border)] bg-[var(--surface)]"
+      className="border-t border-(--border) bg-(--surface)"
       id="roles"
     >
       <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-20 sm:px-8 lg:grid-cols-12 lg:px-12 lg:py-28">
         <div className="lg:col-span-5">
-          <h2 className="font-display max-w-md text-3xl font-medium leading-[1.08] tracking-[-0.025em] text-[var(--brand-ink)] sm:text-[2.6rem]">
+          <h2 className="font-display max-w-md text-3xl font-medium leading-[1.08] tracking-[-0.025em] text-(--brand-ink) sm:text-[2.6rem]">
             Un mismo historial, permisos separados desde el primer día.
           </h2>
-          <p className="mt-5 max-w-md text-[15px] leading-7 text-[var(--text-secondary)]">
+          <p className="mt-5 max-w-md text-[15px] leading-7 text-(--text-secondary)">
             Cada persona entra con su propio correo y ve únicamente lo que le corresponde dentro de
             la organización. No hay contraseñas compartidas ni planillas duplicadas.
           </p>
 
           <div
             aria-label="Seleccionar perspectiva de rol"
-            className="mt-8 inline-flex rounded-lg border border-[var(--border-strong)] bg-[var(--canvas)] p-1"
+            className="mt-8 inline-flex rounded-lg border border-(--border-strong) bg-(--canvas) p-1"
             role="tablist"
           >
             <button
               aria-selected={role === 'owner'}
-              className={`inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors duration-[var(--duration-base)] ${
+              className={`inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors duration-(--duration-base) ${
                 role === 'owner'
-                  ? 'bg-[var(--brand-forest)] text-white'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--brand-ink)]'
+                  ? 'bg-(--brand-forest) text-white'
+                  : 'text-(--text-secondary) hover:text-(--brand-ink)'
               }`}
               onClick={() => setRole('owner')}
               role="tab"
@@ -79,10 +79,10 @@ export function RolePerspective() {
             </button>
             <button
               aria-selected={role === 'tenant'}
-              className={`inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors duration-[var(--duration-base)] ${
+              className={`inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors duration-(--duration-base) ${
                 role === 'tenant'
-                  ? 'bg-[var(--brand-forest)] text-white'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--brand-ink)]'
+                  ? 'bg-(--brand-forest) text-white'
+                  : 'text-(--text-secondary) hover:text-(--brand-ink)'
               }`}
               onClick={() => setRole('tenant')}
               role="tab"
@@ -98,24 +98,24 @@ export function RolePerspective() {
         </div>
 
         <div
-          className="rounded-2xl border border-[var(--border)] bg-[var(--canvas)] p-6 sm:p-9 lg:col-span-7"
+          className="rounded-2xl border border-(--border) bg-(--canvas) p-6 sm:p-9 lg:col-span-7"
           key={role}
           role="tabpanel"
         >
-          <h3 className="font-display text-2xl font-medium tracking-[-0.02em] text-[var(--brand-forest)]">
+          <h3 className="font-display text-2xl font-medium tracking-[-0.02em] text-(--brand-forest)">
             {active.title}
           </h3>
-          <p className="mt-2.5 max-w-xl text-sm leading-6 text-[var(--text-secondary)]">
+          <p className="mt-2.5 max-w-xl text-sm leading-6 text-(--text-secondary)">
             {active.summary}
           </p>
 
-          <ul className="mt-7 divide-y divide-[var(--border)] border-y border-[var(--border)]">
+          <ul className="mt-7 divide-y divide-(--border) border-y border-(--border)">
             {active.items.map((item) => (
               <li
-                className="flex items-start gap-3.5 py-3.5 text-sm leading-6 text-[var(--brand-ink)]"
+                className="flex items-start gap-3.5 py-3.5 text-sm leading-6 text-(--brand-ink)"
                 key={item}
               >
-                <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-[var(--brand-forest)] text-white">
+                <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-(--brand-forest) text-white">
                   <Check
                     aria-hidden="true"
                     size={12}
@@ -128,11 +128,11 @@ export function RolePerspective() {
           </ul>
 
           <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
-            <p className="text-xs leading-5 text-[var(--text-tertiary)]">
+            <p className="text-xs leading-5 text-(--text-tertiary)">
               El alta de inquilinos funciona por invitación directa y vence a los 7 días.
             </p>
             <Link
-              className="inline-flex items-center gap-2 bg-[var(--brand-forest)] px-5 py-3 text-sm font-semibold text-white transition-colors duration-[var(--duration-fast)] hover:bg-[var(--brand-forest-deep)]"
+              className="inline-flex items-center gap-2 bg-(--brand-forest) px-5 py-3 text-sm font-semibold text-white transition-colors duration-(--duration-fast) hover:bg-(--brand-forest-deep)"
               to="/login"
             >
               Entrar a mi cuenta

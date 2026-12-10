@@ -39,9 +39,9 @@ export function WorkspaceLayout() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--canvas)] text-[var(--brand-ink)]">
+    <div className="min-h-screen bg-(--canvas) text-(--brand-ink)">
       <aside
-        className={`surface-dark fixed inset-y-0 left-0 z-20 hidden flex-col border-r border-white/10 bg-[var(--brand-forest-deep)] py-5 transition-[width,padding] duration-[var(--duration-slow)] ease-[var(--ease-out)] lg:flex ${
+        className={`surface-dark fixed inset-y-0 left-0 z-20 hidden flex-col border-r border-white/10 bg-(--brand-forest-deep) py-5 transition-[width,padding] duration-(--duration-slow) ease-(--ease-out) lg:flex ${
           collapsed ? 'w-16 px-2' : 'w-[272px] px-5'
         }`}
       >
@@ -58,7 +58,7 @@ export function WorkspaceLayout() {
             aria-controls="workspace-nav"
             aria-expanded={!collapsed}
             aria-label={collapsed ? 'Expandir navegación' : 'Contraer navegación'}
-            className="grid size-9 shrink-0 place-items-center rounded-lg text-[var(--text-on-brand-secondary)] transition-[background-color,color] duration-[var(--duration-base)] hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-[var(--brand-green-light)]"
+            className="grid size-9 shrink-0 place-items-center rounded-lg text-(--text-on-brand-secondary) transition-[background-color,color] duration-(--duration-base) hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-(--brand-green-light)"
             onClick={() => {
               setNavPreview(null)
               setCollapsed((value) => !value)
@@ -83,7 +83,7 @@ export function WorkspaceLayout() {
         <div
           className={`mt-8 border-b border-white/15 pb-3 ${collapsed ? 'text-center' : 'text-right'}`}
         >
-          <span className={collapsed ? 'sr-only' : 'text-xs text-[var(--text-on-brand-secondary)]'}>
+          <span className={collapsed ? 'sr-only' : 'text-xs text-(--text-on-brand-secondary)'}>
             {user.role === 'OWNER' ? 'Propietario' : 'Inquilino'}
           </span>
         </div>
@@ -97,12 +97,12 @@ export function WorkspaceLayout() {
             <NavLink
               aria-label={route.label}
               className={({ isActive }) =>
-                `group relative flex min-h-11 items-center rounded-lg border text-sm transition-[background-color,border-color,color] duration-[var(--duration-base)] ease-[var(--ease-out)] ${
+                `group relative flex min-h-11 items-center rounded-lg border text-sm transition-[background-color,border-color,color] duration-(--duration-base) ease-(--ease-out) ${
                   collapsed ? 'justify-center px-0' : 'gap-3 px-3'
                 } ${
                   isActive
                     ? 'border-white/25 bg-white/5 text-white'
-                    : 'border-transparent text-[var(--text-on-brand-secondary)] hover:bg-white/5 hover:text-white'
+                    : 'border-transparent text-(--text-on-brand-secondary) hover:bg-white/5 hover:text-white'
                 }`
               }
               key={route.path}
@@ -143,14 +143,14 @@ export function WorkspaceLayout() {
             </span>
             <span className={collapsed ? 'sr-only' : 'min-w-0'}>
               <span className="block truncate text-sm font-semibold text-white">{user.name}</span>
-              <span className="block truncate text-xs text-[var(--text-on-brand-secondary)]">
+              <span className="block truncate text-xs text-(--text-on-brand-secondary)">
                 {user.organizationName || 'Mi organización'}
               </span>
             </span>
           </div>
           <button
             aria-label="Cerrar sesión"
-            className={`group relative flex min-h-11 items-center rounded-lg text-xs font-semibold text-[var(--text-on-brand-secondary)] transition-[background-color,color] duration-[var(--duration-base)] hover:bg-white/5 hover:text-white ${
+            className={`group relative flex min-h-11 items-center rounded-lg text-xs font-semibold text-(--text-on-brand-secondary) transition-[background-color,color] duration-(--duration-base) hover:bg-white/5 hover:text-white ${
               collapsed ? 'w-11 justify-center' : 'w-full gap-3 border-t border-white/10 px-3'
             }`}
             onBlur={() => setNavPreview(null)}
@@ -173,7 +173,7 @@ export function WorkspaceLayout() {
         {collapsed && navPreview && (
           <span
             aria-hidden="true"
-            className="pointer-events-none fixed left-[4.75rem] z-[60] -translate-y-1/2 whitespace-nowrap rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm font-medium text-[var(--brand-ink)] shadow-[0_8px_24px_rgba(16,35,27,0.12)]"
+            className="pointer-events-none fixed left-19 z-60 -translate-y-1/2 whitespace-nowrap rounded-xl border border-(--border) bg-(--surface) px-3 py-2 text-sm font-medium text-(--brand-ink) shadow-[0_8px_24px_rgba(16,35,27,0.12)]"
             style={{ top: navPreview.top }}
           >
             {navPreview.label}
@@ -182,38 +182,38 @@ export function WorkspaceLayout() {
       </aside>
 
       <div
-        className={`min-w-0 transition-[padding] duration-[var(--duration-slow)] ease-[var(--ease-out)] ${
+        className={`min-w-0 transition-[padding] duration-(--duration-slow) ease-(--ease-out) ${
           collapsed ? 'lg:pl-16' : 'lg:pl-[272px]'
         }`}
       >
         <a
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-30 focus:bg-[var(--brand-forest)] focus:px-3 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-30 focus:bg-(--brand-forest) focus:px-3 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
           href="#contenido"
         >
           Saltar al contenido
         </a>
-        <header className="flex h-14 items-center justify-between gap-4 border-b border-[var(--border)] bg-[var(--canvas)] px-5 sm:px-8">
+        <header className="flex h-14 items-center justify-between gap-4 border-b border-(--border) bg-(--canvas) px-5 sm:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <Link
               aria-label="Rentura, inicio"
-              className="grid size-11 shrink-0 place-items-center rounded-md bg-[var(--brand-forest)] text-sm text-white lg:hidden"
+              className="grid size-11 shrink-0 place-items-center rounded-md bg-(--brand-forest) text-sm text-white lg:hidden"
               to={homePath}
             >
               R
             </Link>
-            <p className="flex min-w-0 items-center gap-2 text-xs text-[var(--text-tertiary)]">
-              <span className="hidden text-[var(--text-secondary)] sm:inline">
+            <p className="flex min-w-0 items-center gap-2 text-xs text-(--text-tertiary)">
+              <span className="hidden text-(--text-secondary) sm:inline">
                 {user.organizationName || 'Rentura'}
               </span>
               <span className="hidden sm:inline">/</span>
-              <span className="truncate text-[var(--brand-forest)]">
+              <span className="truncate text-(--brand-forest)">
                 {activeRoute?.label ?? 'Espacio de trabajo'}
               </span>
             </p>
           </div>
           <div className="flex shrink-0 items-center">
             <button
-              className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-[var(--brand-forest)] lg:hidden"
+              className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-(--brand-forest) lg:hidden"
               onClick={() => {
                 void logout()
               }}
@@ -231,15 +231,15 @@ export function WorkspaceLayout() {
 
         <nav
           aria-label="Navegación móvil"
-          className="flex gap-1 overflow-x-auto border-b border-[var(--border)] bg-[var(--canvas)] px-4 py-2 lg:hidden"
+          className="flex gap-1 overflow-x-auto border-b border-(--border) bg-(--canvas) px-4 py-2 lg:hidden"
         >
           {visibleRoutes.map((route) => (
             <NavLink
               className={({ isActive }) =>
-                `flex min-h-11 items-center gap-2 whitespace-nowrap border-b-2 px-3 text-xs font-semibold transition-colors duration-[var(--duration-fast)] ${
+                `flex min-h-11 items-center gap-2 whitespace-nowrap border-b-2 px-3 text-xs font-semibold transition-colors duration-(--duration-fast) ${
                   isActive
-                    ? 'border-[var(--brand-forest)] text-[var(--brand-forest)]'
-                    : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--brand-forest)]'
+                    ? 'border-(--brand-forest) text-(--brand-forest)'
+                    : 'border-transparent text-(--text-secondary) hover:text-(--brand-forest)'
                 }`
               }
               key={route.path}
@@ -269,7 +269,7 @@ function Brand({ homePath, collapsed }: { homePath: string; collapsed: boolean }
       className={`flex items-center ${collapsed ? '' : 'gap-3 px-2'}`}
       to={homePath}
     >
-      <span className="grid size-8 shrink-0 place-items-center rounded-md bg-[var(--surface)] font-display text-sm font-semibold leading-none text-[var(--brand-forest)]">
+      <span className="grid size-8 shrink-0 place-items-center rounded-md bg-(--surface) font-display text-sm font-semibold leading-none text-(--brand-forest)">
         R
       </span>
       <span

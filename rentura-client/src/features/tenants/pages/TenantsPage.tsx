@@ -238,8 +238,8 @@ function InvitationForm({ onCancel, onInvite }: InvitationFormProps) {
       <CardHeader>
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h3 className=" text-xl  text-[var(--brand-ink)]">Invitar a un inquilino</h3>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">
+            <h3 className=" text-xl  text-(--brand-ink)">Invitar a un inquilino</h3>
+            <p className="mt-1 text-sm text-(--text-secondary)">
               Enviaremos un correo con un enlace para unirse a tu organización.
             </p>
           </div>
@@ -295,15 +295,15 @@ function InvitationForm({ onCancel, onInvite }: InvitationFormProps) {
         </form>
 
         {manualLink && (
-          <div className="mt-4 border border-[var(--border)] bg-[var(--muted)] p-3">
-            <p className="text-xs font-semibold text-[var(--brand-forest)]">
+          <div className="mt-4 border border-(--border) bg-(--muted) p-3">
+            <p className="text-xs font-semibold text-(--brand-forest)">
               Enlace manual (solo desarrollo)
             </p>
-            <p className="mt-1 text-xs text-[var(--text-secondary)]">
+            <p className="mt-1 text-xs text-(--text-secondary)">
               El correo no pudo enviarse. Copia y comparte este enlace:
             </p>
             <div className="mt-2 flex items-center gap-2">
-              <code className="block flex-1 truncate border border-[var(--border)] bg-white px-2.5 py-1.5  text-xs text-[var(--brand-ink)]">
+              <code className="block flex-1 truncate border border-(--border) bg-white px-2.5 py-1.5  text-xs text-(--brand-ink)">
                 {manualLink}
               </code>
               <Button
@@ -355,7 +355,7 @@ function TenantsList({ tenants, onUpdate, onInvite }: TenantsListProps) {
       <Card>
         <CardHeader>
           <div className="flex items-center gap-3">
-            <span className="grid size-10 place-items-center bg-[var(--muted)] text-[var(--brand-green)]">
+            <span className="grid size-10 place-items-center bg-(--muted) text-(--brand-green)">
               <Users
                 aria-hidden="true"
                 size={19}
@@ -363,8 +363,8 @@ function TenantsList({ tenants, onUpdate, onInvite }: TenantsListProps) {
               />
             </span>
             <div>
-              <h3 className=" text-xl  text-[var(--brand-ink)]">Inquilinos registrados</h3>
-              <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
+              <h3 className=" text-xl  text-(--brand-ink)">Inquilinos registrados</h3>
+              <p className="mt-0.5 text-sm text-(--text-secondary)">
                 Personas que ya aceptaron una invitación.
               </p>
             </div>
@@ -372,7 +372,7 @@ function TenantsList({ tenants, onUpdate, onInvite }: TenantsListProps) {
         </CardHeader>
         <CardBody>
           {tenants.length ? (
-            <ul className="divide-y divide-[var(--border)]">
+            <ul className="divide-y divide-(--border)">
               {tenants.map((tenant) => (
                 <li key={tenant.id}>
                   <TenantRow
@@ -481,7 +481,7 @@ function TenantRow({ tenant, onUpdate }: TenantRowProps) {
 
   return (
     <div className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center">
-      <span className="grid size-10 shrink-0 place-items-center bg-[var(--muted)] text-[var(--brand-green)]">
+      <span className="grid size-10 shrink-0 place-items-center bg-(--muted) text-(--brand-green)">
         <Mail
           aria-hidden="true"
           size={18}
@@ -490,16 +490,16 @@ function TenantRow({ tenant, onUpdate }: TenantRowProps) {
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <h4 className=" text-lg  text-[var(--brand-ink)]">{tenant.name}</h4>
+          <h4 className=" text-lg  text-(--brand-ink)">{tenant.name}</h4>
           <Badge variant={statusMeta.variant}>{statusMeta.label}</Badge>
         </div>
-        <p className="mt-0.5 text-sm text-[var(--text-secondary)]">{tenant.email}</p>
+        <p className="mt-0.5 text-sm text-(--text-secondary)">{tenant.email}</p>
       </div>
-      <div className="text-sm text-[var(--text-secondary)]">
-        <span className="font-medium text-[var(--brand-ink)]">{tenant.activeLeaseCount ?? 0}</span>{' '}
+      <div className="text-sm text-(--text-secondary)">
+        <span className="font-medium text-(--brand-ink)">{tenant.activeLeaseCount ?? 0}</span>{' '}
         {tenant.activeLeaseCount === 1 ? 'contrato activo' : 'contratos activos'}
       </div>
-      <div className="text-sm text-[var(--text-tertiary)]">Desde {formatDate(tenant.joinedAt)}</div>
+      <div className="text-sm text-(--text-tertiary)">Desde {formatDate(tenant.joinedAt)}</div>
       <Button
         className="self-start sm:self-auto"
         onClick={() => setIsEditing(true)}
@@ -529,7 +529,7 @@ function InvitationsList({ invitations, onCancel, onResend, onInvite }: Invitati
       <Card>
         <CardHeader>
           <div className="flex items-center gap-3">
-            <span className="grid size-10 place-items-center bg-[var(--muted)] text-[var(--brand-green)]">
+            <span className="grid size-10 place-items-center bg-(--muted) text-(--brand-green)">
               <Send
                 aria-hidden="true"
                 size={19}
@@ -537,8 +537,8 @@ function InvitationsList({ invitations, onCancel, onResend, onInvite }: Invitati
               />
             </span>
             <div>
-              <h3 className=" text-xl  text-[var(--brand-ink)]">Invitaciones enviadas</h3>
-              <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
+              <h3 className=" text-xl  text-(--brand-ink)">Invitaciones enviadas</h3>
+              <p className="mt-0.5 text-sm text-(--text-secondary)">
                 Estado de los enlaces de invitación pendientes.
               </p>
             </div>
@@ -546,7 +546,7 @@ function InvitationsList({ invitations, onCancel, onResend, onInvite }: Invitati
         </CardHeader>
         <CardBody>
           {invitations.length ? (
-            <ul className="divide-y divide-[var(--border)]">
+            <ul className="divide-y divide-(--border)">
               {invitations.map((invitation) => (
                 <li key={invitation.id}>
                   <InvitationRow
@@ -593,12 +593,12 @@ function InvitationRow({ invitation, onCancel, onResend }: InvitationRowProps) {
     <div className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center">
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <h4 className=" text-lg  text-[var(--brand-ink)]">{invitation.name}</h4>
+          <h4 className=" text-lg  text-(--brand-ink)">{invitation.name}</h4>
           <Badge variant={statusMeta.variant}>{statusMeta.label}</Badge>
         </div>
-        <p className="mt-0.5 text-sm text-[var(--text-secondary)]">{invitation.email}</p>
+        <p className="mt-0.5 text-sm text-(--text-secondary)">{invitation.email}</p>
       </div>
-      <div className="text-sm text-[var(--text-tertiary)]">
+      <div className="text-sm text-(--text-tertiary)">
         <span className="block">Enviada {formatDate(invitation.createdAt)}</span>
         {invitation.expiresAt && (
           <span className="block">Expira {formatDate(invitation.expiresAt)}</span>
@@ -619,7 +619,7 @@ function InvitationRow({ invitation, onCancel, onResend }: InvitationRowProps) {
           </Button>
           {confirmCancel ? (
             <span className="inline-flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-[var(--text-secondary)]">¿Revocar?</span>
+              <span className="text-(--text-secondary)">¿Revocar?</span>
               <Button
                 onClick={async () => {
                   await onCancel(invitation.id)

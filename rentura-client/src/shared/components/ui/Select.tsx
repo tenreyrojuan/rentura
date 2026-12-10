@@ -278,7 +278,7 @@ export function Select<TValue extends string = string>({
     >
       {label && (
         <label
-          className="block text-xs font-semibold text-[var(--text-secondary)]"
+          className="block text-xs font-semibold text-(--text-secondary)"
           htmlFor={controlId}
           id={labelId}
         >
@@ -297,12 +297,12 @@ export function Select<TValue extends string = string>({
         aria-invalid={Boolean(error)}
         aria-labelledby={label ? `${labelId} ${valueId}` : valueId}
         aria-required={required || undefined}
-        className={`group relative mt-2 flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border bg-[var(--surface)] px-4 py-2.5 pr-14 text-left font-sans text-sm font-medium text-[var(--brand-ink)] transition-[border-color,box-shadow] duration-[var(--duration-base)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-forest)]/15 disabled:cursor-not-allowed disabled:opacity-55 ${
+        className={`group relative mt-2 flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border bg-(--surface) px-4 py-2.5 pr-14 text-left font-sans text-sm font-medium text-(--brand-ink) transition-[border-color,box-shadow] duration-(--duration-base) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-forest)/15 disabled:cursor-not-allowed disabled:opacity-55 ${
           error
-            ? 'border-[var(--accent-rose)]'
+            ? 'border-(--accent-rose)'
             : open
-              ? 'border-[var(--brand-forest)] bg-[var(--muted)]'
-              : 'border-[var(--border-strong)] hover:border-[var(--brand-green)] focus-visible:border-[var(--brand-forest)]'
+              ? 'border-(--brand-forest) bg-(--muted)'
+              : 'border-(--border-strong) hover:border-(--brand-green) focus-visible:border-(--brand-forest)'
         } ${className}`}
         disabled={disabled}
         id={controlId}
@@ -316,27 +316,27 @@ export function Select<TValue extends string = string>({
         value={currentValue}
       >
         <span
-          className={`min-w-0 flex-1 truncate ${currentValue ? '' : 'text-[var(--text-tertiary)]'}`}
+          className={`min-w-0 flex-1 truncate ${currentValue ? '' : 'text-(--text-tertiary)'}`}
           id={valueId}
         >
           {displayValue}
         </span>
         <span
           aria-hidden="true"
-          className={`pointer-events-none absolute right-1.5 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-lg transition-colors duration-[var(--duration-base)] ${
+          className={`pointer-events-none absolute right-1.5 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-lg transition-colors duration-(--duration-base) ${
             error
-              ? 'bg-[var(--accent-rose)] text-white'
+              ? 'bg-(--accent-rose) text-white'
               : open
-                ? 'bg-[var(--brand-forest-deep)] text-white'
-                : 'bg-[var(--brand-forest)] text-white group-hover:bg-[var(--brand-forest-deep)] group-focus-visible:bg-[var(--brand-forest-deep)]'
+                ? 'bg-(--brand-forest-deep) text-white'
+                : 'bg-(--brand-forest) text-white group-hover:bg-(--brand-forest-deep) group-focus-visible:bg-(--brand-forest-deep)'
           }`}
         >
           <ChevronDown
             aria-hidden="true"
             className={
               open
-                ? 'rotate-180 transition-transform duration-[var(--duration-base)]'
-                : 'transition-transform duration-[var(--duration-base)]'
+                ? 'rotate-180 transition-transform duration-(--duration-base)'
+                : 'transition-transform duration-(--duration-base)'
             }
             size={16}
             strokeWidth={2}
@@ -347,7 +347,7 @@ export function Select<TValue extends string = string>({
       {open && (
         <ul
           aria-labelledby={label ? labelId : valueId}
-          className={`absolute left-0 right-0 z-50 max-h-80 space-y-1 overflow-y-auto rounded-2xl border border-white/10 bg-[var(--brand-forest-deep)] p-2 shadow-[0_16px_32px_rgba(16,35,27,0.24)] ${
+          className={`absolute left-0 right-0 z-50 max-h-80 space-y-1 overflow-y-auto rounded-2xl border border-white/10 bg-(--brand-forest-deep) p-2 shadow-[0_16px_32px_rgba(16,35,27,0.24)] ${
             placement === 'top' ? 'bottom-full mb-2' : 'top-full mt-2'
           }`}
           id={listboxId}
@@ -361,14 +361,14 @@ export function Select<TValue extends string = string>({
               <li
                 aria-disabled={option.disabled || undefined}
                 aria-selected={isSelected}
-                className={`flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm transition-colors duration-[var(--duration-fast)] ${
+                className={`flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm transition-colors duration-(--duration-fast) ${
                   option.disabled
-                    ? 'cursor-not-allowed text-[var(--text-tertiary)] opacity-55'
+                    ? 'cursor-not-allowed text-(--text-tertiary) opacity-55'
                     : isSelected
-                      ? 'bg-[var(--brand-green)] font-semibold text-white'
+                      ? 'bg-(--brand-green) font-semibold text-white'
                       : isActive
                         ? 'bg-white/10 text-white'
-                        : 'text-[var(--text-on-brand-secondary)] hover:bg-white/10 hover:text-white'
+                        : 'text-(--text-on-brand-secondary) hover:bg-white/10 hover:text-white'
                 }`}
                 id={`${listboxId}-${index}`}
                 key={`${option.value}-${index}`}
@@ -397,7 +397,7 @@ export function Select<TValue extends string = string>({
 
       {error && (
         <span
-          className="mt-1.5 block font-sans text-xs font-normal text-[var(--accent-rose)]"
+          className="mt-1.5 block font-sans text-xs font-normal text-(--accent-rose)"
           id={`${controlId}-error`}
           role="alert"
         >

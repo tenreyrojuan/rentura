@@ -63,12 +63,12 @@ export function DemoAccessBar({ disabled, onSelect }: DemoAccessBarProps) {
       <div className="flex items-center gap-3">
         <span
           aria-hidden="true"
-          className="h-px flex-1 bg-[var(--border)]"
+          className="h-px flex-1 bg-(--border)"
         />
-        <span className="text-xs font-medium text-[var(--text-tertiary)]">Probar la demo</span>
+        <span className="text-xs font-medium text-(--text-tertiary)">Probar la demo</span>
         <span
           aria-hidden="true"
-          className="h-px flex-1 bg-[var(--border)]"
+          className="h-px flex-1 bg-(--border)"
         />
       </div>
 
@@ -78,14 +78,14 @@ export function DemoAccessBar({ disabled, onSelect }: DemoAccessBarProps) {
 
           return (
             <button
-              className="group flex items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-left transition-[border-color,background-color] duration-[var(--duration-fast)] hover:border-[var(--brand-forest)] hover:bg-[var(--elevated)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-forest)]/25 disabled:cursor-not-allowed disabled:opacity-60"
+              className="group flex items-center justify-between gap-2 rounded-lg border border-(--border) bg-(--surface) px-3 py-2.5 text-left transition-[border-color,background-color] duration-(--duration-fast) hover:border-(--brand-forest) hover:bg-(--elevated) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-forest)/25 disabled:cursor-not-allowed disabled:opacity-60"
               disabled={disabled}
               key={account.role}
               onClick={() => onSelect(account)}
               type="button"
             >
               <span className="flex min-w-0 items-center gap-2.5">
-                <span className="grid size-7 shrink-0 place-items-center rounded-md bg-[var(--muted)] text-[var(--brand-forest)] transition-colors duration-[var(--duration-fast)] group-hover:bg-[var(--brand-forest)] group-hover:text-white">
+                <span className="grid size-7 shrink-0 place-items-center rounded-md bg-(--muted) text-(--brand-forest) transition-colors duration-(--duration-fast) group-hover:bg-(--brand-forest) group-hover:text-white">
                   <Icon
                     aria-hidden="true"
                     size={14}
@@ -93,10 +93,10 @@ export function DemoAccessBar({ disabled, onSelect }: DemoAccessBarProps) {
                   />
                 </span>
                 <span className="min-w-0">
-                  <span className="block truncate text-xs font-semibold text-[var(--brand-ink)]">
+                  <span className="block truncate text-xs font-semibold text-(--brand-ink)">
                     {account.title}
                   </span>
-                  <span className="block truncate text-[11px] text-[var(--text-tertiary)]">
+                  <span className="block truncate text-[11px] text-(--text-tertiary)">
                     {account.hint}
                   </span>
                 </span>
@@ -104,7 +104,7 @@ export function DemoAccessBar({ disabled, onSelect }: DemoAccessBarProps) {
 
               <ArrowRight
                 aria-hidden="true"
-                className="shrink-0 text-[var(--text-tertiary)] transition-[transform,color] duration-[var(--duration-fast)] group-hover:translate-x-0.5 group-hover:text-[var(--brand-forest)]"
+                className="shrink-0 text-(--text-tertiary) transition-[transform,color] duration-(--duration-fast) group-hover:translate-x-0.5 group-hover:text-(--brand-forest)"
                 size={13}
                 strokeWidth={2}
               />

@@ -35,7 +35,7 @@ export function DashboardPage() {
 
       {error && (
         <div
-          className="mt-6 border border-[var(--accent-amber)]/35 bg-[var(--accent-amber-soft)] px-4 py-3 text-sm text-[var(--accent-amber)]"
+          className="mt-6 border border-(--accent-amber)/35 bg-(--accent-amber-soft) px-4 py-3 text-sm text-(--accent-amber)"
           role="status"
         >
           {error} Mostrando el último resumen disponible.
@@ -44,7 +44,7 @@ export function DashboardPage() {
 
       <section
         aria-label="Indicadores"
-        className="mt-2 grid border-b border-[var(--border)] sm:grid-cols-2 xl:grid-cols-4"
+        className="mt-2 grid border-b border-(--border) sm:grid-cols-2 xl:grid-cols-4"
       >
         {dashboard.stats.map((stat) => (
           <StatCard
@@ -54,7 +54,7 @@ export function DashboardPage() {
         ))}
       </section>
 
-      <section className="grid border-b border-[var(--border)] xl:grid-cols-12">
+      <section className="grid border-b border-(--border) xl:grid-cols-12">
         <IncomeChart
           data={dashboard.incomeHistory}
           loading={loading}
@@ -62,7 +62,7 @@ export function DashboardPage() {
           total={dashboard.stats.find((stat) => stat.label === 'Ingresos del mes')?.value ?? '—'}
         />
         <PortfolioChart
-          className="border-t border-[var(--border)] xl:col-span-5 xl:border-l xl:border-t-0"
+          className="border-t border-(--border) xl:col-span-5 xl:border-l xl:border-t-0"
           portfolio={dashboard.portfolio}
         />
       </section>
@@ -75,7 +75,7 @@ export function DashboardPage() {
           />
           <RecentActivity
             activities={dashboard.recentActivity}
-            className="border-t border-[var(--border)] xl:col-span-5 xl:border-l xl:border-t-0"
+            className="border-t border-(--border) xl:col-span-5 xl:border-l xl:border-t-0"
           />
         </section>
       ) : (
@@ -87,18 +87,18 @@ export function DashboardPage() {
 
 function PortfolioSetup() {
   return (
-    <section className="grid gap-6 border-t border-[var(--border)] py-8 sm:py-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+    <section className="grid gap-6 border-t border-(--border) py-8 sm:py-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
       <div className="max-w-2xl">
-        <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-[var(--brand-ink)] sm:text-3xl">
+        <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-(--brand-ink) sm:text-3xl">
           Agrega tu primera propiedad
         </h2>
-        <p className="mt-2 max-w-xl text-sm leading-6 text-[var(--text-secondary)]">
+        <p className="mt-2 max-w-xl text-sm leading-6 text-(--text-secondary)">
           Añade el inmueble y sus unidades para empezar a vincular contratos, registrar cobros y
           recibir solicitudes.
         </p>
       </div>
       <Link
-        className="inline-flex min-h-11 w-fit items-center gap-2 rounded-lg bg-[var(--brand-forest)] px-4 py-3 text-sm font-semibold text-white transition-colors duration-[var(--duration-base)] hover:bg-[var(--brand-forest-deep)]"
+        className="inline-flex min-h-11 w-fit items-center gap-2 rounded-lg bg-(--brand-forest) px-4 py-3 text-sm font-semibold text-white transition-colors duration-(--duration-base) hover:bg-(--brand-forest-deep)"
         state={{ openCreate: true }}
         to="/propiedades"
       >
@@ -128,16 +128,16 @@ function IncomeChart({ data, loading, locale, total }: IncomeChartProps) {
     <section className="p-5 sm:p-8 xl:col-span-7">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-[var(--brand-ink)] sm:text-3xl">
+          <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-(--brand-ink) sm:text-3xl">
             Ingresos registrados
           </h2>
-          <p className="mt-1 text-sm text-[var(--text-secondary)]">
+          <p className="mt-1 text-sm text-(--text-secondary)">
             Cobros de los últimos seis meses
           </p>
         </div>
         <div className="text-right">
-          <p className="text-xs text-[var(--text-tertiary)]">Este mes</p>
-          <strong className="font-display tabular-nums mt-1 block text-2xl font-medium leading-none text-[var(--brand-forest)]">
+          <p className="text-xs text-(--text-tertiary)">Este mes</p>
+          <strong className="font-display tabular-nums mt-1 block text-2xl font-medium leading-none text-(--brand-forest)">
             {total}
           </strong>
         </div>
@@ -154,7 +154,7 @@ function IncomeChart({ data, loading, locale, total }: IncomeChartProps) {
           </ul>
           <div
             aria-hidden="true"
-            className={`flex h-56 items-end gap-2 border-b border-[var(--border)] pb-3 sm:gap-4 ${loading ? 'animate-pulse opacity-60' : ''}`}
+            className={`flex h-56 items-end gap-2 border-b border-(--border) pb-3 sm:gap-4 ${loading ? 'animate-pulse opacity-60' : ''}`}
           >
             {data.map(({ month, amount }) => (
               <div
@@ -162,14 +162,14 @@ function IncomeChart({ data, loading, locale, total }: IncomeChartProps) {
                 key={month}
               >
                 <div
-                  className="w-full max-w-10 bg-[var(--brand-forest)] transition-colors duration-[var(--duration-base)] group-hover:bg-[var(--brand-green)]"
+                  className="w-full max-w-10 bg-(--brand-forest) transition-colors duration-(--duration-base) group-hover:bg-(--brand-green)"
                   style={{
                     height: `${(amount / maxAmount) * 100}%`,
                     minHeight: amount ? '3px' : '0',
                   }}
                   title={`${formatMonth(month, locale)}: ${amount}`}
                 />
-                <span className=" text-xs   text-[var(--text-tertiary)]">
+                <span className=" text-xs   text-(--text-tertiary)">
                   {formatMonth(month, locale)}
                 </span>
               </div>
@@ -177,12 +177,12 @@ function IncomeChart({ data, loading, locale, total }: IncomeChartProps) {
           </div>
         </div>
       ) : (
-        <div className="mt-8 border-b border-[var(--border)] py-8">
-          <p className="text-sm text-[var(--text-secondary)]">
+        <div className="mt-8 border-b border-(--border) py-8">
+          <p className="text-sm text-(--text-secondary)">
             Todavía no hay cobros registrados para mostrar.
           </p>
           <Link
-            className="mt-3 inline-flex min-h-11 items-center text-xs font-semibold   text-[var(--brand-forest)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--brand-forest)]"
+            className="mt-3 inline-flex min-h-11 items-center text-xs font-semibold   text-(--brand-forest) underline decoration-(--border-strong) underline-offset-4 hover:decoration-(--brand-forest)"
             to="/pagos"
           >
             Registrar un cargo
@@ -190,7 +190,7 @@ function IncomeChart({ data, loading, locale, total }: IncomeChartProps) {
         </div>
       )}
 
-      <p className="mt-4 text-sm text-[var(--text-secondary)]">
+      <p className="mt-4 text-sm text-(--text-secondary)">
         Importes efectivamente recibidos según la moneda de cada contrato.
       </p>
     </section>

@@ -123,7 +123,7 @@ export function ContractsPage() {
 
         {error && (
           <p
-            className="border-l-4 border-[var(--accent-rose)] bg-[var(--accent-rose-soft)] px-4 py-3 text-sm text-[var(--accent-rose)]"
+            className="border-l-4 border-(--accent-rose) bg-(--accent-rose-soft) px-4 py-3 text-sm text-(--accent-rose)"
             role="alert"
           >
             {error}
@@ -165,10 +165,10 @@ interface LeaseCardProps {
 
 function LeaseCard({ lease, isOwner, locale }: LeaseCardProps) {
   return (
-    <article className="border border-[var(--border)] bg-[var(--surface)] p-5 transition-colors duration-[var(--duration-base)] ease-[var(--ease-out)] hover:bg-[var(--elevated)]">
+    <article className="border border-(--border) bg-(--surface) p-5 transition-colors duration-(--duration-base) ease-(--ease-out) hover:bg-(--elevated)">
       <header className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
-          <span className="grid size-10 shrink-0 place-items-center bg-[var(--muted)] text-[var(--brand-green)]">
+          <span className="grid size-10 shrink-0 place-items-center bg-(--muted) text-(--brand-green)">
             <FileText
               aria-hidden="true"
               size={18}
@@ -176,8 +176,8 @@ function LeaseCard({ lease, isOwner, locale }: LeaseCardProps) {
             />
           </span>
           <div>
-            <h3 className=" text-xl  text-[var(--brand-ink)]">{lease.unit.propertyName}</h3>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">
+            <h3 className=" text-xl  text-(--brand-ink)">{lease.unit.propertyName}</h3>
+            <p className="mt-1 text-sm text-(--text-secondary)">
               Unidad {lease.unit.number} · {lease.unit.city}
             </p>
           </div>
@@ -186,12 +186,12 @@ function LeaseCard({ lease, isOwner, locale }: LeaseCardProps) {
       </header>
 
       {isOwner && (
-        <p className="mt-4 border-l-2 border-[var(--border-strong)] bg-[var(--canvas)] px-3 py-2 text-sm text-[var(--text-secondary)]">
-          Inquilino: <strong className="text-[var(--brand-ink)]">{lease.tenant.name}</strong>
+        <p className="mt-4 border-l-2 border-(--border-strong) bg-(--canvas) px-3 py-2 text-sm text-(--text-secondary)">
+          Inquilino: <strong className="text-(--brand-ink)">{lease.tenant.name}</strong>
         </p>
       )}
 
-      <dl className="mt-4 grid grid-cols-2 gap-4 border-t border-[var(--border)] pt-4">
+      <dl className="mt-4 grid grid-cols-2 gap-4 border-t border-(--border) pt-4">
         <Detail
           label="Alquiler mensual"
           value={formatCurrency(lease.monthlyRent, locale)}
@@ -225,8 +225,8 @@ interface DetailProps {
 function Detail({ label, value }: DetailProps) {
   return (
     <div>
-      <dt className="text-xs font-medium text-[var(--text-tertiary)]">{label}</dt>
-      <dd className="mt-1 text-sm font-semibold text-[var(--brand-ink)]">{value}</dd>
+      <dt className="text-xs font-medium text-(--text-tertiary)">{label}</dt>
+      <dd className="mt-1 text-sm font-semibold text-(--brand-ink)">{value}</dd>
     </div>
   )
 }

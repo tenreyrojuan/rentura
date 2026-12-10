@@ -129,10 +129,10 @@ export function PaymentsPage() {
       >
         <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h3 className="text-sm font-bold   text-[var(--text-tertiary)]">
+            <h3 className="text-sm font-bold   text-(--text-tertiary)">
               {isOwner ? 'Cargos y pagos' : 'Mis cargos'}
             </h3>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">
+            <p className="mt-1 text-sm text-(--text-secondary)">
               {filteredPayments.length}{' '}
               {filteredPayments.length === 1 ? 'cargo visible' : 'cargos visibles'}
             </p>
@@ -178,7 +178,7 @@ export function PaymentsPage() {
           >
             {isOwner && activeLeases.length > 0 && (
               <a
-                className="inline-flex min-h-11 items-center text-xs font-semibold   text-[var(--brand-forest)] underline decoration-[var(--border-strong)] underline-offset-4"
+                className="inline-flex min-h-11 items-center text-xs font-semibold   text-(--brand-forest) underline decoration-(--border-strong) underline-offset-4"
                 href="#registrar-cargo"
               >
                 Ir a registrar un cargo
@@ -250,7 +250,7 @@ function CreatePaymentForm({ activeLeases, locale, onCreate }: CreatePaymentForm
     >
       <CardHeader>
         <div className="flex items-center gap-3">
-          <span className="grid size-10 place-items-center bg-[var(--muted)] text-[var(--brand-green)]">
+          <span className="grid size-10 place-items-center bg-(--muted) text-(--brand-green)">
             <CircleDollarSign
               aria-hidden="true"
               size={19}
@@ -258,8 +258,8 @@ function CreatePaymentForm({ activeLeases, locale, onCreate }: CreatePaymentForm
             />
           </span>
           <div>
-            <h3 className=" text-xl  text-[var(--brand-ink)]">Registrar un cargo</h3>
-            <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
+            <h3 className=" text-xl  text-(--brand-ink)">Registrar un cargo</h3>
+            <p className="mt-0.5 text-sm text-(--text-secondary)">
               Los cargos de alquiler vencen el día de vencimiento definido en el contrato.
             </p>
           </div>
@@ -391,7 +391,7 @@ function CreatePaymentForm({ activeLeases, locale, onCreate }: CreatePaymentForm
             </div>
           </form>
         ) : (
-          <p className="bg-[var(--muted)] p-4 text-sm text-[var(--text-secondary)]">
+          <p className="bg-(--muted) p-4 text-sm text-(--text-secondary)">
             Necesitas un contrato vigente antes de registrar cargos.
           </p>
         )}
@@ -430,10 +430,10 @@ function PaymentCard({
   )
 
   return (
-    <Card className="border-0 border-t border-[var(--border)] bg-transparent p-5 sm:p-6">
+    <Card className="border-0 border-t border-(--border) bg-transparent p-5 sm:p-6">
       <header className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
         <div className="flex gap-3">
-          <span className="grid size-10 shrink-0 place-items-center bg-[var(--muted)] text-[var(--brand-green)]">
+          <span className="grid size-10 shrink-0 place-items-center bg-(--muted) text-(--brand-green)">
             <ReceiptText
               aria-hidden="true"
               size={18}
@@ -442,7 +442,7 @@ function PaymentCard({
           </span>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h4 className=" text-lg  text-[var(--brand-ink)]">{categoryName}</h4>
+              <h4 className=" text-lg  text-(--brand-ink)">{categoryName}</h4>
               <Badge
                 size="sm"
                 variant={statusMeta.variant}
@@ -450,26 +450,26 @@ function PaymentCard({
                 {statusMeta.label}
               </Badge>
             </div>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">
+            <p className="mt-1 text-sm text-(--text-secondary)">
               {payment.propertyName} · Unidad {payment.unitNumber} · {payment.periodLabel}
             </p>
             {isOwner && (
-              <p className="mt-1 text-xs text-[var(--text-tertiary)]">{payment.tenant.name}</p>
+              <p className="mt-1 text-xs text-(--text-tertiary)">{payment.tenant.name}</p>
             )}
             {payment.description && (
-              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              <p className="mt-2 text-sm leading-relaxed text-(--text-secondary)">
                 {payment.description}
               </p>
             )}
           </div>
         </div>
         <div className="sm:text-right">
-          <p className=" text-2xl leading-none  text-[var(--brand-ink)]">
+          <p className=" text-2xl leading-none  text-(--brand-ink)">
             {formatCurrency(payment.amount, locale)}
           </p>
           <p
             className={`mt-1 text-xs font-medium ${
-              payment.isOverdue ? 'text-[var(--accent-rose)]' : 'text-[var(--text-secondary)]'
+              payment.isOverdue ? 'text-(--accent-rose)' : 'text-(--text-secondary)'
             }`}
           >
             Vence {dueDate}
@@ -492,14 +492,14 @@ function PaymentCard({
       )}
 
       {isOwner && payment.status === 'PENDING' && !editing && (
-        <footer className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-4">
+        <footer className="mt-4 flex flex-wrap items-center gap-2 border-t border-(--border) pt-4">
           {confirmAction === 'paid' ? (
             <div
               className="flex flex-wrap items-center gap-2"
               role="group"
               aria-label="Confirmar recepción del pago"
             >
-              <span className="text-xs text-[var(--text-secondary)]">
+              <span className="text-xs text-(--text-secondary)">
                 ¿Confirmas que recibiste este pago?
               </span>
               <Button
@@ -549,7 +549,7 @@ function PaymentCard({
               role="group"
               aria-label="Cancelar cargo pendiente"
             >
-              <span className="text-xs text-[var(--text-secondary)]">
+              <span className="text-xs text-(--text-secondary)">
                 ¿Cancelar este cargo pendiente?
               </span>
               <Button
@@ -588,7 +588,7 @@ function PaymentCard({
 
           {feedback && (
             <p
-              className="self-center text-xs font-medium text-[var(--brand-green)]"
+              className="self-center text-xs font-medium text-(--brand-green)"
               role="status"
             >
               {feedback}
@@ -598,7 +598,7 @@ function PaymentCard({
       )}
 
       {!isOwner && payment.reference && (
-        <p className="mt-3 text-xs text-[var(--text-secondary)]">Referencia: {payment.reference}</p>
+        <p className="mt-3 text-xs text-(--text-secondary)">Referencia: {payment.reference}</p>
       )}
     </Card>
   )
@@ -632,7 +632,7 @@ function PaymentEditForm({ payment, onSave, onCancel }: PaymentEditFormProps) {
   })
   return (
     <form
-      className="mt-4 grid gap-4 border border-[var(--border)] bg-[var(--muted)] p-4 sm:grid-cols-2"
+      className="mt-4 grid gap-4 border border-(--border) bg-(--muted) p-4 sm:grid-cols-2"
       onSubmit={handleSubmit((values) =>
         onSave({
           amount: Number(values.amount),
@@ -663,7 +663,7 @@ function PaymentEditForm({ payment, onSave, onCancel }: PaymentEditFormProps) {
             type="date"
             value={payment.dueAt.slice(0, 10)}
           />
-          <p className="mt-1.5 text-xs text-[var(--text-secondary)]">
+          <p className="mt-1.5 text-xs text-(--text-secondary)">
             Se fija al día de vencimiento definido en el contrato.
           </p>
         </div>

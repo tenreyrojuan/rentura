@@ -31,7 +31,7 @@ export function PropertySummaryRow({
       className={`grid min-w-0 gap-x-8 gap-y-4 py-5 sm:grid-cols-[minmax(0,1fr)_minmax(17rem,0.9fr)] ${className}`}
     >
       <header className="flex min-w-0 items-start gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-[var(--muted)] text-[var(--brand-green)]">
+        <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-(--muted) text-(--brand-green)">
           <Building2
             aria-hidden="true"
             size={18}
@@ -40,24 +40,24 @@ export function PropertySummaryRow({
         </span>
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <h3 className="font-display text-lg font-medium leading-tight text-[var(--brand-ink)]">
+            <h3 className="font-display text-lg font-medium leading-tight text-(--brand-ink)">
               {name}
             </h3>
             {statusLabel && (
-              <span className="inline-flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
+              <span className="inline-flex items-center gap-1.5 text-xs text-(--text-secondary)">
                 <span
                   aria-hidden="true"
                   className={`size-2 rounded-full ${
                     statusTone === 'active'
-                      ? 'bg-[var(--brand-green)]'
-                      : 'bg-[var(--border-strong)]'
+                      ? 'bg-(--brand-green)'
+                      : 'bg-(--border-strong)'
                   }`}
                 />
                 {statusLabel}
               </span>
             )}
           </div>
-          <p className="mt-1 text-sm leading-5 text-[var(--text-secondary)]">{address}</p>
+          <p className="mt-1 text-sm leading-5 text-(--text-secondary)">{address}</p>
         </div>
       </header>
 
@@ -67,12 +67,12 @@ export function PropertySummaryRow({
             className="min-w-0"
             key={metric.label}
           >
-            <dt className="text-xs text-[var(--text-tertiary)]">{metric.label}</dt>
-            <dd className="mt-1 truncate text-sm font-semibold tabular-nums text-[var(--brand-ink)]">
+            <dt className="text-xs text-(--text-tertiary)">{metric.label}</dt>
+            <dd className="mt-1 truncate text-sm font-semibold tabular-nums text-(--brand-ink)">
               {metric.value}
             </dd>
             {metric.detail && (
-              <dd className="mt-0.5 truncate text-xs text-[var(--text-secondary)]">
+              <dd className="mt-0.5 truncate text-xs text-(--text-secondary)">
                 {metric.detail}
               </dd>
             )}
@@ -81,7 +81,7 @@ export function PropertySummaryRow({
       </dl>
 
       {actions && (
-        <footer className="flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-4 sm:col-span-2">
+        <footer className="flex flex-wrap items-center gap-2 border-t border-(--border) pt-4 sm:col-span-2">
           {actions}
         </footer>
       )}

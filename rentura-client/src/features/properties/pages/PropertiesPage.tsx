@@ -154,10 +154,10 @@ export function PropertiesPage() {
             placeholder="Nombre, dirección o ciudad"
             value={searchQuery}
           />
-          <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm text-[var(--text-secondary)]">
+          <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm text-(--text-secondary)">
             <input
               checked={includeInactive}
-              className="size-4 accent-[var(--brand-forest)]"
+              className="size-4 accent-(--brand-forest)"
               onChange={(event) => setIncludeInactive(event.target.checked)}
               type="checkbox"
             />
@@ -165,7 +165,7 @@ export function PropertiesPage() {
           </label>
         </div>
         {visibleProperties.length ? (
-          <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+          <div className="divide-y divide-(--border) border-y border-(--border)">
             {visibleProperties.map((property) => (
               <PropertyCard
                 key={property.id}
@@ -223,10 +223,10 @@ function PropertyForm({ initialValues, onSubmit, onCancel }: PropertyFormProps) 
       <CardHeader>
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h3 className=" text-xl  text-[var(--brand-ink)]">
+            <h3 className=" text-xl  text-(--brand-ink)">
               {initialValues ? 'Editar propiedad' : 'Nueva propiedad'}
             </h3>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">
+            <p className="mt-1 text-sm text-(--text-secondary)">
               Completa los datos básicos del inmueble.
             </p>
           </div>
@@ -362,7 +362,7 @@ function UnitManager({ property, onClose }: UnitManagerProps) {
       <CardHeader>
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3">
-            <span className="grid size-10 place-items-center bg-[var(--muted)] text-[var(--brand-green)]">
+            <span className="grid size-10 place-items-center bg-(--muted) text-(--brand-green)">
               <Layers3
                 aria-hidden="true"
                 size={19}
@@ -370,8 +370,8 @@ function UnitManager({ property, onClose }: UnitManagerProps) {
               />
             </span>
             <div>
-              <h3 className=" text-xl  text-[var(--brand-ink)]">Unidades · {property.name}</h3>
-              <p className="mt-1 text-sm text-[var(--text-secondary)]">
+              <h3 className=" text-xl  text-(--brand-ink)">Unidades · {property.name}</h3>
+              <p className="mt-1 text-sm text-(--text-secondary)">
                 Administra alquiler y disponibilidad.
               </p>
             </div>
@@ -392,10 +392,10 @@ function UnitManager({ property, onClose }: UnitManagerProps) {
           disabled={property.status !== 'ACTIVE'}
           onCreate={(input) => perform(() => propertyService.createUnit(property.id, input))}
         />
-        <label className="mt-4 inline-flex cursor-pointer items-center gap-2 text-sm text-[var(--text-secondary)]">
+        <label className="mt-4 inline-flex cursor-pointer items-center gap-2 text-sm text-(--text-secondary)">
           <input
             checked={includeInactive}
-            className="size-4 accent-[var(--brand-forest)]"
+            className="size-4 accent-(--brand-forest)"
             onChange={(event) => setIncludeInactive(event.target.checked)}
             type="checkbox"
           />
@@ -415,7 +415,7 @@ function UnitManager({ property, onClose }: UnitManagerProps) {
             label="Cargando unidades…"
           />
         ) : units.length ? (
-          <ul className="mt-4 divide-y divide-[var(--border)]">
+          <ul className="mt-4 divide-y divide-(--border)">
             {units.map((unit) => (
               <UnitRow
                 key={unit.id}
@@ -461,7 +461,7 @@ function UnitCreateForm({ onCreate, disabled }: UnitCreateFormProps) {
   })
   if (disabled) {
     return (
-      <p className="border-l-2 border-[var(--border-strong)] bg-[var(--muted)] p-3 text-sm text-[var(--text-secondary)]">
+      <p className="border-l-2 border-(--border-strong) bg-(--muted) p-3 text-sm text-(--text-secondary)">
         Reactiva la propiedad para agregar unidades nuevas.
       </p>
     )
@@ -469,7 +469,7 @@ function UnitCreateForm({ onCreate, disabled }: UnitCreateFormProps) {
 
   return (
     <form
-      className="grid gap-3 bg-[var(--canvas)] p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end"
+      className="grid gap-3 bg-(--canvas) p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end"
       onSubmit={handleSubmit(async (values) => {
         const created = await onCreate({
           number: values.number,
@@ -593,7 +593,7 @@ function UnitRow({ unit, onSave, onArchive, onReactivate }: UnitRowProps) {
             })}
           />
           {unit.status === 'OCCUPIED' ? (
-            <p className="self-end pb-2 text-xs text-[var(--text-secondary)]">
+            <p className="self-end pb-2 text-xs text-(--text-secondary)">
               Ocupada por contrato
             </p>
           ) : (
@@ -629,12 +629,12 @@ function UnitRow({ unit, onSave, onArchive, onReactivate }: UnitRowProps) {
       ) : (
         <>
           <span className="min-w-0 flex-1">
-            <span className="block text-sm font-semibold text-[var(--brand-ink)]">
+            <span className="block text-sm font-semibold text-(--brand-ink)">
               Unidad {unit.number}
             </span>
-            <span className="mt-1 block text-xs text-[var(--text-secondary)]">{statusLabel}</span>
+            <span className="mt-1 block text-xs text-(--text-secondary)">{statusLabel}</span>
           </span>
-          <strong className="text-sm text-[var(--brand-ink)]">
+          <strong className="text-sm text-(--brand-ink)">
             {formatCurrency(unit.monthlyRent)}
           </strong>
           {unit.status === 'INACTIVE' ? (
@@ -713,7 +713,7 @@ function PropertyCard({
           {property.status === 'ACTIVE' ? (
             showArchiveConfirmation ? (
               <span className="ml-auto inline-flex flex-wrap items-center gap-2 text-xs">
-                <span className="text-[var(--text-secondary)]">¿Archivar esta propiedad?</span>
+                <span className="text-(--text-secondary)">¿Archivar esta propiedad?</span>
                 <Button
                   onClick={onArchive}
                   size="sm"
@@ -767,14 +767,14 @@ function PropertyCard({
 
 const fieldVariantStyles = {
   form: {
-    label: 'block text-sm font-semibold text-[var(--text-primary)]',
+    label: 'block text-sm font-semibold text-(--text-primary)',
     input:
-      'mt-1.5 block w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none transition-[border-color,box-shadow] duration-[var(--duration-base)] placeholder:text-[var(--text-tertiary)] hover:border-[var(--brand-green)] focus:border-[var(--brand-forest)] focus:ring-2 focus:ring-[var(--brand-forest)]/15',
+      'mt-1.5 block w-full rounded-lg border border-(--border-strong) bg-(--surface) px-3.5 py-2.5 text-sm text-(--text-primary) outline-none transition-[border-color,box-shadow] duration-(--duration-base) placeholder:text-(--text-tertiary) hover:border-(--brand-green) focus:border-(--brand-forest) focus:ring-2 focus:ring-(--brand-forest)/15',
   },
   inline: {
-    label: 'text-xs font-semibold text-[var(--text-secondary)]',
+    label: 'text-xs font-semibold text-(--text-secondary)',
     input:
-      'mt-1 block w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-sm font-normal text-[var(--text-primary)] outline-none transition-[border-color,box-shadow] duration-[var(--duration-base)] focus:border-[var(--brand-forest)] focus:ring-2 focus:ring-[var(--brand-forest)]/15',
+      'mt-1 block w-full rounded-lg border border-(--border-strong) bg-(--surface) px-3 py-2 text-sm font-normal text-(--text-primary) outline-none transition-[border-color,box-shadow] duration-(--duration-base) focus:border-(--brand-forest) focus:ring-2 focus:ring-(--brand-forest)/15',
   },
 } as const
 
@@ -803,7 +803,7 @@ function FieldControl({ error, id, label, variant, ...inputProps }: FieldControl
       />
       {error && (
         <span
-          className="mt-1 block text-xs font-normal text-[var(--accent-rose)]"
+          className="mt-1 block text-xs font-normal text-(--accent-rose)"
           id={`${id}-error`}
           role="alert"
         >

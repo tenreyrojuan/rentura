@@ -22,10 +22,10 @@ export function PropertyList({ properties, className = '' }: PropertyListProps) 
     <section className={`p-5 sm:p-8 ${className}`}>
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-[var(--brand-ink)] sm:text-3xl">
+          <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-(--brand-ink) sm:text-3xl">
             Propiedades
           </h2>
-          <p className="mt-1 text-sm text-[var(--text-secondary)]">
+          <p className="mt-1 text-sm text-(--text-secondary)">
             {query ? `${filteredProperties.length} de ${properties.length}` : properties.length}{' '}
             {properties.length === 1 ? 'inmueble' : 'inmuebles'}
           </p>
@@ -41,7 +41,7 @@ export function PropertyList({ properties, className = '' }: PropertyListProps) 
       </header>
 
       {filteredProperties.length ? (
-        <ul className="mt-5 divide-y divide-[var(--border)] border-y border-[var(--border)]">
+        <ul className="mt-5 divide-y divide-(--border) border-y border-(--border)">
           {filteredProperties.map((property) => (
             <li key={property.id}>
               <PropertySummaryRow

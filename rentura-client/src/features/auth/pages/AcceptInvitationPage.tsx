@@ -37,18 +37,18 @@ export function AcceptInvitationPage() {
   }
 
   return (
-    <section className="grid min-h-svh bg-[var(--canvas)] lg:grid-cols-[0.9fr_1.1fr]">
-      <aside className="surface-dark relative hidden overflow-hidden border-r border-white/10 bg-[var(--brand-forest-deep)] px-10 py-10 text-white lg:flex lg:flex-col lg:justify-between xl:px-16">
+    <section className="grid min-h-svh bg-(--canvas) lg:grid-cols-[0.9fr_1.1fr]">
+      <aside className="surface-dark relative hidden overflow-hidden border-r border-white/10 bg-(--brand-forest-deep) px-10 py-10 text-white lg:flex lg:flex-col lg:justify-between xl:px-16">
         <Brand />
         <div className="relative z-10 max-w-lg">
           <h2 className="font-display text-4xl font-medium leading-[1.05] tracking-[-0.025em] xl:text-5xl">
             Acceso personal para inquilinos.
           </h2>
-          <p className="mt-6 max-w-md text-sm leading-7 text-[var(--text-on-brand-secondary)]">
+          <p className="mt-6 max-w-md text-sm leading-7 text-(--text-on-brand-secondary)">
             Al confirmar la invitación vas a poder ver tu contrato vigente, consultar pagos y abrir
             tickets de mantenimiento en tu unidad.
           </p>
-          <div className="mt-10 flex items-center gap-2 border-t border-white/15 pt-5 text-xs text-[var(--text-on-brand-secondary)]">
+          <div className="mt-10 flex items-center gap-2 border-t border-white/15 pt-5 text-xs text-(--text-on-brand-secondary)">
             <Mail
               aria-hidden="true"
               size={14}
@@ -57,7 +57,7 @@ export function AcceptInvitationPage() {
             Enlace personal de un solo uso
           </div>
         </div>
-        <div className="relative z-10 flex items-center justify-between text-xs text-[var(--text-on-brand-secondary)]">
+        <div className="relative z-10 flex items-center justify-between text-xs text-(--text-on-brand-secondary)">
           <span>Rentura</span>
           <span>Administración de alquileres</span>
         </div>
@@ -71,20 +71,20 @@ export function AcceptInvitationPage() {
               className="flex w-fit items-center gap-3"
               to="/"
             >
-              <span className="grid size-9 place-items-center rounded-md bg-[var(--brand-forest)] font-display text-lg font-semibold leading-none text-white">
+              <span className="grid size-9 place-items-center rounded-md bg-(--brand-forest) font-display text-lg font-semibold leading-none text-white">
                 R
               </span>
-              <span className="font-display text-2xl font-semibold leading-none text-[var(--brand-forest)]">
+              <span className="font-display text-2xl font-semibold leading-none text-(--brand-forest)">
                 rentura
               </span>
             </Link>
           </div>
 
           <header className="mb-8">
-            <h1 className="font-display text-4xl font-medium leading-[1.05] tracking-[-0.025em] text-[var(--brand-ink)] sm:text-[2.75rem]">
+            <h1 className="font-display text-4xl font-medium leading-[1.05] tracking-[-0.025em] text-(--brand-ink) sm:text-[2.75rem]">
               Aceptar invitación
             </h1>
-            <p className="mt-3 text-sm leading-6 text-[var(--text-secondary)]">
+            <p className="mt-3 text-sm leading-6 text-(--text-secondary)">
               Confirmá tus datos para activar tu acceso en la organización.
             </p>
           </header>
@@ -94,9 +94,9 @@ export function AcceptInvitationPage() {
           ) : error && !verification ? (
             <div className="space-y-4">
               <Notice kind="error">{error}</Notice>
-              <p className="text-center text-sm text-[var(--text-secondary)]">
+              <p className="text-center text-sm text-(--text-secondary)">
                 <Link
-                  className="text-[var(--brand-green)] hover:underline"
+                  className="text-(--brand-green) hover:underline"
                   to="/login"
                 >
                   Ir al inicio de sesión
@@ -114,7 +114,7 @@ export function AcceptInvitationPage() {
                   {success}
                 </span>
               </Notice>
-              <p className="text-center text-sm text-[var(--text-secondary)]">
+              <p className="text-center text-sm text-(--text-secondary)">
                 Redirigiendo al inicio de sesión…
               </p>
             </div>
@@ -164,10 +164,10 @@ function AcceptForm({ verification, onSubmit, error }: AcceptFormProps) {
       noValidate
       onSubmit={handleSubmit(handleAccept)}
     >
-      <div className="border border-[var(--border-strong)] bg-[var(--muted)] p-4">
-        <p className="text-xs font-semibold text-[var(--text-tertiary)]">Invitado como</p>
-        <p className="mt-1 font-semibold text-[var(--brand-ink)]">{verification?.name}</p>
-        <p className="text-sm text-[var(--text-secondary)]">{verification?.email}</p>
+      <div className="border border-(--border-strong) bg-(--muted) p-4">
+        <p className="text-xs font-semibold text-(--text-tertiary)">Invitado como</p>
+        <p className="mt-1 font-semibold text-(--brand-ink)">{verification?.name}</p>
+        <p className="text-sm text-(--text-secondary)">{verification?.email}</p>
       </div>
 
       {accountExists ? (
@@ -232,10 +232,10 @@ function AcceptForm({ verification, onSubmit, error }: AcceptFormProps) {
             : 'Crear cuenta y aceptar'}
       </Button>
 
-      <p className="text-center text-sm text-[var(--text-secondary)]">
+      <p className="text-center text-sm text-(--text-secondary)">
         ¿Ya tenés cuenta?{' '}
         <Link
-          className="text-[var(--brand-green)] hover:underline"
+          className="text-(--brand-green) hover:underline"
           to="/login"
         >
           Inicia sesión
@@ -252,7 +252,7 @@ function Brand() {
       className="flex w-fit items-center gap-3"
       to="/"
     >
-      <span className="grid size-9 place-items-center rounded-md bg-[var(--surface)] font-display text-lg font-semibold leading-none text-[var(--brand-forest)]">
+      <span className="grid size-9 place-items-center rounded-md bg-(--surface) font-display text-lg font-semibold leading-none text-(--brand-forest)">
         R
       </span>
       <span className="font-display text-2xl font-semibold leading-none tracking-[-0.02em]">

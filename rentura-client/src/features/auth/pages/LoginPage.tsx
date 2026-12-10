@@ -73,14 +73,14 @@ export function LoginPage() {
   }
 
   return (
-    <section className="grid min-h-svh bg-[var(--canvas)] lg:h-svh lg:grid-cols-[minmax(20rem,0.82fr)_minmax(0,1.18fr)] lg:overflow-hidden">
-      <aside className="surface-dark relative hidden overflow-hidden border-r border-white/10 bg-[var(--brand-forest-deep)] px-8 py-8 text-white lg:flex lg:flex-col lg:justify-between xl:px-12">
+    <section className="grid min-h-svh bg-(--canvas) lg:h-svh lg:grid-cols-[minmax(20rem,0.82fr)_minmax(0,1.18fr)] lg:overflow-hidden">
+      <aside className="surface-dark relative hidden overflow-hidden border-r border-white/10 bg-(--brand-forest-deep) px-8 py-8 text-white lg:flex lg:flex-col lg:justify-between xl:px-12">
         <Link
           aria-label="Rentura, inicio"
           className="relative z-10 flex w-fit items-center gap-3"
           to="/"
         >
-          <span className="grid size-9 place-items-center rounded-md bg-[var(--surface)] font-display text-lg font-semibold leading-none text-[var(--brand-forest)]">
+          <span className="grid size-9 place-items-center rounded-md bg-(--surface) font-display text-lg font-semibold leading-none text-(--brand-forest)">
             R
           </span>
           <span className="font-display text-2xl font-semibold leading-none tracking-[-0.02em]">
@@ -92,12 +92,12 @@ export function LoginPage() {
           <h2 className="font-display text-4xl font-medium leading-[1.05] tracking-[-0.025em] xl:text-5xl">
             De contrato a reparación, un solo historial.
           </h2>
-          <p className="mt-6 max-w-md text-sm leading-7 text-[var(--text-on-brand-secondary)]">
+          <p className="mt-6 max-w-md text-sm leading-7 text-(--text-on-brand-secondary)">
             Ingresa a tu cuenta para consultar contratos, registrar cobros y seguir los arreglos de
             tu organización.
           </p>
 
-          <figure className="mt-8 max-w-[25rem] overflow-hidden rounded-xl border border-white/10 bg-white/5 p-2">
+          <figure className="mt-8 max-w-100 overflow-hidden rounded-xl border border-white/10 bg-white/5 p-2">
             <img
               alt="Ilustración de una vivienda"
               className="aspect-[1.35] w-full rounded-lg object-cover"
@@ -108,7 +108,7 @@ export function LoginPage() {
           </figure>
         </div>
 
-        <div className="relative z-10 flex items-center justify-between text-xs text-[var(--text-on-brand-secondary)]">
+        <div className="relative z-10 flex items-center justify-between text-xs text-(--text-on-brand-secondary)">
           <span>Rentura</span>
           <span>Administración de alquileres</span>
         </div>
@@ -121,18 +121,18 @@ export function LoginPage() {
             className="mb-6 flex w-fit items-center gap-3 lg:hidden"
             to="/"
           >
-            <span className="grid size-9 place-items-center rounded-md bg-[var(--brand-forest)] font-display text-lg font-semibold leading-none text-white">
+            <span className="grid size-9 place-items-center rounded-md bg-(--brand-forest) font-display text-lg font-semibold leading-none text-white">
               R
             </span>
-            <span className="font-display text-2xl font-semibold leading-none text-[var(--brand-forest)]">
+            <span className="font-display text-2xl font-semibold leading-none text-(--brand-forest)">
               rentura
             </span>
           </Link>
           <header className="mb-5">
-            <h1 className="font-display text-4xl font-medium leading-[1.05] tracking-[-0.025em] text-[var(--brand-ink)] sm:text-[2.75rem]">
+            <h1 className="font-display text-4xl font-medium leading-[1.05] tracking-[-0.025em] text-(--brand-ink) sm:text-[2.75rem]">
               Iniciar sesión
             </h1>
-            <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
+            <p className="mt-2 text-sm leading-6 text-(--text-secondary)">
               Elegí cómo participas en la organización e ingresa los datos de tu cuenta.
             </p>
           </header>
@@ -143,10 +143,10 @@ export function LoginPage() {
             onSubmit={handleSubmit(onSubmit)}
           >
             <fieldset>
-              <legend className="mb-3 block text-xs font-semibold text-[var(--text-secondary)]">
+              <legend className="mb-3 block text-xs font-semibold text-(--text-secondary)">
                 Ingresa como
               </legend>
-              <div className="grid grid-cols-2 gap-1 rounded-xl border border-[var(--border)] bg-[var(--muted)] p-1">
+              <div className="grid grid-cols-2 gap-1 rounded-xl border border-(--border) bg-(--muted) p-1">
                 <RoleOption
                   id="owner"
                   icon={Building2}
@@ -168,7 +168,7 @@ export function LoginPage() {
 
             <div>
               <label
-                className="mb-2 block  text-xs font-semibold   text-[var(--text-secondary)]"
+                className="mb-2 block  text-xs font-semibold   text-(--text-secondary)"
                 htmlFor="email"
               >
                 Correo electrónico
@@ -177,7 +177,7 @@ export function LoginPage() {
                 aria-describedby={errors.email ? 'email-error' : undefined}
                 aria-invalid={Boolean(errors.email)}
                 autoComplete="email"
-                className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none transition-[border-color,box-shadow] duration-[var(--duration-base)] placeholder:text-[var(--text-tertiary)] hover:border-[var(--brand-green)] focus:border-[var(--brand-forest)] focus:ring-2 focus:ring-[var(--brand-forest)]/15"
+                className="w-full rounded-lg border border-(--border-strong) bg-(--surface) px-3.5 py-2.5 text-sm text-(--text-primary) outline-none transition-[border-color,box-shadow] duration-(--duration-base) placeholder:text-(--text-tertiary) hover:border-(--brand-green) focus:border-(--brand-forest) focus:ring-2 focus:ring-(--brand-forest)/15"
                 id="email"
                 placeholder="nombre@correo.com"
                 type="email"
@@ -191,7 +191,7 @@ export function LoginPage() {
               />
               {errors.email && (
                 <p
-                  className="mt-1.5 text-xs text-[var(--accent-rose)]"
+                  className="mt-1.5 text-xs text-(--accent-rose)"
                   id="email-error"
                   role="alert"
                 >
@@ -203,12 +203,12 @@ export function LoginPage() {
             <div>
               <div className="mb-2 flex items-center justify-between gap-2">
                 <label
-                  className=" text-xs font-semibold   text-[var(--text-secondary)]"
+                  className=" text-xs font-semibold   text-(--text-secondary)"
                   htmlFor="password"
                 >
                   Contraseña
                 </label>
-                <span className="text-right text-xs text-[var(--text-tertiary)]">
+                <span className="text-right text-xs text-(--text-tertiary)">
                   Solicita asistencia al administrador
                 </span>
               </div>
@@ -217,7 +217,7 @@ export function LoginPage() {
                   aria-describedby={errors.password ? 'password-error' : undefined}
                   aria-invalid={Boolean(errors.password)}
                   autoComplete="current-password"
-                  className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2.5 pr-12 text-sm text-[var(--text-primary)] outline-none transition-[border-color,box-shadow] duration-[var(--duration-base)] placeholder:text-[var(--text-tertiary)] hover:border-[var(--brand-green)] focus:border-[var(--brand-forest)] focus:ring-2 focus:ring-[var(--brand-forest)]/15"
+                  className="w-full rounded-lg border border-(--border-strong) bg-(--surface) px-3.5 py-2.5 pr-12 text-sm text-(--text-primary) outline-none transition-[border-color,box-shadow] duration-(--duration-base) placeholder:text-(--text-tertiary) hover:border-(--brand-green) focus:border-(--brand-forest) focus:ring-2 focus:ring-(--brand-forest)/15"
                   id="password"
                   placeholder="Ingresa tu contraseña"
                   type={showPassword ? 'text' : 'password'}
@@ -250,7 +250,7 @@ export function LoginPage() {
               </div>
               {errors.password && (
                 <p
-                  className="mt-1.5 text-xs text-[var(--accent-rose)]"
+                  className="mt-1.5 text-xs text-(--accent-rose)"
                   id="password-error"
                   role="alert"
                 >
@@ -261,7 +261,7 @@ export function LoginPage() {
 
             {serverError && (
               <p
-                className="rounded-lg border border-[var(--accent-rose)]/35 bg-[var(--accent-rose-soft)] px-3.5 py-2.5 text-xs leading-5 text-[var(--accent-rose)]"
+                className="rounded-lg border border-(--accent-rose)/35 bg-(--accent-rose-soft) px-3.5 py-2.5 text-xs leading-5 text-(--accent-rose)"
                 ref={serverErrorRef}
                 role="alert"
                 tabIndex={-1}
@@ -290,10 +290,10 @@ export function LoginPage() {
             onSelect={handleDemoSelect}
           />
 
-          <p className="mt-4 text-center text-xs leading-5 text-[var(--text-secondary)]">
+          <p className="mt-4 text-center text-xs leading-5 text-(--text-secondary)">
             ¿Necesitas acceso? Solicita una invitación al administrador de tu organización.
           </p>
-          <p className="mt-2 text-center text-xs leading-5 text-[var(--text-tertiary)]">
+          <p className="mt-2 text-center text-xs leading-5 text-(--text-tertiary)">
             Al continuar, aceptas nuestros términos de uso y política de privacidad.
           </p>
         </div>
@@ -314,15 +314,15 @@ interface RoleOptionProps {
 function RoleOption({ id, title, selected, value, register, icon: Icon }: RoleOptionProps) {
   return (
     <label
-      className={`flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-semibold transition-[background-color,color] duration-[var(--duration-base)] focus-within:ring-2 focus-within:ring-[var(--brand-green-light)] ${
+      className={`flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-semibold transition-[background-color,color] duration-(--duration-base) focus-within:ring-2 focus-within:ring-(--brand-green-light) ${
         selected
-          ? 'bg-[var(--brand-forest)] text-white'
-          : 'text-[var(--text-secondary)] hover:bg-[var(--surface)] hover:text-[var(--brand-ink)]'
+          ? 'bg-(--brand-forest) text-white'
+          : 'text-(--text-secondary) hover:bg-(--surface) hover:text-(--brand-ink)'
       }`}
       htmlFor={id}
     >
       <input
-        className={selected ? 'size-4 accent-white' : 'size-4 accent-[var(--brand-forest)]'}
+        className={selected ? 'size-4 accent-white' : 'size-4 accent-(--brand-forest)'}
         id={id}
         type="radio"
         value={value}

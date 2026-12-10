@@ -2,13 +2,13 @@ import type { ComponentPropsWithRef } from 'react'
 
 const variants = {
   primary:
-    'bg-[var(--brand-forest)] text-white hover:bg-[var(--brand-forest-deep)] active:brightness-90',
+    'bg-(--brand-forest) text-white hover:bg-(--brand-forest-deep) active:brightness-90',
   secondary:
-    'bg-transparent text-[var(--brand-ink)] border border-[var(--brand-ink)]/25 hover:border-[var(--brand-ink)] hover:bg-[var(--brand-ink)]/[0.03]',
-  accent: 'bg-[var(--brand-green)] text-white hover:bg-[var(--brand-forest)] active:brightness-90',
+    'bg-transparent text-(--brand-ink) border border-(--brand-ink)/25 hover:border-(--brand-ink) hover:bg-(--brand-ink)/3',
+  accent: 'bg-(--brand-green) text-white hover:bg-(--brand-forest) active:brightness-90',
   ghost:
-    'bg-transparent text-[var(--brand-green)] hover:bg-[var(--state-hover)] active:bg-[var(--state-active)]',
-  danger: 'bg-[var(--accent-rose)] text-white hover:brightness-95 active:brightness-90',
+    'bg-transparent text-(--brand-green) hover:bg-(--state-hover) active:bg-(--state-active)',
+  danger: 'bg-(--accent-rose) text-white hover:brightness-95 active:brightness-90',
 } as const
 
 const sizes = {
@@ -38,8 +38,8 @@ export function Button({
     <button
       className={`
         inline-flex items-center justify-center rounded-lg font-semibold
-         transition-colors duration-[var(--duration-base)]
-        ease-[var(--ease-out)] disabled:cursor-not-allowed disabled:opacity-50
+         transition-colors duration-(--duration-base)
+        ease-(--ease-out) disabled:cursor-not-allowed disabled:opacity-50
         ${variants[variant]} ${sizes[size]} ${className}
       `}
       disabled={disabled}

@@ -19,19 +19,19 @@ export function PortfolioChart({ portfolio, className = '' }: PortfolioChartProp
       label: 'Ocupadas',
       count: occupiedUnits,
       color: 'var(--brand-forest)',
-      swatch: 'bg-[var(--brand-forest)]',
+      swatch: 'bg-(--brand-forest)',
     },
     {
       label: 'Disponibles',
       count: availableUnits,
       color: 'var(--brand-green)',
-      swatch: 'bg-[var(--brand-green)]',
+      swatch: 'bg-(--brand-green)',
     },
     {
       label: 'Mantenimiento',
       count: maintenanceUnits,
       color: 'var(--accent-amber)',
-      swatch: 'bg-[var(--accent-amber)]',
+      swatch: 'bg-(--accent-amber)',
     },
   ]
   const chartDescription = segments.map(({ label, count }) => `${label}: ${count}`).join(', ')
@@ -39,7 +39,7 @@ export function PortfolioChart({ portfolio, className = '' }: PortfolioChartProp
   return (
     <section className={`p-5 sm:p-8 ${className}`}>
       <header className="flex items-start justify-between gap-4">
-        <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-[var(--brand-ink)] sm:text-3xl">
+        <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-(--brand-ink) sm:text-3xl">
           Distribución de unidades
         </h2>
       </header>
@@ -50,7 +50,7 @@ export function PortfolioChart({ portfolio, className = '' }: PortfolioChartProp
           segments={segments}
           total={totalUnits}
         />
-        <ul className="min-w-0 divide-y divide-[var(--border)] border-y border-[var(--border)]">
+        <ul className="min-w-0 divide-y divide-(--border) border-y border-(--border)">
           {segments.map((segment) => {
             const percentage = totalUnits ? Math.round((segment.count / totalUnits) * 100) : 0
             return (
@@ -58,15 +58,15 @@ export function PortfolioChart({ portfolio, className = '' }: PortfolioChartProp
                 className="flex items-center justify-between gap-3 py-3"
                 key={segment.label}
               >
-                <span className="flex min-w-0 items-center gap-2.5 text-sm text-[var(--text-secondary)]">
+                <span className="flex min-w-0 items-center gap-2.5 text-sm text-(--text-secondary)">
                   <span className={`size-2.5 shrink-0 rounded-full ${segment.swatch}`} />
                   <span className="truncate">{segment.label}</span>
                 </span>
                 <span className="flex shrink-0 items-baseline gap-2">
-                  <strong className="font-display tabular-nums text-lg font-medium leading-none text-[var(--brand-ink)]">
+                  <strong className="font-display tabular-nums text-lg font-medium leading-none text-(--brand-ink)">
                     {segment.count}
                   </strong>
-                  <span className="tabular-nums text-xs text-[var(--text-tertiary)]">
+                  <span className="tabular-nums text-xs text-(--text-tertiary)">
                     {percentage}%
                   </span>
                 </span>
@@ -76,7 +76,7 @@ export function PortfolioChart({ portfolio, className = '' }: PortfolioChartProp
         </ul>
       </div>
       {totalUnits === 0 && (
-        <p className="mt-4 text-sm text-[var(--text-secondary)]">
+        <p className="mt-4 text-sm text-(--text-secondary)">
           Añade unidades para ver su ocupación y disponibilidad.
         </p>
       )}
@@ -140,10 +140,10 @@ function DonutChart({ description, segments, total }: DonutChartProps) {
       </svg>
       <div className="absolute inset-0 grid place-items-center">
         <div className="text-center">
-          <strong className="font-display tabular-nums text-2xl font-medium leading-none text-[var(--brand-forest)]">
+          <strong className="font-display tabular-nums text-2xl font-medium leading-none text-(--brand-forest)">
             {total}
           </strong>
-          <p className="mt-1 text-xs text-[var(--text-secondary)]">
+          <p className="mt-1 text-xs text-(--text-secondary)">
             {total === 1 ? 'unidad' : 'unidades'}
           </p>
         </div>

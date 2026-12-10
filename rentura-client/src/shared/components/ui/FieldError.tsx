@@ -8,7 +8,7 @@ export interface FieldErrorProps {
 export function FieldError({ children, id }: FieldErrorProps) {
   return (
     <span
-      className="mt-1.5 block text-xs font-normal text-[var(--accent-rose)]"
+      className="mt-1.5 block text-xs font-normal text-(--accent-rose)"
       id={id}
       role="alert"
     >

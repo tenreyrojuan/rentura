@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
 
 const variants = {
-  forest: 'bg-[var(--brand-forest)] text-white border-[var(--brand-forest)]',
-  green: 'bg-transparent text-[var(--brand-forest)] border-[var(--brand-green)]/25',
-  amber: 'bg-transparent text-[var(--accent-amber)] border-[var(--accent-amber)]/35',
-  rose: 'bg-transparent text-[var(--accent-rose)] border-[var(--accent-rose)]/35',
-  slate: 'bg-transparent text-[var(--text-secondary)] border-[var(--border-strong)]',
+  forest: 'bg-(--brand-forest) text-white border-(--brand-forest)',
+  green: 'bg-transparent text-(--brand-forest) border-(--brand-green)/25',
+  amber: 'bg-transparent text-(--accent-amber) border-(--accent-amber)/35',
+  rose: 'bg-transparent text-(--accent-rose) border-(--accent-rose)/35',
+  slate: 'bg-transparent text-(--text-secondary) border-(--border-strong)',
 } as const
 
 const sizes = {

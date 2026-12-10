@@ -9,7 +9,7 @@ function SkeletonBlock({ className = '', style }: SkeletonBlockProps) {
   return (
     <span
       aria-hidden="true"
-      className={`block animate-pulse rounded-md bg-[var(--border)]/70 ${className}`}
+      className={`block animate-pulse rounded-md bg-(--border)/70 ${className}`}
       style={style}
     />
   )
@@ -48,10 +48,10 @@ export function WorkspaceSkeleton({
           <SkeletonBlock className="h-11 w-36 shrink-0" />
         </div>
 
-        <div className="mt-8 grid gap-x-6 border-y border-[var(--border)] sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-8 grid gap-x-6 border-y border-(--border) sm:grid-cols-2 xl:grid-cols-4">
           {Array.from({ length: isDashboard ? 4 : 3 }, (_, index) => (
             <div
-              className="space-y-3 border-b border-[var(--border)] py-5 last:border-b-0 sm:border-b-0 sm:border-r sm:px-4 sm:last:border-r-0"
+              className="space-y-3 border-b border-(--border) py-5 last:border-b-0 sm:border-b-0 sm:border-r sm:px-4 sm:last:border-r-0"
               key={index}
             >
               <SkeletonBlock className="h-3 w-28" />
@@ -63,11 +63,11 @@ export function WorkspaceSkeleton({
 
         {isDashboard ? (
           <>
-            <div className="mt-8 grid gap-8 border-b border-[var(--border)] xl:grid-cols-12">
+            <div className="mt-8 grid gap-8 border-b border-(--border) xl:grid-cols-12">
               <div className="space-y-5 py-4 xl:col-span-7">
                 <SkeletonBlock className="h-7 w-56" />
                 <SkeletonBlock className="h-4 w-44" />
-                <div className="flex h-52 items-end gap-3 border-b border-[var(--border)] pb-3">
+                <div className="flex h-52 items-end gap-3 border-b border-(--border) pb-3">
                   {[34, 52, 43, 76, 61, 88].map((height) => (
                     <SkeletonBlock
                       className="flex-1 rounded-t-sm"
@@ -77,7 +77,7 @@ export function WorkspaceSkeleton({
                   ))}
                 </div>
               </div>
-              <div className="space-y-4 border-t border-[var(--border)] py-4 xl:col-span-5 xl:border-l xl:border-t-0 xl:pl-8">
+              <div className="space-y-4 border-t border-(--border) py-4 xl:col-span-5 xl:border-l xl:border-t-0 xl:pl-8">
                 <SkeletonBlock className="h-7 w-48" />
                 <SkeletonBlock className="mx-auto size-36 rounded-full" />
                 <SkeletonBlock className="h-4 w-full" />
@@ -95,7 +95,7 @@ export function WorkspaceSkeleton({
                   />
                 ))}
               </div>
-              <div className="space-y-4 border-t border-[var(--border)] pt-6 xl:col-span-5 xl:border-l xl:border-t-0 xl:pl-8 xl:pt-0">
+              <div className="space-y-4 border-t border-(--border) pt-6 xl:col-span-5 xl:border-l xl:border-t-0 xl:pl-8 xl:pt-0">
                 <SkeletonBlock className="h-7 w-40" />
                 {Array.from({ length: 3 }, (_, index) => (
                   <SkeletonBlock
