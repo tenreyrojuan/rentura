@@ -37,7 +37,7 @@ export function Button({
       className={`
         inline-flex items-center justify-center rounded-lg font-semibold
          transition-colors duration-(--duration-base)
-        ease-(--ease-out) disabled:cursor-not-allowed disabled:opacity-50
+        ease-out disabled:cursor-not-allowed disabled:opacity-50
         ${variants[variant]} ${sizes[size]} ${className}
       `}
       disabled={disabled}

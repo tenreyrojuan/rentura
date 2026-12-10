@@ -27,7 +27,7 @@ export function Badge({ variant = 'slate', size = 'md', className = '', children
   return (
     <span
       className={`
-        inline-flex items-center rounded-[2px] border font-semibold
+        inline-flex items-center rounded-xs border font-semibold
         ${variants[variant]} ${sizes[size]} ${className}
       `}
     >

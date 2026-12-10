@@ -41,7 +41,7 @@ export function WorkspaceLayout() {
   return (
     <div className="min-h-screen bg-(--canvas) text-(--brand-ink)">
       <aside
-        className={`surface-dark fixed inset-y-0 left-0 z-20 hidden flex-col border-r border-white/10 bg-(--brand-forest-deep) py-5 transition-[width,padding] duration-(--duration-slow) ease-(--ease-out) lg:flex ${
+        className={`surface-dark fixed inset-y-0 left-0 z-20 hidden flex-col border-r border-white/10 bg-(--brand-forest-deep) py-5 transition-[width,padding] duration-(--duration-slow) ease-out lg:flex ${
           collapsed ? 'w-16 px-2' : 'w-68 px-5'
         }`}
       >
@@ -97,7 +97,7 @@ export function WorkspaceLayout() {
             <NavLink
               aria-label={route.label}
               className={({ isActive }) =>
-                `group relative flex min-h-11 items-center rounded-lg border text-sm transition-[background-color,border-color,color] duration-(--duration-base) ease-(--ease-out) ${
+                `group relative flex min-h-11 items-center rounded-lg border text-sm transition-[background-color,border-color,color] duration-(--duration-base) ease-out ${
                   collapsed ? 'justify-center px-0' : 'gap-3 px-3'
                 } ${
                   isActive
@@ -182,7 +182,7 @@ export function WorkspaceLayout() {
       </aside>
 
       <div
-        className={`min-w-0 transition-[padding] duration-(--duration-slow) ease-(--ease-out) ${
+        className={`min-w-0 transition-[padding] duration-(--duration-slow) ease-out ${
           collapsed ? 'lg:pl-16' : 'lg:pl-68'
         }`}
       >

@@ -165,7 +165,7 @@ interface LeaseCardProps {
 
 function LeaseCard({ lease, isOwner, locale }: LeaseCardProps) {
   return (
-    <article className="border border-(--border) bg-(--surface) p-5 transition-colors duration-(--duration-base) ease-(--ease-out) hover:bg-(--elevated)">
+    <article className="border border-(--border) bg-(--surface) p-5 transition-colors duration-(--duration-base) ease-out hover:bg-(--elevated)">
       <header className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
           <span className="grid size-10 shrink-0 place-items-center bg-(--muted) text-(--brand-green)">

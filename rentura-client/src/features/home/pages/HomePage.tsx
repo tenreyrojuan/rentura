@@ -119,7 +119,7 @@ export function HomePage() {
         <nav
           aria-hidden={!mobileMenuOpen}
           aria-label="Navegación móvil"
-          className={`overflow-hidden bg-(--surface) transition-[max-height,opacity] duration-(--duration-base) ease-(--ease-out) md:hidden ${
+          className={`overflow-hidden bg-(--surface) transition-[max-height,opacity] duration-(--duration-base) ease-out md:hidden ${
             mobileMenuOpen
               ? 'max-h-80 border-t border-(--border) px-5 py-4 opacity-100'
               : 'max-h-0 border-t border-transparent px-5 py-0 opacity-0'
