@@ -5,6 +5,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { Button } from '../../../shared/components/ui/Button'
 import { IconButton } from '../../../shared/components/ui/IconButton'
 import { useAppContext } from '../../../app/context/useAppContext'
+import { DemoAccessBar } from '../components/DemoAccessBar'
 import propertyIllustration from '../../../assets/property-hero.svg'
 
 export function LoginPage() {
@@ -18,6 +19,7 @@ export function LoginPage() {
     register,
     handleSubmit,
     control,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm({ defaultValues: { role: 'OWNER', email: '', password: '' } })
   const selectedRole = useWatch({ control, name: 'role' })
@@ -47,6 +49,13 @@ export function LoginPage() {
           'No pudimos iniciar sesión. Verifica tus datos e intenta nuevamente.',
       )
     }
+  }
+
+  function handleDemoSelect(account) {
+    setServerError('')
+    setValue('role', account.role, { shouldValidate: true })
+    setValue('email', account.email, { shouldValidate: true })
+    setValue('password', account.password, { shouldValidate: true })
   }
 
   return (
@@ -261,6 +270,11 @@ export function LoginPage() {
               {isSubmitting ? 'Ingresando…' : 'Ingresar a mi espacio'}
             </Button>
           </form>
+
+          <DemoAccessBar
+            disabled={isSubmitting}
+            onSelect={handleDemoSelect}
+          />
 
           <p className="mt-5 text-center text-sm text-[var(--text-secondary)]">
             ¿Necesitas acceso? Solicita una invitación al administrador de tu organización.
