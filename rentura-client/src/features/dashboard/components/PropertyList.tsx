@@ -1,9 +1,15 @@
 import { useMemo, useState } from 'react'
 import { EmptyState } from '../../../shared/components/EmptyState'
-import { SearchField } from '../../../shared/components/ui/SearchField'
 import { PropertySummaryRow } from '../../../shared/components/PropertySummaryRow'
+import { SearchField } from '../../../shared/components/ui/SearchField'
+import type { DashboardPropertySummary } from '../types'
 
-export function PropertyList({ properties, className = '' }) {
+export interface PropertyListProps {
+  properties: readonly DashboardPropertySummary[]
+  className?: string
+}
+
+export function PropertyList({ properties, className = '' }: PropertyListProps) {
   const [query, setQuery] = useState('')
   const filteredProperties = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase('es-AR')

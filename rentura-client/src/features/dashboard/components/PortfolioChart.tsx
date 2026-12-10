@@ -1,6 +1,20 @@
-export function PortfolioChart({ portfolio, className = '' }) {
+import type { DashboardPortfolio } from '../types'
+
+interface PortfolioSegment {
+  label: string
+  count: number
+  color: string
+  swatch: string
+}
+
+export interface PortfolioChartProps {
+  portfolio: DashboardPortfolio
+  className?: string
+}
+
+export function PortfolioChart({ portfolio, className = '' }: PortfolioChartProps) {
   const { totalUnits, occupiedUnits, availableUnits, maintenanceUnits } = portfolio
-  const segments = [
+  const segments: PortfolioSegment[] = [
     {
       label: 'Ocupadas',
       count: occupiedUnits,
@@ -70,7 +84,13 @@ export function PortfolioChart({ portfolio, className = '' }) {
   )
 }
 
-function DonutChart({ description, segments, total }) {
+interface DonutChartProps {
+  description: string
+  segments: readonly PortfolioSegment[]
+  total: number
+}
+
+function DonutChart({ description, segments, total }: DonutChartProps) {
   const radius = 42
   const circumference = 2 * Math.PI * radius
   const visibleSegments = segments.filter((segment) => segment.count > 0)

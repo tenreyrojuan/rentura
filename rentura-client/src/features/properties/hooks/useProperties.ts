@@ -1,11 +1,32 @@
 import { useCallback, useEffect, useState } from 'react'
+import { getApiErrorMessage } from '../../../shared/infrastructure/http/getApiErrorMessage'
 import { propertyService } from '../infrastructure/propertyService'
-import { mockProperties } from '../data/mockProperties'
+import type {
+  CreatePropertyInput,
+  CreateUnitInput,
+  PropertyListItem,
+  UnitListItem,
+  UpdatePropertyInput,
+  UpdateUnitInput,
+} from '../types'
 
-export function useProperties() {
-  const useDevelopmentFixtures =
-    import.meta.env.DEV && import.meta.env.VITE_USE_MOCK_DATA === 'true'
-  const [properties, setProperties] = useState(useDevelopmentFixtures ? mockProperties : [])
+export interface UsePropertiesResult {
+  properties: PropertyListItem[]
+  loading: boolean
+  error: string
+  includeInactive: boolean
+  setIncludeInactive: (includeInactive: boolean) => void
+  reload: () => Promise<void>
+  createProperty: (input: CreatePropertyInput) => Promise<PropertyListItem | null>
+  updateProperty: (id: string, input: UpdatePropertyInput) => Promise<PropertyListItem | null>
+  archiveProperty: (id: string) => Promise<PropertyListItem | null>
+  createUnit: (propertyId: string, input: CreateUnitInput) => Promise<UnitListItem | null>
+  updateUnit: (unitId: string, input: UpdateUnitInput) => Promise<UnitListItem | null>
+  archiveUnit: (unitId: string) => Promise<UnitListItem | null>
+}
+
+export function useProperties(): UsePropertiesResult {
+  const [properties, setProperties] = useState<PropertyListItem[]>([])
   const [includeInactive, setIncludeInactive] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -14,10 +35,9 @@ export function useProperties() {
     setError('')
     try {
       setProperties(await propertyService.getAll(includeInactive))
-    } catch (requestError) {
+    } catch (requestError: unknown) {
       setError(
-        requestError.response?.data?.message ??
-          'No pudimos cargar las propiedades. Intenta nuevamente.',
+        getApiErrorMessage(requestError, 'No pudimos cargar las propiedades. Intenta nuevamente.'),
       )
     } finally {
       setLoading(false)
@@ -30,11 +50,13 @@ export function useProperties() {
       try {
         const result = await propertyService.getAll(includeInactive)
         if (active) setProperties(result)
-      } catch (requestError) {
+      } catch (requestError: unknown) {
         if (active) {
           setError(
-            requestError.response?.data?.message ??
+            getApiErrorMessage(
+              requestError,
               'No pudimos cargar las propiedades. Intenta nuevamente.',
+            ),
           )
         }
       } finally {
@@ -48,16 +70,15 @@ export function useProperties() {
   }, [includeInactive])
 
   const perform = useCallback(
-    async (action) => {
+    async <T>(action: () => Promise<T>): Promise<T | null> => {
       setError('')
       try {
         const result = await action()
         await load()
         return result
-      } catch (actionError) {
+      } catch (actionError: unknown) {
         setError(
-          actionError.response?.data?.message ??
-            'No se pudo guardar el cambio. Intenta nuevamente.',
+          getApiErrorMessage(actionError, 'No se pudo guardar el cambio. Intenta nuevamente.'),
         )
         return null
       }

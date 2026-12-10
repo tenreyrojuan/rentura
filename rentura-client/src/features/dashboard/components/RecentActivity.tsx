@@ -1,6 +1,12 @@
 import { EmptyState } from '../../../shared/components/EmptyState'
+import type { DashboardActivityItem } from '../types'
 
-export function RecentActivity({ activities, className = '' }) {
+export interface RecentActivityProps {
+  activities: readonly DashboardActivityItem[]
+  className?: string
+}
+
+export function RecentActivity({ activities, className = '' }: RecentActivityProps) {
   return (
     <section className={`p-5 sm:p-8 ${className}`}>
       <div>
@@ -18,7 +24,7 @@ export function RecentActivity({ activities, className = '' }) {
               <div className="min-w-0">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <p className="text-sm font-semibold text-[var(--brand-ink)]">{activity.title}</p>
-                  <span className={` text-xs   ${activity.tone}`}>{activity.value}</span>
+                  <span className={` text-xs   ${activity.tone ?? ''}`}>{activity.value}</span>
                 </div>
                 <p className="mt-0.5 truncate text-xs text-[var(--text-secondary)]">
                   {activity.description}

@@ -1,9 +1,29 @@
 import { formatCurrency } from '../../../shared/i18n/locale'
+import type { DashboardSummaryDto, DashboardViewModel } from '../types'
 
-export function toDashboardViewModel(summary, fallback) {
-  if (!summary?.stats || Array.isArray(summary.stats)) return { ...fallback, ...summary }
+export const emptyDashboard: DashboardViewModel = {
+  stats: [
+    { label: 'Ingresos del mes', value: '—', trend: 'Sin datos', tone: 'green' },
+    { label: 'Ocupación', value: '0%', trend: 'Cartera actual', tone: 'green' },
+    { label: 'Pagos pendientes', value: '—', trend: 'Sin datos', tone: 'amber' },
+    { label: 'Tickets abiertos', value: '0', trend: 'En seguimiento', tone: 'rose' },
+  ],
+  portfolio: { totalUnits: 0, occupiedUnits: 0, availableUnits: 0, maintenanceUnits: 0 },
+  properties: [],
+  recentActivity: [],
+  incomeHistory: [],
+}
+
+export function toDashboardViewModel(
+  summary: DashboardSummaryDto,
+  fallback: DashboardViewModel = emptyDashboard,
+): DashboardViewModel {
+  if (!summary?.stats) {
+    return fallback
+  }
 
   const { monthlyIncome, occupancy, pendingPayments, openTickets } = summary.stats
+
   return {
     ...fallback,
     ...summary,

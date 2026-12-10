@@ -1,18 +1,19 @@
 import { CirclePlus } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { useDashboard } from '../hooks/useDashboard'
-import { StatCard } from '../components/StatCard'
-import { PortfolioChart } from '../components/PortfolioChart'
-import { PropertyList } from '../components/PropertyList'
-import { RecentActivity } from '../components/RecentActivity'
 import { useAppContext } from '../../../app/context/useAppContext'
 import Header from '../../../shared/components/Header'
 import { WorkspaceSkeleton } from '../../../shared/components/ui/WorkspaceSkeleton'
+import { PortfolioChart } from '../components/PortfolioChart'
+import { PropertyList } from '../components/PropertyList'
+import { RecentActivity } from '../components/RecentActivity'
+import { StatCard } from '../components/StatCard'
+import { useDashboard } from '../hooks/useDashboard'
+import type { DashboardIncomePoint } from '../types'
 
 export function DashboardPage() {
   const { dashboard, loading, error } = useDashboard()
   const { user, locale } = useAppContext()
-  const firstName = user.name?.trim().split(/\s+/)[0] ?? ''
+  const firstName = user?.name?.trim().split(/\s+/)[0] ?? ''
 
   if (loading) {
     return (
@@ -112,7 +113,14 @@ function PortfolioSetup() {
   )
 }
 
-function IncomeChart({ data, loading, locale, total }) {
+interface IncomeChartProps {
+  data: readonly DashboardIncomePoint[]
+  loading: boolean
+  locale: string
+  total: string
+}
+
+function IncomeChart({ data, loading, locale, total }: IncomeChartProps) {
   const maxAmount = data.length ? Math.max(1, ...data.map((item) => item.amount)) : 1
   const hasPayments = data.some((item) => item.amount > 0)
 
@@ -189,7 +197,7 @@ function IncomeChart({ data, loading, locale, total }) {
   )
 }
 
-function formatMonth(value, locale) {
+function formatMonth(value: string, locale: string): string {
   if (!/^\d{4}-\d{2}$/.test(value)) return value
   return new Intl.DateTimeFormat(locale, { month: 'short' }).format(
     new Date(`${value}-01T12:00:00Z`),
